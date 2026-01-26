@@ -7,6 +7,7 @@ Comprehensive development quality check including coverage, code style, patterns
 Perform a thorough code quality audit:
 
 1. **Generate Test Coverage Report**
+
    ```bash
    npm run test:coverage
    ```
@@ -18,17 +19,21 @@ Perform a thorough code quality audit:
    - Identify untested branches and lines
 
 3. **Review Code Style**
+
    ```bash
    npm run lint
    ```
+
    - Zero errors: ✅ Excellent
    - 1-5 warnings: ⚠️ Good, but could improve
-   - >5 warnings or any errors: ❌ Needs attention
+   - > 5 warnings or any errors: ❌ Needs attention
 
 4. **Check TypeScript Strictness**
+
    ```bash
    npm run type-check
    ```
+
    - Verify `strict: true` in `tsconfig.json`
    - Zero type errors: ✅ Type-safe
 
@@ -45,23 +50,29 @@ Perform a thorough code quality audit:
    - **Console.logs**: Should only be in development
 
 6. **Security Audit**
+
    ```bash
    npm audit
    ```
+
    - Fix critical and high vulnerabilities immediately
    - Run `npm audit fix` to auto-fix
 
 7. **Dependency Check**
+
    ```bash
    npm outdated
    ```
+
    - Update patch versions: `npm update`
    - Review major version updates carefully
 
 8. **Bundle Size Analysis** (after Phase 1+)
+
    ```bash
    npm run build
    ```
+
    - Check bundle sizes in output
    - First Load JS should be <200KB for main pages
    - Use dynamic imports for large dependencies
@@ -70,16 +81,17 @@ Perform a thorough code quality audit:
 
 ### Coverage Targets
 
-| Category | Target | Excellent |
-|----------|--------|-----------|
-| Statements | 80% | 90%+ |
-| Branches | 75% | 85%+ |
-| Functions | 80% | 90%+ |
-| Lines | 80% | 90%+ |
+| Category   | Target | Excellent |
+| ---------- | ------ | --------- |
+| Statements | 80%    | 90%+      |
+| Branches   | 75%    | 85%+      |
+| Functions  | 80%    | 90%+      |
+| Lines      | 80%    | 90%+      |
 
 ### Code Style Standards
 
 1. **File organization**:
+
    ```
    /app         - Next.js pages and API routes
    /components  - Reusable React components
@@ -111,6 +123,7 @@ Perform a thorough code quality audit:
 ### Best Practices Checklist
 
 #### React/Next.js
+
 - ✅ Use Server Components by default
 - ✅ Use Server Actions for mutations
 - ✅ Implement loading.tsx for Suspense boundaries
@@ -120,6 +133,7 @@ Perform a thorough code quality audit:
 - ✅ Avoid useState for URL state (use searchParams)
 
 #### API Routes
+
 - ✅ Validate input with Zod schemas
 - ✅ Return consistent error format
 - ✅ Check authentication on every route
@@ -128,6 +142,7 @@ Perform a thorough code quality audit:
 - ✅ Handle errors gracefully (try-catch)
 
 #### Database
+
 - ✅ Use Prisma transactions for related operations
 - ✅ Add indexes for frequently queried fields
 - ✅ Use soft deletes for important data
@@ -135,6 +150,7 @@ Perform a thorough code quality audit:
 - ✅ Use prepared statements (Prisma does this automatically)
 
 #### Testing
+
 - ✅ Unit tests for utilities and helpers
 - ✅ Integration tests for API routes
 - ✅ E2E tests for critical user flows
@@ -143,6 +159,7 @@ Perform a thorough code quality audit:
 - ✅ Use descriptive test names
 
 #### Performance
+
 - ✅ Use React.memo for expensive components
 - ✅ Implement pagination for lists
 - ✅ Use database indexes
@@ -151,6 +168,7 @@ Perform a thorough code quality audit:
 - ✅ Optimize images (next/image)
 
 #### Security
+
 - ✅ Never commit secrets to git
 - ✅ Validate all user input
 - ✅ Sanitize output (XSS prevention)
@@ -160,6 +178,7 @@ Perform a thorough code quality audit:
 - ✅ Use CSRF protection (NextAuth handles this)
 
 #### Accessibility
+
 - ✅ Use semantic HTML
 - ✅ Add aria-labels to interactive elements
 - ✅ Ensure keyboard navigation works
@@ -174,6 +193,7 @@ Perform a thorough code quality audit:
 **Problem**: Coverage below 80%
 
 **Solutions**:
+
 1. Add tests for untested files
 2. Focus on critical paths first (auth, API routes, data mutations)
 3. Use coverage report to identify gaps: `open coverage/index.html`
@@ -183,6 +203,7 @@ Perform a thorough code quality audit:
 **Problem**: TypeScript errors
 
 **Solutions**:
+
 1. Enable strict mode: `"strict": true` in tsconfig.json
 2. Fix `any` types by defining proper types
 3. Use generics for reusable functions
@@ -193,6 +214,7 @@ Perform a thorough code quality audit:
 **Problem**: Too many lint warnings
 
 **Solutions**:
+
 1. Auto-fix: `npm run lint:fix`
 2. Configure ESLint rules in `.eslintrc.json`
 3. Add comments for unavoidable exceptions:
@@ -206,9 +228,10 @@ Perform a thorough code quality audit:
 **Problem**: Bundle too large (>300KB first load)
 
 **Solutions**:
+
 1. Dynamic imports:
    ```typescript
-   const Component = dynamic(() => import('./Component'));
+   const Component = dynamic(() => import("./Component"));
    ```
 2. Remove unused dependencies
 3. Use lighter alternatives (e.g., day.js instead of moment.js)
@@ -219,6 +242,7 @@ Perform a thorough code quality audit:
 **Problem**: Slow page loads or renders
 
 **Solutions**:
+
 1. Use React.memo for expensive components
 2. Implement virtualization for long lists (react-window)
 3. Add database indexes

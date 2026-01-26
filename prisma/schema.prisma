@@ -1,0 +1,339 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== AUTH ====================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  role          UserRole  @default(MEMBER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  accounts         Account[]
+  sessions         Session[]
+  notes            Note[]
+  medicalRounds    MedicalRound[]
+  medicationLogs   MedicationLog[]
+  vitalSigns       VitalSign[]
+  visitors         Visitor[]
+  questions        Question[]
+  questionsAnswered Question[] @relation("AnsweredBy")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model WhitelistEntry {
+  id         String    @id @default(cuid())
+  email      String    @unique
+  approved   Boolean   @default(true)
+  approvedBy String?
+  approvedAt DateTime?
+  createdAt  DateTime  @default(now())
+}
+
+// ==================== PATIENT ====================
+
+model Patient {
+  id             String   @id @default(cuid())
+  name           String
+  roomNumber     String?
+  floor          String?
+  hospital       String
+  admissionDate  DateTime
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  emergencyContacts EmergencyContact[]
+  notes             Note[]
+  medicalRounds     MedicalRound[]
+  medications       Medication[]
+  vitalSigns        VitalSign[]
+  visitors          Visitor[]
+  questions         Question[]
+  featureFlag       FeatureFlag?
+}
+
+model EmergencyContact {
+  id          String  @id @default(cuid())
+  patientId   String
+  name        String
+  phone       String
+  relationship String?
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([patientId])
+}
+
+// ==================== NOTES ====================
+
+model Note {
+  id        String   @id @default(cuid())
+  patientId String
+  authorId  String
+  content   String   @db.Text
+  type      NoteType @default(TEXT)
+  audioUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patient         Patient          @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  author          User             @relation(fields: [authorId], references: [id])
+  whatsAppMessage WhatsAppMessage?
+
+  @@index([patientId])
+  @@index([authorId])
+  @@index([createdAt])
+}
+
+// ==================== MEDICAL ROUNDS ====================
+
+model MedicalRound {
+  id          String    @id @default(cuid())
+  patientId   String
+  doctorName  String
+  specialty   String?
+  notes       String    @db.Text
+  scheduledAt DateTime?
+  completedAt DateTime?
+  createdById String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  createdBy User    @relation(fields: [createdById], references: [id])
+
+  @@index([patientId])
+  @@index([scheduledAt])
+  @@index([completedAt])
+}
+
+// ==================== MEDICATIONS ====================
+
+model Medication {
+  id        String    @id @default(cuid())
+  patientId String
+  name      String
+  dosage    String
+  frequency String
+  startDate DateTime
+  endDate   DateTime?
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  // Relations
+  patient Patient         @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  logs    MedicationLog[]
+
+  @@index([patientId])
+  @@index([active])
+}
+
+model MedicationLog {
+  id             String   @id @default(cuid())
+  medicationId   String
+  administeredBy String
+  administeredAt DateTime @default(now())
+  notes          String?  @db.Text
+
+  // Relations
+  medication   Medication @relation(fields: [medicationId], references: [id], onDelete: Cascade)
+  administeredByUser User @relation(fields: [administeredBy], references: [id])
+
+  @@index([medicationId])
+  @@index([administeredAt])
+}
+
+// ==================== VITAL SIGNS ====================
+
+model VitalSign {
+  id          String        @id @default(cuid())
+  patientId   String
+  type        VitalSignType
+  value       String
+  unit        String
+  recordedBy  String
+  recordedAt  DateTime      @default(now())
+  notes       String?       @db.Text
+
+  // Relations
+  patient        Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  recordedByUser User    @relation(fields: [recordedBy], references: [id])
+
+  @@index([patientId])
+  @@index([type])
+  @@index([recordedAt])
+}
+
+// ==================== VISITORS ====================
+
+model Visitor {
+  id           String    @id @default(cuid())
+  patientId    String
+  name         String
+  relationship String?
+  visitedAt    DateTime  @default(now())
+  leftAt       DateTime?
+  notes        String?   @db.Text
+  loggedBy     String
+
+  // Relations
+  patient      Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  loggedByUser User    @relation(fields: [loggedBy], references: [id])
+
+  @@index([patientId])
+  @@index([visitedAt])
+}
+
+// ==================== QUESTIONS ====================
+
+model Question {
+  id            String           @id @default(cuid())
+  patientId     String
+  content       String           @db.Text
+  category      String?
+  priority      QuestionPriority @default(MEDIUM)
+  status        QuestionStatus   @default(PENDING)
+  answer        String?          @db.Text
+  answeredById  String?
+  answeredAt    DateTime?
+  extractedByAI Boolean          @default(false)
+  createdById   String
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  // Relations
+  patient    Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  createdBy  User    @relation(fields: [createdById], references: [id])
+  answeredBy User?   @relation("AnsweredBy", fields: [answeredById], references: [id])
+
+  @@index([patientId])
+  @@index([status])
+  @@index([priority])
+}
+
+// ==================== WHATSAPP ====================
+
+model WhatsAppMessage {
+  id            String   @id @default(cuid())
+  from          String
+  body          String   @db.Text
+  mediaUrl      String?
+  messageId     String   @unique
+  processed     Boolean  @default(false)
+  createdNoteId String?  @unique
+  receivedAt    DateTime @default(now())
+
+  // Relations
+  createdNote Note? @relation(fields: [createdNoteId], references: [id])
+
+  @@index([processed])
+  @@index([receivedAt])
+}
+
+// ==================== FEATURE FLAGS ====================
+
+model FeatureFlag {
+  id                     String    @id @default(cuid())
+  patientId              String    @unique
+  isPremium              Boolean   @default(false)
+  premiumUntil           DateTime?
+  aiAutoExtract          Boolean   @default(false)
+  aiChat                 Boolean   @default(false)
+  aiRecap                Boolean   @default(false)
+  whatsappNotifications  Boolean   @default(false)
+  multiPatient           Boolean   @default(false)
+  unlimitedMembers       Boolean   @default(false)
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  // Relations
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+}
+
+// ==================== ENUMS ====================
+
+enum UserRole {
+  MEMBER
+  ADMIN
+}
+
+enum NoteType {
+  TEXT
+  VOICE
+}
+
+enum VitalSignType {
+  BLOOD_PRESSURE
+  TEMPERATURE
+  OXYGEN
+  HEART_RATE
+  PAIN_LEVEL
+}
+
+enum QuestionPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum QuestionStatus {
+  PENDING
+  ASKED
+  ANSWERED
+}

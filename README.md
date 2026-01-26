@@ -74,12 +74,14 @@ Advanced AI and automation:
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/darrillaga/hospitalized-log.git
    cd hospitalized-log
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
@@ -87,11 +89,13 @@ Advanced AI and automation:
 3. **Set up environment variables**
 
    Copy `.env.example` to `.env.local` and fill in the values:
+
    ```bash
    cp .env.example .env.local
    ```
 
    Required variables:
+
    ```bash
    # Database
    DATABASE_URL="postgresql://user:password@localhost:5432/hospital_care"
@@ -114,12 +118,14 @@ Advanced AI and automation:
    ```
 
 4. **Set up the database**
+
    ```bash
    npx prisma migrate dev
    npx prisma db seed
    ```
 
 5. **Run the development server**
+
    ```bash
    npm run dev
    ```
@@ -182,23 +188,28 @@ Use Claude Code to assist development:
 ### Git Workflow
 
 1. **Create a feature branch**
+
    ```bash
    git checkout -b feat/your-feature
    ```
 
 2. **Make atomic commits**
+
    ```bash
    git add .
    git commit -m "feat: add voice input for notes"
    ```
 
 3. **Validate before push**
+
    ```bash
    npm run lint && npm run type-check && npm run test
    ```
+
    Or use Claude: `/validate`
 
 4. **Push to GitHub**
+
    ```bash
    git push origin feat/your-feature
    ```
@@ -247,6 +258,7 @@ open coverage/index.html
 ### Deploy to Vercel
 
 1. **Connect to Vercel**
+
    ```bash
    npm i -g vercel
    vercel login
@@ -310,6 +322,7 @@ If you discover a security vulnerability, please email security@example.com. Do 
 This project is licensed under the **Elastic License 2.0** - see the [LICENSE](LICENSE) file for details.
 
 **Summary**:
+
 - ✅ Free to use, modify, and self-host
 - ✅ Open source code
 - ❌ Cannot offer as a competing SaaS product
@@ -344,6 +357,7 @@ See [docs/plan.md](docs/plan.md) for the full implementation roadmap.
 Built with care for families navigating hospital stays together.
 
 Special thanks to:
+
 - Next.js and Vercel teams
 - shadcn for the beautiful UI components
 - OpenAI for AI capabilities

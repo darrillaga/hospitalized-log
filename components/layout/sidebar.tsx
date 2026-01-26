@@ -1,0 +1,108 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Home,
+  FileText,
+  Stethoscope,
+  Pill,
+  Activity,
+  Users,
+  HelpCircle,
+  User,
+  Settings,
+  Clock,
+} from "lucide-react";
+
+const navItems = [
+  { href: "/dashboard", icon: Home, labelKey: "dashboard" },
+  { href: "/timeline", icon: Clock, labelKey: "timeline" },
+  { href: "/notes", icon: FileText, labelKey: "notes" },
+  { href: "/rounds", icon: Stethoscope, labelKey: "rounds" },
+  { href: "/medications", icon: Pill, labelKey: "medications" },
+  { href: "/vitals", icon: Activity, labelKey: "vitals" },
+  { href: "/visitors", icon: Users, labelKey: "visitors" },
+  { href: "/questions", icon: HelpCircle, labelKey: "questions" },
+];
+
+const bottomNavItems = [
+  { href: "/patient", icon: User, labelKey: "patient" },
+  { href: "/settings", icon: Settings, labelKey: "settings" },
+];
+
+export function Sidebar() {
+  const pathname = usePathname();
+  const t = useTranslations("Navigation");
+
+  // Extract the locale from the pathname
+  const locale = pathname.split("/")[1] ?? "es";
+
+  return (
+    <aside className="hidden w-64 shrink-0 border-r bg-background md:block">
+      <div className="flex h-full flex-col">
+        <div className="flex h-16 items-center border-b px-6">
+          <Link href={`/${locale}/dashboard`} className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+              <span className="text-lg font-bold text-primary-foreground">H</span>
+            </div>
+            <span className="font-semibold">Hospital Care</span>
+          </Link>
+        </div>
+
+        <ScrollArea className="flex-1 px-3 py-4">
+          <nav className="flex flex-col gap-1">
+            {navItems.map((item) => {
+              const href = `/${locale}${item.href}`;
+              const isActive = pathname.startsWith(href);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={href}
+                  className={cn(
+                    "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+                    isActive
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                >
+                  <item.icon className="h-4 w-4" />
+                  {t(item.labelKey)}
+                </Link>
+              );
+            })}
+          </nav>
+        </ScrollArea>
+
+        <div className="border-t px-3 py-4">
+          <nav className="flex flex-col gap-1">
+            {bottomNavItems.map((item) => {
+              const href = `/${locale}${item.href}`;
+              const isActive = pathname.startsWith(href);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={href}
+                  className={cn(
+                    "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+                    isActive
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                >
+                  <item.icon className="h-4 w-4" />
+                  {t(item.labelKey)}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
+    </aside>
+  );
+}

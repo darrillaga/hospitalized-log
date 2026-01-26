@@ -13,6 +13,7 @@ Full development roadmap for Hospital Care Coordination App with testing, CI/CD,
 - **History**: Linear (rebase before merge)
 
 ### Conventional Commits Format
+
 ```
 feat: add voice input for notes
 fix: correct vital signs chart rendering
@@ -24,6 +25,7 @@ chore: update dependencies
 ## Development Phases
 
 ### Phase 0: Foundation & Documentation ✅
+
 **Branch**: `main`
 **Goal**: Initial repository setup with documentation
 
@@ -47,10 +49,12 @@ chore: update dependencies
 ---
 
 ### Phase 1: Project Initialization
+
 **Branch**: `feat/project-init`
 **Goal**: Set up Next.js 14 project with TypeScript and tooling
 
 #### Tasks
+
 1. Initialize Next.js 14 with TypeScript
    ```bash
    npx create-next-app@latest . --typescript --tailwind --app --no-src-dir
@@ -91,11 +95,13 @@ chore: update dependencies
    ```
 
 #### Testing
+
 - Run `npm run lint` - Should pass
 - Run `npm run type-check` - Should pass
 - Run `npm run dev` - Should start server
 
 #### Commit
+
 ```
 feat: initialize Next.js 14 project with TypeScript
 
@@ -109,10 +115,12 @@ feat: initialize Next.js 14 project with TypeScript
 ---
 
 ### Phase 2: Database & Authentication
+
 **Branch**: `feat/auth-database`
 **Goal**: Setup Prisma, PostgreSQL, and NextAuth.js with Google OIDC
 
 #### Tasks
+
 1. Setup Prisma
    ```bash
    npx prisma init
@@ -151,15 +159,18 @@ feat: initialize Next.js 14 project with TypeScript
     ```
 
 #### Testing
+
 - Manual test: Sign in with Google
 - Check whitelist validation works
 - Verify session persists
 
 #### Unit Tests
+
 - `lib/auth.test.ts` - Test whitelist check logic
 - `middleware.test.ts` - Test auth middleware
 
 #### Commits
+
 ```
 feat: setup Prisma with PostgreSQL schema
 
@@ -185,10 +196,12 @@ feat: add whitelist middleware
 ---
 
 ### Phase 3: UI Foundation & Internationalization
+
 **Branch**: `feat/ui-foundation`
 **Goal**: Setup shadcn/ui, mobile-first layouts, and Spanish translations
 
 #### Tasks
+
 1. Install shadcn/ui
    ```bash
    npx shadcn-ui@latest init
@@ -214,10 +227,12 @@ feat: add whitelist middleware
    - Empty state with navigation
 
 #### Testing
+
 - Visual test: Check responsive layouts (mobile, tablet, desktop)
 - i18n test: Verify all text is in Spanish
 
 #### Commits
+
 ```
 feat: setup shadcn/ui with custom theme
 
@@ -242,10 +257,12 @@ feat: add Spanish translations with next-intl
 ---
 
 ### Phase 4: Timeline & Notes (Free Tier)
+
 **Branch**: `feat/timeline-notes`
 **Goal**: Core note-taking with text and voice input
 
 #### Tasks
+
 1. Create Timeline component
    - `/components/timeline.tsx`
    - Chronological view of all events
@@ -276,6 +293,7 @@ feat: add Spanish translations with next-intl
    - "View All" link to timeline page
 
 #### Testing
+
 - Unit tests:
   - `lib/voice-input.test.ts` - Mock Web Speech API
   - `app/api/notes/route.test.ts` - API endpoints
@@ -287,6 +305,7 @@ feat: add Spanish translations with next-intl
   - View timeline
 
 #### Commits
+
 ```
 feat: create timeline component
 
@@ -324,10 +343,12 @@ test: add unit and E2E tests for notes
 ---
 
 ### Phase 5: Medical Rounds (Free Tier)
+
 **Branch**: `feat/medical-rounds`
 **Goal**: Log past rounds and schedule future ones
 
 #### Tasks
+
 1. Create Medical Round form
    - `/components/medical-round-form.tsx`
    - Doctor name, specialty
@@ -352,6 +373,7 @@ test: add unit and E2E tests for notes
    - Countdown timer
 
 #### Testing
+
 - Unit tests:
   - `app/api/rounds/route.test.ts` - API endpoints
 - E2E tests:
@@ -361,6 +383,7 @@ test: add unit and E2E tests for notes
   - Edit scheduled round
 
 #### Commits
+
 ```
 feat: create medical round form
 
@@ -391,12 +414,14 @@ test: add unit and E2E tests for medical rounds
 ---
 
 ### Phase 6: Health Tracking (Free Tier)
+
 **Branch**: `feat/health-tracking`
 **Goal**: Track medications, vital signs, and visitors
 
 #### Tasks
 
 ##### Medications
+
 1. Create Medication form
    - Name, dosage, frequency
    - Start date, end date (optional)
@@ -415,6 +440,7 @@ test: add unit and E2E tests for medical rounds
    - View history
 
 ##### Vital Signs
+
 1. Create Vital Signs form
    - Type selector: Blood Pressure, Temperature, Oxygen, Heart Rate, Pain Level
    - Value input (with units)
@@ -429,6 +455,7 @@ test: add unit and E2E tests for medical rounds
    - Table view with history
 
 ##### Visitors
+
 1. Create Visitor form
    - Name, relationship
    - Visit date/time
@@ -443,6 +470,7 @@ test: add unit and E2E tests for medical rounds
    - View history
 
 #### Testing
+
 - Unit tests for all API routes
 - E2E tests:
   - Add medication and log administration
@@ -450,6 +478,7 @@ test: add unit and E2E tests for medical rounds
   - Log visitor
 
 #### Commits
+
 ```
 feat: implement medications tracker
 
@@ -479,10 +508,12 @@ test: add tests for health tracking features
 ---
 
 ### Phase 7: Questions for Doctors (Free/Premium)
+
 **Branch**: `feat/questions`
 **Goal**: Manual questions list (free) + AI auto-extract (premium)
 
 #### Tasks
+
 1. Create Question form
    - Content textarea
    - Priority selector (Low, Medium, High)
@@ -505,6 +536,7 @@ test: add tests for health tracking features
    - Return with source citations
 
 #### Testing
+
 - Unit tests:
   - Test API endpoints
   - Test feature flag check
@@ -514,6 +546,7 @@ test: add tests for health tracking features
   - Add answer
 
 #### Commits
+
 ```
 feat: create questions for doctors list
 
@@ -538,10 +571,12 @@ test: add tests for questions feature
 ---
 
 ### Phase 8: Patient Info & Dashboard
+
 **Branch**: `feat/patient-info`
 **Goal**: Patient profile and enhanced dashboard
 
 #### Tasks
+
 1. Create Patient info form
    - Name, room number, floor
    - Hospital name
@@ -563,6 +598,7 @@ test: add tests for questions feature
    - Quick action buttons
 
 #### Testing
+
 - Unit tests for API routes
 - E2E tests:
   - Create patient profile
@@ -570,6 +606,7 @@ test: add tests for questions feature
   - View dashboard
 
 #### Commits
+
 ```
 feat: create patient profile management
 
@@ -592,10 +629,12 @@ test: add tests for patient info and dashboard
 ---
 
 ### Phase 9: WhatsApp Incoming (Free Tier)
+
 **Branch**: `feat/whatsapp-incoming`
 **Goal**: Receive WhatsApp messages and create notes
 
 #### Tasks
+
 1. Create WhatsApp webhook endpoint
    - `GET /api/webhooks/whatsapp` - Verify webhook
    - `POST /api/webhooks/whatsapp` - Receive messages
@@ -613,6 +652,7 @@ test: add tests for patient info and dashboard
    - Re-process failed messages
 
 #### Testing
+
 - Unit tests:
   - Test webhook verification
   - Test message parsing
@@ -621,6 +661,7 @@ test: add tests for patient info and dashboard
   - Mock WhatsApp webhook call
 
 #### Commits
+
 ```
 feat: implement WhatsApp webhook receiver
 
@@ -645,12 +686,14 @@ test: add tests for WhatsApp integration
 ---
 
 ### Phase 10: AI Features (Premium)
+
 **Branch**: `feat/ai-premium`
 **Goal**: AI chat, auto-extract questions, daily recap
 
 #### Tasks
 
 ##### Setup pgvector
+
 1. Add pgvector extension to Prisma schema
 2. Create `Embedding` model
 3. Run migration
@@ -664,6 +707,7 @@ test: add tests for WhatsApp integration
    - Store in `Embedding` table
 
 ##### AI Auto-Extract Questions (already created endpoint in Phase 7)
+
 1. Implement extraction logic
    - Retrieve recent notes (last 24-48h)
    - Generate embeddings
@@ -672,6 +716,7 @@ test: add tests for WhatsApp integration
 2. Test with feature flag
 
 ##### AI Chat
+
 1. Create chat interface
    - `/app/[locale]/(app)/chat/page.tsx`
    - Message input
@@ -689,6 +734,7 @@ test: add tests for WhatsApp integration
    - Confidence scoring
 
 ##### Daily Recap
+
 1. Create recap API
    - `POST /api/recap/generate` - Generate daily recap
    - Check feature flag
@@ -703,6 +749,7 @@ test: add tests for WhatsApp integration
 3. Add recap widget to dashboard (premium)
 
 #### Testing
+
 - Unit tests:
   - Test embedding generation
   - Test vector search
@@ -714,6 +761,7 @@ test: add tests for WhatsApp integration
   - Test full RAG pipeline
 
 #### Commits
+
 ```
 feat: setup pgvector for embeddings
 
@@ -746,10 +794,12 @@ test: add tests for AI features
 ---
 
 ### Phase 11: WhatsApp Notifications (Premium)
+
 **Branch**: `feat/whatsapp-notifications`
 **Goal**: Send WhatsApp notifications for scheduled rounds
 
 #### Tasks
+
 1. Create notification sender function
    - `/lib/whatsapp.ts`
    - Use Meta Cloud API to send messages
@@ -772,6 +822,7 @@ test: add tests for AI features
    - Status: sent, failed
 
 #### Testing
+
 - Unit tests:
   - Test notification formatting
   - Test Meta API call (mocked)
@@ -780,6 +831,7 @@ test: add tests for AI features
   - Verify sent
 
 #### Commits
+
 ```
 feat: implement WhatsApp notification sender
 
@@ -810,10 +862,12 @@ test: add tests for WhatsApp notifications
 ---
 
 ### Phase 12: Feature Flags & Tier Management
+
 **Branch**: `feat/feature-flags`
 **Goal**: Enforce free/premium tier limits
 
 #### Tasks
+
 1. Create `FeatureFlag` model and migration
 2. Create feature flag service
    - `/lib/feature-flags.ts`
@@ -832,6 +886,7 @@ test: add tests for WhatsApp notifications
    - Enable/disable premium for testing
 
 #### Testing
+
 - Unit tests:
   - Test feature flag checks
   - Test tier limits enforcement
@@ -840,6 +895,7 @@ test: add tests for WhatsApp notifications
   - Access premium feature with flag (should work)
 
 #### Commits
+
 ```
 feat: implement feature flag system
 
@@ -869,10 +925,12 @@ test: add tests for feature flag system
 ---
 
 ### Phase 13: Testing & Coverage
+
 **Branch**: `feat/comprehensive-tests`
 **Goal**: Achieve 80%+ test coverage
 
 #### Tasks
+
 1. Setup Vitest
    ```bash
    npm install -D vitest @vitejs/plugin-react jsdom
@@ -903,11 +961,13 @@ test: add tests for feature flag system
 9. Ensure 80%+ coverage
 
 #### Testing
+
 - Run all tests: `npm run test`
 - Run E2E tests: `npm run test:e2e`
 - Generate coverage: `npm run test:coverage`
 
 #### Commits
+
 ```
 test: setup Vitest with React Testing Library
 
@@ -943,10 +1003,12 @@ test: achieve 80%+ test coverage
 ---
 
 ### Phase 14: CI/CD & Deployment
+
 **Branch**: `feat/cicd`
 **Goal**: Setup GitHub Actions and Vercel deployment
 
 #### Tasks
+
 1. Create GitHub Actions workflow
    - `.github/workflows/ci.yml`
    - Trigger on push and PR
@@ -971,6 +1033,7 @@ test: achieve 80%+ test coverage
    - Deployment status
 
 #### CI Workflow
+
 ```yaml
 name: CI
 
@@ -1024,6 +1087,7 @@ jobs:
 ```
 
 #### Commits
+
 ```
 ci: add GitHub Actions workflow
 
@@ -1044,10 +1108,12 @@ docs: add CI and coverage badges to README
 ---
 
 ### Phase 15: Documentation & Polish
+
 **Branch**: `feat/documentation`
 **Goal**: Complete documentation and final touches
 
 #### Tasks
+
 1. Create comprehensive README
    - Project overview
    - Features list (free vs premium)
@@ -1074,6 +1140,7 @@ docs: add CI and coverage badges to README
    - Improve accessibility (a11y)
 
 #### Commits
+
 ```
 docs: create comprehensive README
 

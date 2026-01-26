@@ -16,6 +16,7 @@ Production: https://your-app.vercel.app/api
 All API routes (except webhooks) require a valid session cookie from NextAuth.js.
 
 **Headers**:
+
 ```
 Cookie: next-auth.session-token=<token>
 ```
@@ -25,6 +26,7 @@ Cookie: next-auth.session-token=<token>
 ## Common Response Formats
 
 ### Success Response
+
 ```json
 {
   "success": true,
@@ -33,6 +35,7 @@ Cookie: next-auth.session-token=<token>
 ```
 
 ### Error Response
+
 ```json
 {
   "success": false,
@@ -44,6 +47,7 @@ Cookie: next-auth.session-token=<token>
 ```
 
 ### Pagination
+
 ```json
 {
   "success": true,
@@ -64,6 +68,7 @@ Cookie: next-auth.session-token=<token>
 ### Authentication
 
 #### POST `/api/auth/[...nextauth]`
+
 NextAuth.js handles all auth routes. See NextAuth.js documentation.
 
 ---
@@ -71,9 +76,11 @@ NextAuth.js handles all auth routes. See NextAuth.js documentation.
 ### Patient
 
 #### GET `/api/patient`
+
 Get current patient information.
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -99,9 +106,11 @@ Get current patient information.
 ```
 
 #### POST `/api/patient`
+
 Create patient profile (if doesn't exist).
 
 **Request Body**:
+
 ```json
 {
   "name": "María González",
@@ -122,6 +131,7 @@ Create patient profile (if doesn't exist).
 **Response**: Same as GET `/api/patient`
 
 #### PUT `/api/patient`
+
 Update patient information.
 
 **Request Body**: Same as POST
@@ -133,14 +143,17 @@ Update patient information.
 ### Notes
 
 #### GET `/api/notes`
+
 List all notes with pagination.
 
 **Query Parameters**:
+
 - `page` (number, default: 1)
 - `pageSize` (number, default: 20, max: 100)
 - `type` (string, optional: "TEXT" | "VOICE")
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -169,9 +182,11 @@ List all notes with pagination.
 ```
 
 #### POST `/api/notes`
+
 Create a new note.
 
 **Request Body**:
+
 ```json
 {
   "content": "Paciente descansó bien durante la noche",
@@ -180,6 +195,7 @@ Create a new note.
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -199,9 +215,11 @@ Create a new note.
 ```
 
 #### PUT `/api/notes/[id]`
+
 Update a note.
 
 **Request Body**:
+
 ```json
 {
   "content": "Paciente descansó muy bien durante la noche"
@@ -211,9 +229,11 @@ Update a note.
 **Response**: Same as POST
 
 #### DELETE `/api/notes/[id]`
+
 Delete a note.
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -228,14 +248,17 @@ Delete a note.
 ### Medical Rounds
 
 #### GET `/api/rounds`
+
 List medical rounds.
 
 **Query Parameters**:
+
 - `page` (number, default: 1)
 - `pageSize` (number, default: 20)
 - `type` (string, optional: "past" | "scheduled")
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -260,22 +283,25 @@ List medical rounds.
 ```
 
 #### POST `/api/rounds`
+
 Create a medical round record.
 
 **Request Body**:
+
 ```json
 {
   "doctorName": "Dr. García",
   "specialty": "Cardiología",
   "notes": "Paciente estable, continuar con tratamiento",
-  "scheduledAt": null,  // null for past rounds
-  "completedAt": "2024-01-26T10:00:00Z"  // null for scheduled rounds
+  "scheduledAt": null, // null for past rounds
+  "completedAt": "2024-01-26T10:00:00Z" // null for scheduled rounds
 }
 ```
 
 **Response**: Same structure as GET item
 
 #### PUT `/api/rounds/[id]`
+
 Update a medical round.
 
 **Request Body**: Same as POST
@@ -283,9 +309,11 @@ Update a medical round.
 **Response**: Same structure as GET item
 
 #### DELETE `/api/rounds/[id]`
+
 Delete a medical round.
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -298,12 +326,15 @@ Delete a medical round.
 ### Medications
 
 #### GET `/api/medications`
+
 List medications.
 
 **Query Parameters**:
+
 - `active` (boolean, optional: filter active medications)
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -334,9 +365,11 @@ List medications.
 ```
 
 #### POST `/api/medications`
+
 Add a new medication.
 
 **Request Body**:
+
 ```json
 {
   "name": "Paracetamol",
@@ -350,6 +383,7 @@ Add a new medication.
 **Response**: Same structure as GET item
 
 #### PUT `/api/medications/[id]`
+
 Update medication.
 
 **Request Body**: Same as POST
@@ -357,9 +391,11 @@ Update medication.
 **Response**: Same structure as GET item
 
 #### DELETE `/api/medications/[id]`
+
 Delete medication.
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -368,9 +404,11 @@ Delete medication.
 ```
 
 #### POST `/api/medications/[id]/log`
+
 Log medication administration.
 
 **Request Body**:
+
 ```json
 {
   "administeredAt": "2024-01-26T08:00:00Z",
@@ -379,6 +417,7 @@ Log medication administration.
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -396,9 +435,11 @@ Log medication administration.
 ```
 
 #### GET `/api/medications/[id]/logs`
+
 Get medication administration history.
 
 **Query Parameters**:
+
 - `page` (number, default: 1)
 - `pageSize` (number, default: 50)
 
@@ -409,14 +450,17 @@ Get medication administration history.
 ### Vital Signs
 
 #### GET `/api/vitals`
+
 List vital signs.
 
 **Query Parameters**:
+
 - `page` (number, default: 1)
 - `pageSize` (number, default: 50)
 - `type` (string, optional: filter by type)
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -439,9 +483,11 @@ List vital signs.
 ```
 
 #### POST `/api/vitals`
+
 Record a vital sign.
 
 **Request Body**:
+
 ```json
 {
   "type": "BLOOD_PRESSURE",
@@ -455,9 +501,11 @@ Record a vital sign.
 **Response**: Same structure as GET item
 
 #### DELETE `/api/vitals/[id]`
+
 Delete a vital sign record.
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -470,13 +518,16 @@ Delete a vital sign record.
 ### Visitors
 
 #### GET `/api/visitors`
+
 List visitors.
 
 **Query Parameters**:
+
 - `page` (number, default: 1)
 - `pageSize` (number, default: 50)
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -499,9 +550,11 @@ List visitors.
 ```
 
 #### POST `/api/visitors`
+
 Log a visitor.
 
 **Request Body**:
+
 ```json
 {
   "name": "Ana García",
@@ -515,6 +568,7 @@ Log a visitor.
 **Response**: Same structure as GET item
 
 #### PUT `/api/visitors/[id]`
+
 Update visitor log.
 
 **Request Body**: Same as POST
@@ -522,9 +576,11 @@ Update visitor log.
 **Response**: Same structure as GET item
 
 #### DELETE `/api/visitors/[id]`
+
 Delete visitor log.
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -537,14 +593,17 @@ Delete visitor log.
 ### Questions for Doctors
 
 #### GET `/api/questions`
+
 List questions.
 
 **Query Parameters**:
+
 - `page` (number, default: 1)
 - `pageSize` (number, default: 50)
 - `status` (string, optional: "PENDING" | "ASKED" | "ANSWERED")
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -573,9 +632,11 @@ List questions.
 ```
 
 #### POST `/api/questions`
+
 Add a question.
 
 **Request Body**:
+
 ```json
 {
   "content": "¿Cuándo podremos ajustar la medicación?",
@@ -587,9 +648,11 @@ Add a question.
 **Response**: Same structure as GET item
 
 #### PUT `/api/questions/[id]`
+
 Update a question (e.g., mark as asked, add answer).
 
 **Request Body**:
+
 ```json
 {
   "status": "ANSWERED",
@@ -600,9 +663,11 @@ Update a question (e.g., mark as asked, add answer).
 **Response**: Same structure as GET item
 
 #### DELETE `/api/questions/[id]`
+
 Delete a question.
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -611,9 +676,11 @@ Delete a question.
 ```
 
 #### POST `/api/questions/auto-extract` 🔒 Premium
+
 Auto-extract questions from recent notes using AI.
 
 **Request Body**:
+
 ```json
 {
   "lookbackHours": 48
@@ -621,6 +688,7 @@ Auto-extract questions from recent notes using AI.
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -642,6 +710,7 @@ Auto-extract questions from recent notes using AI.
 ```
 
 **Error (if not premium)**:
+
 ```json
 {
   "success": false,
@@ -657,9 +726,11 @@ Auto-extract questions from recent notes using AI.
 ### Timeline
 
 #### GET `/api/timeline`
+
 Get unified timeline of all events.
 
 **Query Parameters**:
+
 - `page` (number, default: 1)
 - `pageSize` (number, default: 50)
 - `type` (string, optional: filter by event type)
@@ -667,6 +738,7 @@ Get unified timeline of all events.
 - `endDate` (ISO string, optional)
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -708,9 +780,11 @@ Get unified timeline of all events.
 ### AI Chat 🔒 Premium
 
 #### POST `/api/chat`
+
 Ask a question to AI assistant.
 
 **Request Body**:
+
 ```json
 {
   "message": "¿Cómo ha evolucionado la presión arterial?"
@@ -718,6 +792,7 @@ Ask a question to AI assistant.
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -743,6 +818,7 @@ Ask a question to AI assistant.
 ```
 
 **Error (insufficient data)**:
+
 ```json
 {
   "success": true,
@@ -759,9 +835,11 @@ Ask a question to AI assistant.
 ### Daily Recap 🔒 Premium
 
 #### POST `/api/recap/generate`
+
 Generate daily recap.
 
 **Request Body**:
+
 ```json
 {
   "date": "2024-01-26"
@@ -769,6 +847,7 @@ Generate daily recap.
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -798,9 +877,7 @@ Generate daily recap.
       },
       "vitals": {
         "count": 4,
-        "changes": [
-          "Presión arterial: mejoría (140/90 → 120/80)"
-        ]
+        "changes": ["Presión arterial: mejoría (140/90 → 120/80)"]
       },
       "visitors": {
         "count": 2,
@@ -821,6 +898,7 @@ Generate daily recap.
 ```
 
 #### GET `/api/recap/[date]`
+
 Get cached recap for a specific date.
 
 **Response**: Same as POST `/api/recap/generate`
@@ -830,9 +908,11 @@ Get cached recap for a specific date.
 ### WhatsApp Integration
 
 #### GET `/api/webhooks/whatsapp`
+
 Webhook verification endpoint (called by Meta).
 
 **Query Parameters**:
+
 - `hub.mode` (string): "subscribe"
 - `hub.verify_token` (string): verification token
 - `hub.challenge` (string): challenge string to echo
@@ -840,9 +920,11 @@ Webhook verification endpoint (called by Meta).
 **Response**: Echo the challenge string
 
 #### POST `/api/webhooks/whatsapp`
+
 Receive WhatsApp messages.
 
 **Request Body** (from Meta):
+
 ```json
 {
   "entry": [
@@ -869,6 +951,7 @@ Receive WhatsApp messages.
 ```
 
 **Response**:
+
 ```json
 {
   "success": true
@@ -878,9 +961,11 @@ Receive WhatsApp messages.
 **Side Effect**: Creates a Note record from the message body.
 
 #### POST `/api/notifications/send` 🔒 Premium
+
 Send WhatsApp notification.
 
 **Request Body**:
+
 ```json
 {
   "recipients": ["34612345678"],
@@ -889,6 +974,7 @@ Send WhatsApp notification.
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -905,9 +991,11 @@ Send WhatsApp notification.
 ### Feature Flags & Admin
 
 #### GET `/api/feature-flags`
+
 Get current feature flags for user.
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -932,9 +1020,11 @@ Get current feature flags for user.
 ```
 
 #### PUT `/api/admin/feature-flags` (Admin only)
+
 Update feature flags for a patient.
 
 **Request Body**:
+
 ```json
 {
   "patientId": "uuid",
@@ -949,15 +1039,15 @@ Update feature flags for a patient.
 
 ## Error Codes
 
-| Code | HTTP Status | Description |
-|------|-------------|-------------|
-| `UNAUTHORIZED` | 401 | Not authenticated |
-| `FORBIDDEN` | 403 | Not authorized (not whitelisted) |
-| `NOT_FOUND` | 404 | Resource not found |
-| `VALIDATION_ERROR` | 400 | Invalid request data |
-| `PREMIUM_REQUIRED` | 402 | Feature requires premium |
-| `RATE_LIMIT_EXCEEDED` | 429 | Too many requests |
-| `INTERNAL_ERROR` | 500 | Server error |
+| Code                  | HTTP Status | Description                      |
+| --------------------- | ----------- | -------------------------------- |
+| `UNAUTHORIZED`        | 401         | Not authenticated                |
+| `FORBIDDEN`           | 403         | Not authorized (not whitelisted) |
+| `NOT_FOUND`           | 404         | Resource not found               |
+| `VALIDATION_ERROR`    | 400         | Invalid request data             |
+| `PREMIUM_REQUIRED`    | 402         | Feature requires premium         |
+| `RATE_LIMIT_EXCEEDED` | 429         | Too many requests                |
+| `INTERNAL_ERROR`      | 500         | Server error                     |
 
 ## Rate Limiting
 
@@ -968,6 +1058,7 @@ Update feature flags for a patient.
 ## Webhooks Security
 
 WhatsApp webhook endpoint verifies requests using:
+
 1. Verify token (for webhook setup)
 2. Signature verification (for incoming messages)
 
