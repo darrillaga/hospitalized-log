@@ -66,9 +66,11 @@ Claude Code is pre-installed in the dev container. To use it:
 ### First Time Setup
 
 1. **Authenticate Claude Code**:
+
    ```bash
    claude auth login
    ```
+
    This will open a browser to authenticate with your Anthropic account.
 
 2. **Verify installation**:
@@ -91,6 +93,7 @@ claude --project
 ### Working with Claude
 
 Inside the container, Claude has access to:
+
 - All project files
 - Git repository
 - npm scripts
@@ -98,6 +101,7 @@ Inside the container, Claude has access to:
 - All development tools
 
 You can ask Claude to:
+
 - Continue with Phase 1 (Next.js initialization)
 - Run tests and validation
 - Create new features
@@ -105,6 +109,7 @@ You can ask Claude to:
 - Review code quality
 
 **Example**: To resume where we left off:
+
 ```bash
 claude chat
 
@@ -116,6 +121,7 @@ claude chat
 ### Claude Skills
 
 This project includes custom Claude skills in `.claude/commands/`:
+
 - `/preview` - Start dev server
 - `/validate` - Run all checks before push
 - `/quality` - Code quality audit
@@ -139,6 +145,7 @@ NEXTAUTH_SECRET="dev-secret-change-in-production"
 ```
 
 You'll need to add:
+
 - Google OAuth credentials
 - OpenAI API key (for premium features)
 - WhatsApp credentials (for WhatsApp integration)
@@ -165,6 +172,7 @@ npx prisma studio
 ### From your host machine
 
 Connect to `localhost:5432` with:
+
 - **Username**: postgres
 - **Password**: postgres
 - **Database**: hospital_care
@@ -257,9 +265,7 @@ Edit `.devcontainer/devcontainer.json`:
 {
   "customizations": {
     "vscode": {
-      "extensions": [
-        "your.extension-id"
-      ]
+      "extensions": ["your.extension-id"]
     }
   }
 }

@@ -3,6 +3,7 @@
 ## Overview
 
 This app integrates with WhatsApp using the Meta WhatsApp Cloud API to:
+
 1. **Receive messages** (Free tier): Family members send messages to create notes
 2. **Send notifications** (Premium tier): App sends alerts for scheduled medical rounds
 
@@ -80,6 +81,7 @@ Your webhook URL will be: `https://your-app.vercel.app/api/webhooks/whatsapp`
 4. Click **"Verify and Save"**
 
 If verification fails, check:
+
 - Your app is deployed and accessible
 - `WHATSAPP_VERIFY_TOKEN` matches in both places
 - The webhook endpoint is correctly implemented
@@ -100,6 +102,7 @@ If verification fails, check:
 3. **Note**: This token expires in 24 hours and is only for testing
 
 Add to `.env.local`:
+
 ```bash
 WHATSAPP_ACCESS_TOKEN="your_temporary_token"
 ```
@@ -172,9 +175,11 @@ WHATSAPP_VERIFY_TOKEN="your_verify_token_here"
    - Go to Notes page
    - You should see a new note with the message content
 3. Check database:
+
    ```bash
    npx prisma studio
    ```
+
    - Open `Note` and `WhatsAppMessage` tables
    - Verify the record was created
 
@@ -254,6 +259,7 @@ For production, Meta requires message templates for outbound messages:
    - **Category**: **Utility** (transactional)
    - **Language**: **Spanish**
    - **Body**:
+
      ```
      Hola {{1}},
 
@@ -263,6 +269,7 @@ For production, Meta requires message templates for outbound messages:
 
      App: Hospital Care Coordinator
      ```
+
 4. Submit for approval
 
 ### 2. Use Template in Code
@@ -271,35 +278,32 @@ Update `/lib/whatsapp.ts` to use template:
 
 ```typescript
 async function sendNotification(to: string, doctorName: string, time: string) {
-  const response = await fetch(
-    `https://graph.facebook.com/v18.0/${PHONE_NUMBER_ID}/messages`,
-    {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${ACCESS_TOKEN}`,
-        'Content-Type': 'application/json',
+  const response = await fetch(`https://graph.facebook.com/v18.0/${PHONE_NUMBER_ID}/messages`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${ACCESS_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      messaging_product: "whatsapp",
+      to: to,
+      type: "template",
+      template: {
+        name: "medical_round_notification",
+        language: { code: "es" },
+        components: [
+          {
+            type: "body",
+            parameters: [
+              { type: "text", text: "Familia" },
+              { type: "text", text: doctorName },
+              { type: "text", text: time },
+            ],
+          },
+        ],
       },
-      body: JSON.stringify({
-        messaging_product: 'whatsapp',
-        to: to,
-        type: 'template',
-        template: {
-          name: 'medical_round_notification',
-          language: { code: 'es' },
-          components: [
-            {
-              type: 'body',
-              parameters: [
-                { type: 'text', text: 'Familia' },
-                { type: 'text', text: doctorName },
-                { type: 'text', text: time },
-              ],
-            },
-          ],
-        },
-      }),
-    }
-  );
+    }),
+  });
 
   return response.json();
 }
@@ -346,16 +350,17 @@ async function sendNotification(to: string, doctorName: string, time: string) {
 
 Common errors:
 
-| Error Code | Description | Solution |
-|------------|-------------|----------|
-| `(#131030)` | Recipient not on allow list | Add recipient in Meta dashboard |
+| Error Code  | Description                   | Solution                                   |
+| ----------- | ----------------------------- | ------------------------------------------ |
+| `(#131030)` | Recipient not on allow list   | Add recipient in Meta dashboard            |
 | `(#131047)` | Message template not approved | Use approved template or wait for approval |
-| `(#131051)` | Invalid phone number format | Use E.164 format without `+` |
-| `(#190)` | Invalid access token | Regenerate access token |
+| `(#131051)` | Invalid phone number format   | Use E.164 format without `+`               |
+| `(#190)`    | Invalid access token          | Regenerate access token                    |
 
 ## Costs
 
 ### Development (Free)
+
 - Test phone number: **Free**
 - Incoming messages: **Free**
 - Outgoing messages (test): **Free** (up to 1000/day)
@@ -370,20 +375,22 @@ Meta charges per conversation:
 **Conversation window**: 24 hours from last message
 
 **Example costs** (for 1 family with 5 members):
+
 - Incoming messages (creating notes): **Free** (under 1000/month)
 - Outgoing notifications (2/day): ~€3/month
 
 ## Security Best Practices
 
 1. **Verify webhook signature**:
+
    ```typescript
-   import crypto from 'crypto';
+   import crypto from "crypto";
 
    function verifySignature(payload: string, signature: string): boolean {
      const hash = crypto
-       .createHmac('sha256', process.env.WHATSAPP_APP_SECRET!)
+       .createHmac("sha256", process.env.WHATSAPP_APP_SECRET!)
        .update(payload)
-       .digest('hex');
+       .digest("hex");
      return `sha256=${hash}` === signature;
    }
    ```

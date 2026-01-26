@@ -5,11 +5,13 @@ Start the development server and preview the application in your browser.
 ## Instructions
 
 1. Install dependencies (if not already installed):
+
    ```bash
    npm install
    ```
 
 2. Start the development server:
+
    ```bash
    npm run dev
    ```
@@ -29,6 +31,7 @@ Start the development server and preview the application in your browser.
 ## Troubleshooting
 
 If the server doesn't start:
+
 - Check if port 3000 is already in use
 - Verify all environment variables are set in `.env.local`
 - Run `npm install` to ensure dependencies are up to date

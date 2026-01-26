@@ -1,0 +1,9 @@
+node_modules
+.next
+.vercel
+coverage
+*.log
+.env*
+!.env.example
+pnpm-lock.yaml
+package-lock.json

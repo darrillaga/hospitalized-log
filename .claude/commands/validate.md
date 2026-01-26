@@ -7,26 +7,31 @@ Run all quality checks before pushing code to ensure CI will pass.
 Run all validation checks:
 
 1. **Lint**: Check code style
+
    ```bash
    npm run lint
    ```
 
 2. **Type Check**: Verify TypeScript types
+
    ```bash
    npm run type-check
    ```
 
 3. **Format Check**: Verify code formatting
+
    ```bash
    npm run format:check
    ```
 
 4. **Tests**: Run all tests
+
    ```bash
    npm run test
    ```
 
 5. **Test Coverage**: Ensure 80%+ coverage
+
    ```bash
    npm run test:coverage
    ```
@@ -50,28 +55,34 @@ All commands should exit with status code 0 (success).
 ## Fixing Issues
 
 ### Lint Errors
+
 ```bash
 npm run lint:fix
 ```
 
 ### Format Errors
+
 ```bash
 npm run format
 ```
 
 ### Type Errors
+
 - Fix manually based on TypeScript error messages
 - Run `npm run type-check` to verify
 
 ### Test Failures
+
 - Fix failing tests
 - Run individual test: `npm run test -- path/to/test.spec.ts`
 
 ### Coverage Below 80%
+
 - Add tests for untested code
 - Check coverage report: `open coverage/index.html`
 
 ### Build Errors
+
 - Check for missing dependencies
 - Verify environment variables in `.env.local`
 - Fix any import/export errors
