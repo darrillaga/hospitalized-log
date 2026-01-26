@@ -12,7 +12,7 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     && apt-get clean -y && rm -rf /var/lib/apt/lists/*
 
 # Install global npm packages
-RUN npm install -g npm@latest
+RUN npm install -g npm@latest @anthropic-ai/claude-code
 
 # Set up workspace
 WORKDIR /workspace

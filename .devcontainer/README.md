@@ -6,6 +6,7 @@ This project includes a complete development container configuration for a consi
 
 - **Node.js 20** - Latest LTS version
 - **PostgreSQL 16** - Database server
+- **Claude Code CLI** - AI-powered development assistant
 - **GitHub CLI** - For repository management
 - **Git** - With Oh My Zsh
 - **VS Code Extensions** - Pre-configured extensions for optimal development
@@ -57,6 +58,75 @@ The `postCreate.sh` script automatically runs and:
 3. ✅ Creates `.env.local` with default values
 4. ✅ Runs Prisma migrations (if `prisma/` exists)
 5. ✅ Configures git
+
+## Using Claude Code
+
+Claude Code is pre-installed in the dev container. To use it:
+
+### First Time Setup
+
+1. **Authenticate Claude Code**:
+   ```bash
+   claude auth login
+   ```
+   This will open a browser to authenticate with your Anthropic account.
+
+2. **Verify installation**:
+   ```bash
+   claude --version
+   ```
+
+### Resume Development
+
+To continue working on the project with Claude:
+
+```bash
+# Start Claude Code in chat mode
+claude chat
+
+# Or use the project mode
+claude --project
+```
+
+### Working with Claude
+
+Inside the container, Claude has access to:
+- All project files
+- Git repository
+- npm scripts
+- Database (PostgreSQL)
+- All development tools
+
+You can ask Claude to:
+- Continue with Phase 1 (Next.js initialization)
+- Run tests and validation
+- Create new features
+- Fix bugs
+- Review code quality
+
+**Example**: To resume where we left off:
+```bash
+claude chat
+
+# Then tell Claude:
+# "Continue with Phase 1: Project Initialization.
+#  Initialize Next.js 14 with TypeScript, set up ESLint and Prettier."
+```
+
+### Claude Skills
+
+This project includes custom Claude skills in `.claude/commands/`:
+- `/preview` - Start dev server
+- `/validate` - Run all checks before push
+- `/quality` - Code quality audit
+
+You can use these inside Claude chat sessions.
+
+### Persistence
+
+Your Claude authentication is stored in the container and will persist across container restarts. If you rebuild the container, you'll need to authenticate again.
+
+---
 
 ## Environment Variables
 
