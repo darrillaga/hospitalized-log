@@ -16,8 +16,8 @@ export const authOptions: NextAuthOptions = {
     strategy: "jwt",
   },
   pages: {
-    signIn: "/login",
-    error: "/login",
+    signIn: "/es/login",
+    error: "/es/login",
   },
   callbacks: {
     async signIn({ user }) {

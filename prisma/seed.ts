@@ -6,10 +6,8 @@ async function main() {
   console.log("Seeding database...");
 
   // Create whitelist entries for initial users
-  // Replace these with actual emails that should have access
   const whitelistEmails: string[] = [
-    // Add your authorized emails here
-    // Example: "family.member@gmail.com"
+    "damian.arrillaga@gmail.com", // Admin user
   ];
 
   for (const email of whitelistEmails) {
