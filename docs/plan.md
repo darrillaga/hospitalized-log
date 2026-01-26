@@ -1161,6 +1161,254 @@ chore: final UI polish and accessibility improvements
 
 ---
 
+### Phase 16: MCP Server for AI Patient Actions
+
+**Branch**: `feat/mcp-server`
+**Goal**: Create an MCP (Model Context Protocol) server that exposes tools allowing AI assistants to execute actions over patient data
+
+#### Overview
+
+The MCP server provides a standardized interface for AI assistants on the site to interact with patient data through structured tools. This enables conversational AI features where the assistant can read patient information, create notes, log medical rounds, and perform other actions on behalf of the user.
+
+#### Tasks
+
+##### MCP Server Setup
+
+1. Install MCP SDK
+   ```bash
+   npm install @modelcontextprotocol/sdk
+   ```
+2. Create MCP server entry point
+   - `/lib/mcp/server.ts` - Main MCP server configuration
+   - `/lib/mcp/index.ts` - Export utilities and types
+3. Create MCP API route for SSE transport
+   - `/app/api/mcp/route.ts` - HTTP SSE endpoint for MCP communication
+4. Configure authentication middleware for MCP
+   - Verify user session before tool execution
+   - Pass user context to all tool handlers
+
+##### Patient Information Tools
+
+1. `get_patient_info` tool
+   - Get current patient details (name, room, hospital, admission date)
+   - Returns emergency contacts
+   - Calculates days hospitalized
+2. `update_patient_info` tool
+   - Update patient name, room number, floor, hospital
+   - Update emergency contacts
+   - Input validation with Zod schemas
+
+##### Notes Management Tools
+
+1. `list_notes` tool
+   - List notes with optional filters (date range, type)
+   - Pagination support (limit, offset)
+   - Returns note content, type, and timestamps
+2. `create_note` tool
+   - Create text note with content
+   - Optional category/tags
+   - Returns created note ID
+3. `get_note` tool
+   - Get single note by ID
+   - Returns full note details
+4. `update_note` tool
+   - Update note content
+   - Input: note ID, new content
+5. `delete_note` tool
+   - Delete note by ID
+   - Soft delete with confirmation
+
+##### Medical Rounds Tools
+
+1. `list_rounds` tool
+   - List past and scheduled rounds
+   - Filter by type (past/scheduled)
+   - Include doctor info and notes
+2. `log_round` tool
+   - Log a past medical round
+   - Input: doctor name, specialty, notes, date
+3. `schedule_round` tool
+   - Schedule a future round
+   - Input: doctor name, specialty, scheduled datetime, notes
+4. `update_round` tool
+   - Update round details
+   - Mark scheduled as completed
+5. `cancel_round` tool
+   - Cancel/delete a scheduled round
+
+##### Health Tracking Tools
+
+1. `list_medications` tool
+   - List current medications
+   - Include dosage, frequency, schedule
+2. `add_medication` tool
+   - Add new medication to patient
+   - Input: name, dosage, frequency, start date
+3. `log_medication_given` tool
+   - Log medication administration
+   - Input: medication ID, timestamp, notes
+4. `record_vital_sign` tool
+   - Record vital sign measurement
+   - Input: type (blood pressure, temperature, oxygen, heart rate, pain level), value, notes
+5. `list_vitals` tool
+   - List vital sign history
+   - Filter by type and date range
+6. `log_visitor` tool
+   - Log visitor entry
+   - Input: name, relationship, arrival time
+7. `mark_visitor_left` tool
+   - Mark visitor departure
+   - Input: visitor ID, departure time
+
+##### Questions Management Tools
+
+1. `list_questions` tool
+   - List questions by status (pending, asked, answered)
+   - Filter by priority
+2. `add_question` tool
+   - Add question for doctor
+   - Input: content, priority (low/medium/high)
+3. `mark_question_asked` tool
+   - Mark question as asked
+   - Input: question ID
+4. `record_answer` tool
+   - Record doctor's answer
+   - Input: question ID, answer content
+
+##### Timeline Tools
+
+1. `get_timeline` tool
+   - Get unified timeline of all events
+   - Filter by event types
+   - Pagination support
+   - Date range filtering
+
+##### AI-Specific Tools (Premium)
+
+1. `generate_daily_recap` tool
+   - Generate AI-powered daily summary
+   - Check premium feature flag
+   - Returns structured recap
+2. `extract_questions_from_notes` tool
+   - AI auto-extract potential questions from recent notes
+   - Check premium feature flag
+   - Returns suggested questions with sources
+
+#### MCP Tool Schema Example
+
+```typescript
+// /lib/mcp/tools/notes.ts
+import { z } from 'zod';
+import { McpTool } from '../types';
+
+export const createNoteTool: McpTool = {
+  name: 'create_note',
+  description: 'Create a new note for the patient. Use this to record observations, events, or any information about the patient\'s care.',
+  inputSchema: z.object({
+    content: z.string().min(1).max(10000).describe('The note content'),
+    type: z.enum(['TEXT', 'VOICE']).default('TEXT').describe('Note type'),
+  }),
+  handler: async (input, context) => {
+    // Verify authorization
+    // Create note via Prisma
+    // Return result
+  },
+};
+```
+
+#### Security & Authorization
+
+1. Session validation
+   - All tools require valid user session
+   - Check whitelist membership
+   - Pass user ID to all database operations
+2. Patient access control
+   - Verify user has access to patient
+   - Check patient-user relationship
+3. Feature flag enforcement
+   - Premium tools check feature flags
+   - Return graceful error if not authorized
+4. Rate limiting
+   - Implement per-user rate limits
+   - Prevent abuse of AI-powered tools
+5. Audit logging
+   - Log all tool invocations
+   - Store: user, tool, input (sanitized), result, timestamp
+
+#### Testing
+
+- Unit tests:
+  - `lib/mcp/tools/*.test.ts` - Test each tool handler
+  - `lib/mcp/server.test.ts` - Test server configuration
+  - Test authorization checks
+- Integration tests:
+  - Test full MCP request/response cycle
+  - Test with mocked AI client
+  - Test rate limiting
+  - Test audit logging
+
+#### Commits
+
+```
+feat: setup MCP server with SDK
+
+- Install @modelcontextprotocol/sdk
+- Create server configuration
+- Add API route for SSE transport
+- Configure auth middleware
+
+feat: implement patient info MCP tools
+
+- get_patient_info tool
+- update_patient_info tool
+- Input validation with Zod
+
+feat: add notes management MCP tools
+
+- list_notes, create_note, get_note
+- update_note, delete_note
+- Full CRUD operations
+
+feat: implement medical rounds MCP tools
+
+- list_rounds, log_round, schedule_round
+- update_round, cancel_round
+
+feat: add health tracking MCP tools
+
+- Medications: list, add, log given
+- Vital signs: record, list
+- Visitors: log entry/exit
+
+feat: create questions MCP tools
+
+- list_questions, add_question
+- mark_question_asked, record_answer
+
+feat: add timeline and AI MCP tools
+
+- get_timeline with filters
+- generate_daily_recap (premium)
+- extract_questions_from_notes (premium)
+
+feat: implement MCP security layer
+
+- Session validation middleware
+- Patient access control
+- Rate limiting
+- Audit logging
+
+test: add MCP server tests
+
+- Unit tests for all tools
+- Integration tests for full cycle
+- Security and authorization tests
+```
+
+**Checkpoint**: AI assistant can execute patient actions via MCP tools
+
+---
+
 ## Timeline Estimate
 
 - **Phase 0**: 1 hour - Foundation
@@ -1179,8 +1427,9 @@ chore: final UI polish and accessibility improvements
 - **Phase 13**: 6 hours - Testing & coverage
 - **Phase 14**: 2 hours - CI/CD
 - **Phase 15**: 2 hours - Documentation
+- **Phase 16**: 6 hours - MCP Server for AI patient actions
 
-**Total**: ~51 hours of development
+**Total**: ~57 hours of development
 
 ## Success Criteria
 
@@ -1194,3 +1443,6 @@ chore: final UI polish and accessibility improvements
 - ✅ Spanish i18n complete
 - ✅ WhatsApp integration working
 - ✅ AI features with zero-hallucination safeguards
+- ✅ MCP server exposing all patient actions as tools
+- ✅ AI assistants can execute patient actions via MCP
+- ✅ MCP security layer with auth, rate limiting, and audit logging
