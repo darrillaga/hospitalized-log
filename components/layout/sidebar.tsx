@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useSession } from "next-auth/react";
 import { cn } from "@/lib/utils";
+import { isAdmin } from "@/lib/admin";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Home,
@@ -16,6 +18,7 @@ import {
   User,
   Settings,
   Clock,
+  Shield,
 } from "lucide-react";
 
 const navItems = [
@@ -37,9 +40,11 @@ const bottomNavItems = [
 export function Sidebar() {
   const pathname = usePathname();
   const t = useTranslations("Navigation");
+  const { data: session } = useSession();
 
   // Extract the locale from the pathname
   const locale = pathname.split("/")[1] ?? "es";
+  const userIsAdmin = isAdmin(session?.user?.email);
 
   return (
     <aside className="hidden w-64 shrink-0 border-r bg-background md:block">
@@ -80,6 +85,20 @@ export function Sidebar() {
 
         <div className="border-t px-3 py-4">
           <nav className="flex flex-col gap-1">
+            {userIsAdmin && (
+              <Link
+                href={`/${locale}/admin/whitelist`}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+                  pathname.includes("/admin")
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <Shield className="h-4 w-4" />
+                {t("admin")}
+              </Link>
+            )}
             {bottomNavItems.map((item) => {
               const href = `/${locale}${item.href}`;
               const isActive = pathname.startsWith(href);

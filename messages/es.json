@@ -37,6 +37,7 @@
     "questions": "Preguntas",
     "patient": "Paciente",
     "settings": "Configuración",
+    "admin": "Administración",
     "logout": "Cerrar sesión"
   },
   "Auth": {
