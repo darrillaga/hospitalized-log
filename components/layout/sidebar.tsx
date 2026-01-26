@@ -19,6 +19,8 @@ import {
   Settings,
   Clock,
   Shield,
+  Bot,
+  Sparkles,
 } from "lucide-react";
 
 const navItems = [
@@ -30,6 +32,8 @@ const navItems = [
   { href: "/vitals", icon: Activity, labelKey: "vitals" },
   { href: "/visitors", icon: Users, labelKey: "visitors" },
   { href: "/questions", icon: HelpCircle, labelKey: "questions" },
+  { href: "/chat", icon: Bot, labelKey: "chat" },
+  { href: "/recap", icon: Sparkles, labelKey: "recap" },
 ];
 
 const bottomNavItems = [
