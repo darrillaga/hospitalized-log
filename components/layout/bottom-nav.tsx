@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { Home, FileText, Stethoscope, Pill, HelpCircle } from "lucide-react";
+import { Home, FileText, Stethoscope, Pill, Bot } from "lucide-react";
 
 const navItems = [
   { href: "/dashboard", icon: Home, labelKey: "home" },
   { href: "/notes", icon: FileText, labelKey: "notes" },
   { href: "/rounds", icon: Stethoscope, labelKey: "rounds" },
   { href: "/medications", icon: Pill, labelKey: "medications" },
-  { href: "/questions", icon: HelpCircle, labelKey: "questions" },
+  { href: "/chat", icon: Bot, labelKey: "chat" },
 ];
 
 export function BottomNav() {

@@ -35,6 +35,8 @@
     "vitals": "Signos Vitales",
     "visitors": "Visitantes",
     "questions": "Preguntas",
+    "chat": "Asistente IA",
+    "recap": "Resumen Diario",
     "patient": "Paciente",
     "settings": "Configuración",
     "admin": "Administración",
@@ -149,6 +151,15 @@
     "emergencyContacts": "Contactos de emergencia",
     "addContact": "Agregar contacto",
     "daysHospitalized": "{{count}} días hospitalizado"
+  },
+  "Chat": {
+    "title": "Asistente IA",
+    "placeholder": "Escribe tu pregunta...",
+    "emptyState": "Pregúntame sobre el paciente"
+  },
+  "Recap": {
+    "title": "Resumen Diario",
+    "emptyState": "Genera un resumen del día"
   },
   "Errors": {
     "generic": "Ha ocurrido un error. Por favor, intenta de nuevo.",
