@@ -50,6 +50,120 @@ export async function generateChatCompletion(
   }
 }
 
+export interface MedicationAnalysisResult {
+  identified: {
+    name: string;
+    dosageForm: string;
+    strength: string;
+    manufacturer: string;
+  };
+  suggestions: {
+    name: string;
+    dosage: string;
+    frequency: string;
+  };
+  interactions: Array<{
+    medicationName: string;
+    severity: "low" | "moderate" | "severe";
+    description: string;
+  }>;
+  warnings: string[];
+  confidence: "high" | "medium" | "low";
+  rawDescription: string;
+}
+
+export async function analyzeMedicationImage(
+  imageUrl: string,
+  existingMedications: Array<{ name: string; dosage: string }>
+): Promise<MedicationAnalysisResult | null> {
+  const client = getOpenAIClient();
+  if (!client) {
+    return null;
+  }
+
+  const existingMedsText =
+    existingMedications.length > 0
+      ? existingMedications.map((m) => `- ${m.name} (${m.dosage})`).join("\n")
+      : "No hay medicamentos registrados actualmente.";
+
+  try {
+    const response = await client.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content: `Eres un farmacéutico experto que analiza imágenes de medicamentos. Tu tarea es:
+1. Identificar el medicamento en la imagen (nombre, forma farmacéutica, concentración, fabricante)
+2. Sugerir valores para un formulario de registro (nombre, dosis, frecuencia)
+3. Verificar posibles interacciones con los medicamentos actuales del paciente
+4. Alertar sobre precauciones importantes
+
+Medicamentos actuales del paciente:
+${existingMedsText}
+
+IMPORTANTE:
+- Responde SIEMPRE en español
+- Sé preciso y conservador en tus identificaciones
+- Si no puedes identificar el medicamento con certeza, indica baja confianza
+- Responde ÚNICAMENTE con un JSON válido, sin texto adicional ni markdown
+
+Formato de respuesta JSON:
+{
+  "identified": {
+    "name": "nombre del medicamento",
+    "dosageForm": "forma farmacéutica (tableta, cápsula, jarabe, etc.)",
+    "strength": "concentración (ej: 500mg)",
+    "manufacturer": "fabricante si es visible, o 'No identificado'"
+  },
+  "suggestions": {
+    "name": "nombre sugerido para el formulario",
+    "dosage": "dosis sugerida (ej: 500mg)",
+    "frequency": "frecuencia sugerida (ej: Cada 8 horas)"
+  },
+  "interactions": [
+    {
+      "medicationName": "nombre del medicamento con el que interactúa",
+      "severity": "low|moderate|severe",
+      "description": "descripción breve de la interacción"
+    }
+  ],
+  "warnings": ["advertencia 1", "advertencia 2"],
+  "confidence": "high|medium|low",
+  "rawDescription": "descripción general del medicamento identificado"
+}`,
+        },
+        {
+          role: "user",
+          content: [
+            {
+              type: "text",
+              text: "Analiza esta imagen de medicamento e identifica el medicamento, sugiere valores para el formulario y verifica interacciones con los medicamentos actuales del paciente.",
+            },
+            {
+              type: "image_url",
+              image_url: {
+                url: imageUrl,
+                detail: "high",
+              },
+            },
+          ],
+        },
+      ],
+      temperature: 0.2,
+      max_tokens: 1500,
+    });
+
+    const content = response.choices[0]?.message?.content;
+    if (!content) return null;
+
+    const parsed = JSON.parse(content) as MedicationAnalysisResult;
+    return parsed;
+  } catch (error) {
+    console.error("Medication image analysis error:", error);
+    return null;
+  }
+}
+
 export async function extractQuestionsFromNotes(
   notes: Array<{ content: string; createdAt: Date }>
 ): Promise<string[]> {
@@ -247,4 +361,96 @@ REGLAS ESTRICTAS:
     console.error("OpenAI structured output error:", error);
     return null;
   }
+}
+
+export interface ProposedAction {
+  tool: string;
+  input: Record<string, unknown>;
+  description: string;
+  reasoning: string;
+}
+
+/**
+ * Use OpenAI function calling to evaluate which MCP tools should be called
+ * for a user's action request.
+ */
+export async function evaluateMcpActions(
+  message: string,
+  patientContext: string,
+  tools: Array<{
+    type: "function";
+    function: { name: string; description: string; parameters: Record<string, unknown> };
+  }>
+): Promise<ProposedAction[]> {
+  const client = getOpenAIClient();
+  if (!client) return [];
+
+  try {
+    const response = await client.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content: `Eres un asistente que ayuda a familias de pacientes hospitalizados a realizar acciones sobre los datos del paciente. Analiza el mensaje del usuario y propone las herramientas necesarias para cumplir su solicitud.
+
+Contexto del paciente:
+${patientContext}
+
+REGLAS:
+- Solo propón acciones que estén claramente respaldadas por el mensaje del usuario.
+- No inventes datos que el usuario no haya mencionado.
+- Si el usuario menciona una acción específica, usa la herramienta más apropiada.
+- Si no estás seguro, no propongas la acción.`,
+        },
+        { role: "user", content: message },
+      ],
+      tools,
+      tool_choice: "auto",
+      temperature: 0.1,
+      max_tokens: 2000,
+    });
+
+    const toolCalls = response.choices[0]?.message?.tool_calls;
+    if (!toolCalls || toolCalls.length === 0) return [];
+
+    return toolCalls
+      .filter((tc): tc is Extract<typeof tc, { type: "function" }> => tc.type === "function")
+      .map((tc) => {
+        const parsedInput = JSON.parse(tc.function.arguments) as Record<string, unknown>;
+        return {
+          tool: tc.function.name,
+          input: parsedInput,
+          description: getActionDescription(tc.function.name, parsedInput),
+          reasoning: `El usuario solicitó una acción que corresponde a ${tc.function.name}.`,
+        };
+      });
+  } catch (error) {
+    console.error("OpenAI tool calling error:", error);
+    return [];
+  }
+}
+
+function getActionDescription(toolName: string, input: Record<string, unknown>): string {
+  const descriptions: Record<string, (input: Record<string, unknown>) => string> = {
+    create_note: (i) => `Crear nota: "${String(i.content ?? "").slice(0, 50)}..."`,
+    log_round: (i) => `Registrar ronda médica con ${i.doctorName ?? "doctor"}`,
+    schedule_round: (i) => `Programar ronda médica con ${i.doctorName ?? "doctor"}`,
+    record_vital_sign: (i) => `Registrar signo vital: ${i.type} = ${i.value} ${i.unit ?? ""}`,
+    add_medication: (i) => `Agregar medicamento: ${i.name ?? ""} ${i.dosage ?? ""}`,
+    log_visitor: (i) => `Registrar visitante: ${i.name ?? ""}`,
+    add_question: (i) => `Agregar pregunta: "${String(i.content ?? "").slice(0, 50)}..."`,
+    update_patient_info: () => "Actualizar información del paciente",
+    log_medication_given: () => "Registrar administración de medicamento",
+    mark_visitor_left: () => "Marcar salida de visitante",
+    mark_question_asked: () => "Marcar pregunta como realizada",
+    record_answer: () => "Registrar respuesta del doctor",
+    update_note: () => "Actualizar nota existente",
+    delete_note: () => "Eliminar nota",
+    update_round: () => "Actualizar ronda médica",
+    cancel_round: () => "Cancelar ronda médica",
+  };
+
+  const descFn = descriptions[toolName];
+  if (descFn) return descFn(input);
+  return `Ejecutar ${toolName}`;
 }
