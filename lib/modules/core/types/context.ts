@@ -1,4 +1,4 @@
-import { User, UserPatient, Patient, PatientRole } from "@prisma/client";
+import { User, Patient, PatientRole } from "@prisma/client";
 
 /**
  * User context available after authentication
