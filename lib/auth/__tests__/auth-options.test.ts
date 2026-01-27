@@ -14,6 +14,7 @@ vi.mock("@/lib/db", () => ({
       upsert: vi.fn(),
     },
   },
+  prismaBase: {},
 }));
 
 vi.mock("@/lib/admin", () => ({

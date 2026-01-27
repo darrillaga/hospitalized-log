@@ -6,6 +6,7 @@ vi.mock("next-auth", () => ({
 
 vi.mock("@/lib/db", () => ({
   prisma: {},
+  prismaBase: {},
 }));
 
 vi.mock("@/lib/admin", () => ({
