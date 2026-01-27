@@ -132,6 +132,7 @@ export function initializePremiumUserMocks(userId = "premium-1", patientId = "pa
       aiAutoExtract: true,
       aiChat: true,
       aiRecap: true,
+      aiMedicationAnalysis: true,
       multiPatient: true,
       maxPatients: 10,
     })

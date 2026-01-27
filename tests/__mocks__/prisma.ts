@@ -271,6 +271,7 @@ export function createMockFeatureFlags(
     aiAutoExtract: boolean;
     aiChat: boolean;
     aiRecap: boolean;
+    aiMedicationAnalysis: boolean;
     multiPatient: boolean;
     unlimitedMembers: boolean;
     createdAt: Date;
@@ -286,6 +287,7 @@ export function createMockFeatureFlags(
     aiAutoExtract: false,
     aiChat: false,
     aiRecap: false,
+    aiMedicationAnalysis: false,
     multiPatient: false,
     unlimitedMembers: false,
     createdAt: new Date(),

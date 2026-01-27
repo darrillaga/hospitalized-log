@@ -75,11 +75,20 @@ export default function ChatPage() {
 
       if (response.ok) {
         const data = await response.json();
+        let content: string;
+        if (data.type === "actions") {
+          const actions = data.actions as Array<{ description: string }>;
+          content = actions.length > 0
+            ? "Acciones propuestas:\n" + actions.map((a) => `• ${a.description}`).join("\n")
+            : "No se identificaron acciones para esta solicitud.";
+        } else {
+          content = data.answer;
+        }
         const assistantMessage: Message = {
           id: crypto.randomUUID(),
           role: "assistant",
-          content: data.answer,
-          sources: data.sources,
+          content,
+          sources: data.citations?.map((c: { quote: string }) => c.quote),
           timestamp: new Date(),
         };
         setMessages((prev) => [...prev, assistantMessage]);

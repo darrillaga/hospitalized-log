@@ -1,58 +1,41 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { handleCommand } from "@/lib/modules/core/core.module";
 import {
   answerQuestionCommand,
   answerQuestionSchema,
   evaluateActionsCommand,
-  evaluateActionsSchema,
 } from "@/lib/modules/ai/ai.module";
 import { classifyIntent } from "@/lib/modules/ai/ai.module";
+import { hasFeature } from "@/lib/feature-flags";
+import { ForbiddenError } from "@/lib/modules/core/errors";
+import { AnswerQuestionInput } from "@/lib/modules/ai/dto/ai.dto";
+import { CommandContext } from "@/lib/modules/core/types/context";
+
+async function chatHandler(input: AnswerQuestionInput, context: CommandContext) {
+  // 1. Feature flag check (user already authenticated by handleCommand)
+  if (!(await hasFeature(context.user!.id, "aiChat"))) {
+    throw new ForbiddenError("AI Chat is not enabled for this account");
+  }
+
+  // 2. Classify intent (now AFTER auth)
+  const intent = await classifyIntent(input.question);
+
+  // 3. Route to appropriate handler
+  if (intent === "action") {
+    const result = await evaluateActionsCommand(
+      { patientId: input.patientId, message: input.question },
+      context
+    );
+    return { type: "actions" as const, ...result };
+  }
+
+  const result = await answerQuestionCommand(input, context);
+  return { type: "answer" as const, ...result };
+}
 
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.clone().json();
-    const message = body.question ?? body.message ?? "";
-    const patientId = body.patientId ?? "";
-
-    // Classify intent
-    const intent = await classifyIntent(message);
-
-    if (intent === "action") {
-      // Route to action evaluation
-      const actionRequest = new Request(request.url, {
-        method: "POST",
-        headers: request.headers,
-        body: JSON.stringify({
-          patientId,
-          message,
-        }),
-      });
-
-      return handleCommand(new NextRequest(actionRequest), {
-        schema: evaluateActionsSchema,
-        handler: async (input, context) => {
-          const result = await evaluateActionsCommand(input, context);
-          return {
-            type: "actions" as const,
-            ...result,
-          };
-        },
-      });
-    }
-
-    // Default: route to question answering
-    return handleCommand(request, {
-      schema: answerQuestionSchema,
-      handler: async (input, context) => {
-        const result = await answerQuestionCommand(input, context);
-        return {
-          type: "answer" as const,
-          ...result,
-        };
-      },
-    });
-  } catch (error) {
-    console.error("Chat route error:", error);
-    return NextResponse.json({ error: "Error procesando el mensaje" }, { status: 500 });
-  }
+  return handleCommand(request, {
+    schema: answerQuestionSchema,
+    handler: chatHandler,
+  });
 }
