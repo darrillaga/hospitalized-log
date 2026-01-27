@@ -31,6 +31,11 @@ export const listNotesSchema = z.object({
   limit: z.coerce.number().int().positive().max(100).default(20),
 });
 
+export const importWhatsAppChatSchema = z.object({
+  patientId: z.string({ error: "patientId is required" }).min(1, "patientId is required"),
+  fileContent: z.string().min(1, "fileContent is required").max(5_000_000),
+});
+
 // ==================== Input Types ====================
 
 export type CreateNoteInput = z.infer<typeof createNoteSchema>;
@@ -38,6 +43,7 @@ export type UpdateNoteInput = z.infer<typeof updateNoteSchema>;
 export type GetNoteInput = z.infer<typeof getNoteSchema>;
 export type DeleteNoteInput = z.infer<typeof deleteNoteSchema>;
 export type ListNotesInput = z.infer<typeof listNotesSchema>;
+export type ImportWhatsAppChatInput = z.infer<typeof importWhatsAppChatSchema>;
 
 // ==================== Output Types ====================
 
@@ -71,4 +77,12 @@ export interface ListNotesOutput {
 
 export interface DeleteNoteOutput {
   success: boolean;
+}
+
+export interface ImportWhatsAppChatOutput {
+  importBatchId: string;
+  importedCount: number;
+  duplicateCount: number;
+  skippedSystemMessages: number;
+  parseErrors: number;
 }
