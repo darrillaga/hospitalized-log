@@ -3,6 +3,7 @@ import { type NextAuthOptions } from "next-auth";
 import { type Adapter } from "next-auth/adapters";
 import GoogleProvider from "next-auth/providers/google";
 import { prisma } from "@/lib/db";
+import { isPremiumEmail } from "@/lib/admin";
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma) as Adapter,
@@ -32,6 +33,34 @@ export const authOptions: NextAuthOptions = {
 
       if (!whitelistEntry || !whitelistEntry.approved) {
         return "/unauthorized";
+      }
+
+      // Auto-provision premium status for designated emails
+      if (user.id && isPremiumEmail(user.email)) {
+        await prisma.featureFlag.upsert({
+          where: { userId: user.id },
+          update: {
+            isPremium: true,
+            aiChat: true,
+            aiAutoExtract: true,
+            aiRecap: true,
+            whatsappNotifications: true,
+            multiPatient: true,
+            unlimitedMembers: true,
+            maxPatients: 10,
+          },
+          create: {
+            userId: user.id,
+            isPremium: true,
+            aiChat: true,
+            aiAutoExtract: true,
+            aiRecap: true,
+            whatsappNotifications: true,
+            multiPatient: true,
+            unlimitedMembers: true,
+            maxPatients: 10,
+          },
+        });
       }
 
       return true;
