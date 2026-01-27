@@ -48,7 +48,6 @@ export const defaultFeatureFlags = createMockFeatureFlags({
   aiAutoExtract: false,
   aiChat: false,
   aiRecap: false,
-  whatsappNotifications: false,
   multiPatient: false,
   unlimitedMembers: false,
 });
@@ -61,7 +60,6 @@ export const premiumFeatureFlags = createMockFeatureFlags({
   aiAutoExtract: true,
   aiChat: true,
   aiRecap: true,
-  whatsappNotifications: true,
   multiPatient: true,
   unlimitedMembers: true,
 });
@@ -73,7 +71,6 @@ export const adminFeatureFlags = createMockFeatureFlags({
   aiAutoExtract: true,
   aiChat: true,
   aiRecap: true,
-  whatsappNotifications: true,
   multiPatient: true,
   unlimitedMembers: true,
 });
@@ -85,7 +82,6 @@ export const aiEnabledFeatureFlags = createMockFeatureFlags({
   aiAutoExtract: true,
   aiChat: true,
   aiRecap: true,
-  whatsappNotifications: false,
   multiPatient: false,
   unlimitedMembers: false,
 });

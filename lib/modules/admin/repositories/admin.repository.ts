@@ -66,7 +66,6 @@ class AdminRepository {
       aiChat?: boolean;
       aiAutoExtract?: boolean;
       aiRecap?: boolean;
-      whatsappNotifications?: boolean;
       multiPatient?: boolean;
       unlimitedMembers?: boolean;
     }
@@ -82,7 +81,6 @@ class AdminRepository {
         aiChat: data.aiChat ?? false,
         aiAutoExtract: data.aiAutoExtract ?? false,
         aiRecap: data.aiRecap ?? false,
-        whatsappNotifications: data.whatsappNotifications ?? false,
         multiPatient: data.multiPatient ?? false,
         unlimitedMembers: data.unlimitedMembers ?? false,
       },

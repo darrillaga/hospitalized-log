@@ -6,7 +6,6 @@ export type FeatureName =
   | "aiAutoExtract"
   | "aiRecap"
   | "aiMedicationAnalysis"
-  | "whatsappNotifications"
   | "multiPatient"
   | "unlimitedMembers";
 
@@ -71,7 +70,6 @@ export async function getUserFeatures(userId: string): Promise<UserFeatures> {
       aiAutoExtract: flags.aiAutoExtract,
       aiRecap: flags.aiRecap,
       aiMedicationAnalysis: flags.aiMedicationAnalysis,
-      whatsappNotifications: flags.whatsappNotifications,
       multiPatient: flags.multiPatient,
       unlimitedMembers: flags.unlimitedMembers,
     },
@@ -189,7 +187,6 @@ export async function setPremiumStatus(
             aiAutoExtract: true,
             aiRecap: true,
             aiMedicationAnalysis: true,
-            whatsappNotifications: true,
             multiPatient: true,
             maxPatients: PREMIUM_LIMITS.maxPatients,
           }
@@ -203,7 +200,6 @@ export async function setPremiumStatus(
       aiAutoExtract: isPremium,
       aiRecap: isPremium,
       aiMedicationAnalysis: isPremium,
-      whatsappNotifications: isPremium,
       multiPatient: isPremium,
       maxPatients: isPremium ? PREMIUM_LIMITS.maxPatients : FREE_TIER_LIMITS.maxPatients,
     },
@@ -231,10 +227,6 @@ export function getPremiumFeatureDescriptions(): Record<
     aiRecap: {
       title: "Resumen Diario",
       description: "Recibe resumenes diarios generados por IA",
-    },
-    whatsappNotifications: {
-      title: "Notificaciones WhatsApp",
-      description: "Recibe recordatorios de rondas medicas por WhatsApp",
     },
     multiPatient: {
       title: "Multiples Pacientes",

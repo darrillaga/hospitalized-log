@@ -37,8 +37,6 @@ vi.mock("@/lib/auth/options", () => ({
 // Mock OpenAI
 vi.mock("openai", () => import("./__mocks__/openai"));
 
-// Mock WhatsApp
-vi.mock("@/lib/whatsapp", () => import("./__mocks__/whatsapp"));
 
 // Reset mocks between tests
 beforeEach(() => {

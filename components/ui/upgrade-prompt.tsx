@@ -23,7 +23,6 @@ const premiumBenefits = [
   "Asistente IA para consultas sobre el paciente",
   "Resumen diario automatico",
   "Preguntas extraidas automaticamente",
-  "Notificaciones por WhatsApp",
   "Hasta 10 pacientes",
   "Hasta 100 miembros por paciente",
   "Retencion de datos de 5 anos",

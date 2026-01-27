@@ -18,10 +18,7 @@ import {
   Phone,
   Plus,
   Trash2,
-  Bell,
-  ChevronRight,
 } from "lucide-react";
-import Link from "next/link";
 import { toast } from "sonner";
 import { format, differenceInDays } from "date-fns";
 import { es } from "date-fns/locale";
@@ -364,31 +361,6 @@ export default function PatientSettingsPage() {
           )}
         </CardContent>
       </Card>
-
-      {/* Notification Settings Link */}
-      {patientDetails && (
-        <Card>
-          <CardContent className="p-0">
-            <Link
-              href={`/es/p/${patientId}/settings/notifications`}
-              className="flex items-center justify-between p-4 transition-colors hover:bg-muted/50"
-            >
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                  <Bell className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="font-medium">Notificaciones</p>
-                  <p className="text-sm text-muted-foreground">
-                    Configura recordatorios por WhatsApp
-                  </p>
-                </div>
-              </div>
-              <ChevronRight className="h-5 w-5 text-muted-foreground" />
-            </Link>
-          </CardContent>
-        </Card>
-      )}
 
       {/* Member Management */}
       {patientDetails && (

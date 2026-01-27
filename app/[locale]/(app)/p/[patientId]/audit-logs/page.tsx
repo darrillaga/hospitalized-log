@@ -57,8 +57,6 @@ const ENTITY_TYPES = [
   "Question",
   "Patient",
   "UserPatient",
-  "WhatsAppMessage",
-  "Notification",
   "FeatureFlag",
   "WhitelistEntry",
 ];

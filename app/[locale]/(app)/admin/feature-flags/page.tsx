@@ -42,7 +42,6 @@ interface UserWithFlags {
     aiChat: boolean;
     aiAutoExtract: boolean;
     aiRecap: boolean;
-    whatsappNotifications: boolean;
     multiPatient: boolean;
     unlimitedMembers: boolean;
     aiMedicationAnalysis: boolean;
@@ -57,7 +56,6 @@ interface EditingFlags {
   aiChat: boolean;
   aiAutoExtract: boolean;
   aiRecap: boolean;
-  whatsappNotifications: boolean;
   multiPatient: boolean;
   unlimitedMembers: boolean;
   aiMedicationAnalysis: boolean;
@@ -116,7 +114,6 @@ export default function AdminFeatureFlagsPage() {
       aiChat: flags?.aiChat ?? false,
       aiAutoExtract: flags?.aiAutoExtract ?? false,
       aiRecap: flags?.aiRecap ?? false,
-      whatsappNotifications: flags?.whatsappNotifications ?? false,
       multiPatient: flags?.multiPatient ?? false,
       unlimitedMembers: flags?.unlimitedMembers ?? false,
       aiMedicationAnalysis: flags?.aiMedicationAnalysis ?? false,
@@ -141,7 +138,6 @@ export default function AdminFeatureFlagsPage() {
           aiChat: editingFlags.aiChat,
           aiAutoExtract: editingFlags.aiAutoExtract,
           aiRecap: editingFlags.aiRecap,
-          whatsappNotifications: editingFlags.whatsappNotifications,
           multiPatient: editingFlags.multiPatient,
           unlimitedMembers: editingFlags.unlimitedMembers,
           aiMedicationAnalysis: editingFlags.aiMedicationAnalysis,
@@ -268,11 +264,6 @@ export default function AdminFeatureFlagsPage() {
                             Resumen
                           </Badge>
                         )}
-                        {user.featureFlags?.whatsappNotifications && (
-                          <Badge variant="outline" className="text-xs">
-                            WhatsApp
-                          </Badge>
-                        )}
                         {user.featureFlags?.multiPatient && (
                           <Badge variant="outline" className="text-xs">
                             Multi-paciente
@@ -338,7 +329,6 @@ export default function AdminFeatureFlagsPage() {
                             aiAutoExtract: true,
                             aiRecap: true,
                             aiMedicationAnalysis: true,
-                            whatsappNotifications: true,
                             multiPatient: true,
                             maxPatients: 10,
                           }
@@ -409,16 +399,6 @@ export default function AdminFeatureFlagsPage() {
                     checked={editingFlags.aiRecap}
                     onCheckedChange={(checked) =>
                       setEditingFlags({ ...editingFlags, aiRecap: checked })
-                    }
-                  />
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Notificaciones WhatsApp</span>
-                  <Switch
-                    checked={editingFlags.whatsappNotifications}
-                    onCheckedChange={(checked) =>
-                      setEditingFlags({ ...editingFlags, whatsappNotifications: checked })
                     }
                   />
                 </div>

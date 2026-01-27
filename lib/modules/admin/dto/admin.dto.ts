@@ -22,7 +22,6 @@ export const updateFeatureFlagsSchema = z.object({
   aiChat: z.boolean().optional(),
   aiAutoExtract: z.boolean().optional(),
   aiRecap: z.boolean().optional(),
-  whatsappNotifications: z.boolean().optional(),
   multiPatient: z.boolean().optional(),
   unlimitedMembers: z.boolean().optional(),
   aiMedicationAnalysis: z.boolean().optional(),

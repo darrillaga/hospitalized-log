@@ -271,7 +271,6 @@ export function createMockFeatureFlags(
     aiAutoExtract: boolean;
     aiChat: boolean;
     aiRecap: boolean;
-    whatsappNotifications: boolean;
     multiPatient: boolean;
     unlimitedMembers: boolean;
     createdAt: Date;
@@ -287,44 +286,8 @@ export function createMockFeatureFlags(
     aiAutoExtract: false,
     aiChat: false,
     aiRecap: false,
-    whatsappNotifications: false,
     multiPatient: false,
     unlimitedMembers: false,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-    ...overrides,
-  };
-}
-
-export function createMockNotification(
-  overrides: Partial<{
-    id: string;
-    patientId: string;
-    type: "ROUND_REMINDER" | "MEDICATION_REMINDER" | "GENERAL";
-    title: string;
-    body: string;
-    status: "PENDING" | "SENT" | "FAILED";
-    scheduledFor: Date | null;
-    sentAt: Date | null;
-    failedAt: Date | null;
-    errorMessage: string | null;
-    referenceId: string | null;
-    createdAt: Date;
-    updatedAt: Date;
-  }> = {}
-) {
-  return {
-    id: "notification-1",
-    patientId: "patient-1",
-    type: "GENERAL" as const,
-    title: "Test Notification",
-    body: "Test notification body",
-    status: "PENDING" as const,
-    scheduledFor: null,
-    sentAt: null,
-    failedAt: null,
-    errorMessage: null,
-    referenceId: null,
     createdAt: new Date(),
     updatedAt: new Date(),
     ...overrides,
@@ -371,19 +334,3 @@ export function createMockWhitelistEntry(
   };
 }
 
-export function createMockNotificationSettings(
-  overrides: Partial<{
-    id: string;
-    patientId: string;
-    enabled: boolean;
-    roundReminderMinutes: number;
-  }> = {}
-) {
-  return {
-    id: "notification-settings-1",
-    patientId: "patient-1",
-    enabled: true,
-    roundReminderMinutes: 60,
-    ...overrides,
-  };
-}

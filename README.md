@@ -10,7 +10,7 @@
 
 Hospital Care Coordinator helps families collaborate when caring for a hospitalized family member. It provides a simple, mobile-friendly interface to log notes, track medical rounds, manage medications, record vital signs, and coordinate with doctors—all in Spanish.
 
-**Built with care** to be accessible for non-technical users, with voice input support and WhatsApp integration.
+**Built with care** to be accessible for non-technical users, with voice input support.
 
 ## Features
 
@@ -26,7 +26,6 @@ Core caregiving essentials for families:
 - **Visitor Log** - Track who visited and when
 - **Patient Info** - Room, floor, days hospitalized, emergency contacts
 - **Questions for Doctors** - Manual list of questions to ask
-- **WhatsApp Incoming** - Create notes from WhatsApp messages
 - **Single Patient** - One patient per family
 - **Up to 10 Members** - Family collaboration
 - **90 Days Retention** - Data stored for 3 months
@@ -38,7 +37,6 @@ Advanced AI and automation:
 - **AI Auto-Extract Questions** - AI identifies concerns from notes and suggests questions
 - **AI Chat Assistant** - Ask questions about patient data (grounded RAG, zero-hallucination)
 - **AI Daily Recap** - Auto-generated daily summary
-- **WhatsApp Notifications** - Outbound alerts for scheduled rounds
 - **Multi-Patient** - Support multiple patients (for medical professionals)
 - **Unlimited Members** - No limit on family collaborators
 - **Advanced Analytics** - Charts and insights
@@ -56,7 +54,6 @@ Advanced AI and automation:
 - **i18n**: next-intl (Spanish default)
 - **AI**: OpenAI GPT-4 + pgvector (RAG)
 - **Voice**: Web Speech API
-- **WhatsApp**: Meta WhatsApp Cloud API
 - **Testing**: Vitest + @vercel/agent-browser
 - **CI/CD**: GitHub Actions
 - **Deployment**: Vercel
@@ -69,7 +66,6 @@ Advanced AI and automation:
 - PostgreSQL database (or use Vercel Postgres)
 - Google OAuth credentials
 - (Optional) OpenAI API key for premium features
-- (Optional) WhatsApp Business API credentials
 
 ### Installation
 
@@ -111,10 +107,6 @@ Advanced AI and automation:
    # Premium Features (optional)
    OPENAI_API_KEY="sk-..."
 
-   # WhatsApp (optional)
-   WHATSAPP_ACCESS_TOKEN="your-token"
-   WHATSAPP_PHONE_NUMBER_ID="your-phone-number-id"
-   WHATSAPP_VERIFY_TOKEN="your-verify-token"
    ```
 
 4. **Set up the database**
@@ -289,7 +281,6 @@ Use Vercel Postgres or another PostgreSQL provider:
 
 - [Architecture](docs/architecture.md) - System design and data models
 - [API Design](docs/api-design.md) - API endpoints specification
-- [WhatsApp Integration](docs/whatsapp-integration.md) - WhatsApp setup guide
 - [Implementation Plan](docs/plan.md) - Development roadmap
 
 ## Contributing
@@ -347,9 +338,7 @@ See [docs/plan.md](docs/plan.md) for the full implementation roadmap.
 - [x] Phase 6: Health Tracking (medications, vitals, visitors)
 - [x] Phase 7: Questions for Doctors
 - [x] Phase 8: Patient Info & Dashboard
-- [x] Phase 9: WhatsApp Incoming
-- [x] Phase 10: AI Features (chat, recap, auto-extract)
-- [x] Phase 11: WhatsApp Notifications
+- [x] Phase 9: AI Features (chat, recap, auto-extract)
 - [x] Phase 12: Feature Flags & Tier Management
 - [x] Phase 13: Testing & Coverage
 - [x] Phase 14: CI/CD & Deployment
@@ -368,7 +357,6 @@ Special thanks to:
 - Next.js and Vercel teams
 - shadcn for the beautiful UI components
 - OpenAI for AI capabilities
-- Meta for WhatsApp API
 
 ---
 

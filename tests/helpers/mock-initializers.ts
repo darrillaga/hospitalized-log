@@ -9,7 +9,6 @@ import {
 } from "../__mocks__/prisma";
 import { setMockSession, clearMockSession } from "../__mocks__/next-auth";
 import { resetOpenAIMock, setOpenAIMockConfig } from "../__mocks__/openai";
-import { resetWhatsAppMock, setWhatsAppMockConfig } from "../__mocks__/whatsapp";
 import {
   testUser,
   adminUser,
@@ -29,7 +28,6 @@ export function initializeApiTestMocks() {
   resetPrismaMock();
   clearMockSession();
   resetOpenAIMock();
-  resetWhatsAppMock();
   vi.clearAllMocks();
 }
 
@@ -134,7 +132,6 @@ export function initializePremiumUserMocks(userId = "premium-1", patientId = "pa
       aiAutoExtract: true,
       aiChat: true,
       aiRecap: true,
-      whatsappNotifications: true,
       multiPatient: true,
       maxPatients: 10,
     })
@@ -159,9 +156,6 @@ export function initializeWebhookMocks() {
   initializeApiTestMocks();
 
   // Setup environment variables
-  process.env.WHATSAPP_VERIFY_TOKEN = "test-verify-token";
-  process.env.WHATSAPP_PHONE_NUMBER_ID = "123456789";
-  process.env.WHATSAPP_ACCESS_TOKEN = "test-access-token";
   process.env.CRON_SECRET = "test-cron-secret";
 }
 
@@ -179,7 +173,6 @@ export function initializeAIEnabledUserMocks(userId = "user-1", patientId = "pat
       aiAutoExtract: true,
       aiChat: true,
       aiRecap: true,
-      whatsappNotifications: false,
       multiPatient: false,
       maxPatients: 1,
     })
