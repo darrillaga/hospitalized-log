@@ -1,5 +1,11 @@
 import OpenAI from "openai";
 
+export interface StructuredAnswerResponse {
+  answer: string;
+  citations: Array<{ contextIndex: number; quote: string }>;
+  confidence: "high" | "partial" | "insufficient";
+}
+
 let openaiClient: OpenAI | null = null;
 
 export function getOpenAIClient(): OpenAI | null {
@@ -117,6 +123,37 @@ Genera un resumen en español con las siguientes secciones si aplican:
   ]);
 }
 
+const answerJsonSchema = {
+  name: "patient_answer",
+  strict: true,
+  schema: {
+    type: "object" as const,
+    properties: {
+      answer: { type: "string" as const, description: "La respuesta a la pregunta del usuario en español" },
+      citations: {
+        type: "array" as const,
+        items: {
+          type: "object" as const,
+          properties: {
+            contextIndex: { type: "number" as const, description: "Índice del contexto referenciado (basado en 0)" },
+            quote: { type: "string" as const, description: "Cita textual corta del contexto que respalda la respuesta" },
+          },
+          required: ["contextIndex", "quote"] as const,
+          additionalProperties: false,
+        },
+        description: "Citas del contexto proporcionado que respaldan la respuesta",
+      },
+      confidence: {
+        type: "string" as const,
+        enum: ["high", "partial", "insufficient"],
+        description: "Nivel de confianza: high = completamente respaldada, partial = parcialmente respaldada, insufficient = información insuficiente",
+      },
+    },
+    required: ["answer", "citations", "confidence"] as const,
+    additionalProperties: false,
+  },
+};
+
 export async function answerPatientQuestion(
   question: string,
   context: Array<{
@@ -124,26 +161,27 @@ export async function answerPatientQuestion(
     content: string;
     timestamp: Date;
   }>
-): Promise<{ answer: string; sources: string[] } | null> {
+): Promise<StructuredAnswerResponse | null> {
   if (context.length === 0) {
     return {
       answer:
         "No tengo suficiente información registrada para responder esta pregunta. Te sugiero agregar más notas o información sobre el paciente.",
-      sources: [],
+      citations: [],
+      confidence: "insufficient",
     };
   }
 
-  const contextText = context
+  const numberedContext = context
     .map(
-      (c) =>
-        `[${c.timestamp.toLocaleDateString("es")} ${c.timestamp.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })}] ${c.type}: ${c.content}`
+      (c, i) =>
+        `[${i}] [${c.timestamp.toLocaleDateString("es")} ${c.timestamp.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })}] ${c.type}: ${c.content}`
     )
     .join("\n\n");
 
   const prompt = `Basándote ÚNICAMENTE en la siguiente información registrada sobre el paciente, responde la pregunta. Si la información no es suficiente para responder, indica claramente que no tienes esa información.
 
-Información disponible:
-${contextText}
+Información disponible (cada entrada tiene un índice [N]):
+${numberedContext}
 
 Pregunta: ${question}
 
@@ -151,30 +189,53 @@ IMPORTANTE:
 - Solo usa información que esté explícitamente en los registros
 - No inventes ni asumas información médica
 - Si no hay información suficiente, dilo claramente
-- Responde en español de forma clara y concisa`;
+- Responde en español de forma clara y concisa
+- En citations, usa contextIndex para referenciar las entradas por su índice [N]
+- En citations, usa quote con una cita textual corta del contexto original`;
 
-  const response = await generateChatCompletion(
-    [
-      {
-        role: "system",
-        content:
-          "Eres un asistente que ayuda a familias de pacientes hospitalizados. Solo respondes basándote en la información registrada, nunca inventas información médica. Si no tienes información suficiente, lo indicas claramente. Siempre respondes en español.",
+  const client = getOpenAIClient();
+  if (!client) return null;
+
+  try {
+    const response = await client.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content:
+            "Eres un asistente que ayuda a familias de pacientes hospitalizados. Solo respondes basándote en la información registrada, nunca inventas información médica. Si no tienes información suficiente, lo indicas claramente. Siempre respondes en español.",
+        },
+        { role: "user", content: prompt },
+      ],
+      temperature: 0.3,
+      max_tokens: 1000,
+      response_format: {
+        type: "json_schema",
+        json_schema: answerJsonSchema,
       },
-      { role: "user", content: prompt },
-    ],
-    { temperature: 0.3 }
-  );
+    });
 
-  if (!response) return null;
+    const content = response.choices[0]?.message?.content;
+    if (!content) return null;
 
-  // Extract relevant sources based on keywords from the response
-  const sources = context
-    .filter((c) => {
-      const words = response.toLowerCase().split(/\s+/);
-      return words.some((word) => c.content.toLowerCase().includes(word) && word.length > 4);
-    })
-    .slice(0, 3)
-    .map((c) => `${c.type} (${c.timestamp.toLocaleDateString("es")})`);
+    const parsed: StructuredAnswerResponse = JSON.parse(content);
 
-  return { answer: response, sources };
+    // Validate citations: check that contextIndex is valid and quote exists in context
+    const validatedCitations = parsed.citations.filter((citation) => {
+      if (citation.contextIndex < 0 || citation.contextIndex >= context.length) {
+        return false;
+      }
+      const entry = context[citation.contextIndex]!;
+      return entry.content.toLowerCase().includes(citation.quote.toLowerCase());
+    });
+
+    return {
+      answer: parsed.answer,
+      citations: validatedCitations,
+      confidence: parsed.confidence,
+    };
+  } catch (error) {
+    console.error("OpenAI structured output error:", error);
+    return null;
+  }
 }
