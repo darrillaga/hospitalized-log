@@ -3,10 +3,7 @@ import { NotFoundError } from "@/lib/modules/core/errors";
 import { roundRepository } from "../repositories/round.repository";
 import { UpdateRoundInput } from "../dto/round.dto";
 
-export async function updateRoundCommand(
-  input: UpdateRoundInput,
-  _context: CommandContext
-) {
+export async function updateRoundCommand(input: UpdateRoundInput, _context: CommandContext) {
   const existing = await roundRepository.findById(input.id);
   if (!existing) {
     throw new NotFoundError("Round not found");

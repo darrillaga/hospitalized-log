@@ -203,7 +203,11 @@ export default function MedicationsPage() {
     }
   };
 
-  const handleApplySuggestions = (suggestions: { name: string; dosage: string; frequency: string }) => {
+  const handleApplySuggestions = (suggestions: {
+    name: string;
+    dosage: string;
+    frequency: string;
+  }) => {
     setName(suggestions.name);
     setDosage(suggestions.dosage);
     setFrequency(suggestions.frequency);
@@ -432,9 +436,7 @@ export default function MedicationsPage() {
               )}
 
               {imageUrl && !hasAiFeature && (
-                <p className="text-xs text-muted-foreground">
-                  {t("premiumFeature")}
-                </p>
+                <p className="text-xs text-muted-foreground">{t("premiumFeature")}</p>
               )}
 
               {/* Analysis Results */}

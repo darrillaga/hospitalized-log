@@ -54,10 +54,10 @@ describe("handleCommand", () => {
     vi.mocked(getAuthenticatedUser).mockResolvedValue(null);
 
     const handler = vi.fn();
-    const res = await handleCommand(
-      makeRequest({ body: { name: "test" } }),
-      { schema: testSchema, handler }
-    );
+    const res = await handleCommand(makeRequest({ body: { name: "test" } }), {
+      schema: testSchema,
+      handler,
+    });
 
     expect(res.status).toBe(401);
     expect(handler).not.toHaveBeenCalled();
@@ -67,10 +67,10 @@ describe("handleCommand", () => {
     vi.mocked(getAuthenticatedUser).mockResolvedValue(mockUser);
     const handler = vi.fn().mockResolvedValue({ ok: true });
 
-    const res = await handleCommand(
-      makeRequest({ body: { name: "hello" } }),
-      { schema: testSchema, handler }
-    );
+    const res = await handleCommand(makeRequest({ body: { name: "hello" } }), {
+      schema: testSchema,
+      handler,
+    });
 
     expect(res.status).toBe(200);
     expect(handler).toHaveBeenCalledWith(
@@ -99,14 +99,11 @@ describe("handleCommand", () => {
     vi.mocked(getAuthenticatedUser).mockResolvedValue(mockUser);
     const handler = vi.fn().mockResolvedValue({ ok: true });
 
-    await handleCommand(
-      makeRequest({ body: {} }),
-      {
-        schema: testSchema,
-        handler,
-        routeParams: { name: "fromRoute" },
-      }
-    );
+    await handleCommand(makeRequest({ body: {} }), {
+      schema: testSchema,
+      handler,
+      routeParams: { name: "fromRoute" },
+    });
 
     expect(handler).toHaveBeenCalledWith(
       expect.objectContaining({ name: "fromRoute" }),
@@ -118,10 +115,10 @@ describe("handleCommand", () => {
     vi.mocked(getAuthenticatedUser).mockResolvedValue(mockUser);
     const handler = vi.fn();
 
-    const res = await handleCommand(
-      makeRequest({ body: { name: "" } }),
-      { schema: testSchema, handler }
-    );
+    const res = await handleCommand(makeRequest({ body: { name: "" } }), {
+      schema: testSchema,
+      handler,
+    });
 
     expect(res.status).toBe(400);
     expect(handler).not.toHaveBeenCalled();
@@ -141,10 +138,10 @@ describe("handleCommand", () => {
     });
     const handler = vi.fn().mockResolvedValue({ ok: true });
 
-    await handleCommand(
-      makeRequest({ body: { name: "test", patientId: "pat-1" } }),
-      { schema: testSchema, handler }
-    );
+    await handleCommand(makeRequest({ body: { name: "test", patientId: "pat-1" } }), {
+      schema: testSchema,
+      handler,
+    });
 
     expect(validatePatientAccess).toHaveBeenCalledWith("user-1", "pat-1", undefined);
     expect(handler).toHaveBeenCalledWith(
@@ -160,10 +157,10 @@ describe("handleCommand", () => {
     vi.mocked(validatePatientAccess).mockResolvedValue(null);
     const handler = vi.fn();
 
-    const res = await handleCommand(
-      makeRequest({ body: { name: "test", patientId: "pat-1" } }),
-      { schema: testSchema, handler }
-    );
+    const res = await handleCommand(makeRequest({ body: { name: "test", patientId: "pat-1" } }), {
+      schema: testSchema,
+      handler,
+    });
 
     expect(res.status).toBe(403);
     expect(handler).not.toHaveBeenCalled();
@@ -173,10 +170,11 @@ describe("handleCommand", () => {
     vi.mocked(getAuthenticatedUser).mockResolvedValue(mockUser);
     const handler = vi.fn().mockResolvedValue({ created: true });
 
-    const res = await handleCommand(
-      makeRequest({ body: { name: "test" } }),
-      { schema: testSchema, handler, successStatus: 201 }
-    );
+    const res = await handleCommand(makeRequest({ body: { name: "test" } }), {
+      schema: testSchema,
+      handler,
+      successStatus: 201,
+    });
 
     expect(res.status).toBe(201);
   });
@@ -184,10 +182,11 @@ describe("handleCommand", () => {
   it("skips auth when requireAuth=false", async () => {
     const handler = vi.fn().mockResolvedValue({ ok: true });
 
-    const res = await handleCommand(
-      makeRequest({ body: { name: "test" } }),
-      { schema: testSchema, handler, requireAuth: false }
-    );
+    const res = await handleCommand(makeRequest({ body: { name: "test" } }), {
+      schema: testSchema,
+      handler,
+      requireAuth: false,
+    });
 
     expect(res.status).toBe(200);
     expect(getAuthenticatedUser).not.toHaveBeenCalled();
@@ -201,10 +200,10 @@ describe("handleCommand", () => {
     vi.mocked(getAuthenticatedUser).mockResolvedValue(mockUser);
     const handler = vi.fn().mockRejectedValue(new NotFoundError("Gone"));
 
-    const res = await handleCommand(
-      makeRequest({ body: { name: "test" } }),
-      { schema: testSchema, handler }
-    );
+    const res = await handleCommand(makeRequest({ body: { name: "test" } }), {
+      schema: testSchema,
+      handler,
+    });
 
     expect(res.status).toBe(404);
     const body = await res.json();
@@ -216,10 +215,10 @@ describe("handleCommand", () => {
     const handler = vi.fn().mockRejectedValue(new TypeError("oops"));
     const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
-    const res = await handleCommand(
-      makeRequest({ body: { name: "test" } }),
-      { schema: testSchema, handler }
-    );
+    const res = await handleCommand(makeRequest({ body: { name: "test" } }), {
+      schema: testSchema,
+      handler,
+    });
 
     expect(res.status).toBe(500);
     consoleSpy.mockRestore();

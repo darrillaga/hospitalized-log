@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useCallback,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 import { PatientRole } from "@prisma/client";
 
 export interface PatientWithRole {
@@ -77,9 +70,7 @@ export function PatientProvider({
 
         // Update current patient if it's in the list
         if (currentPatient) {
-          const updated = data.patients.find(
-            (p: PatientWithRole) => p.id === currentPatient.id
-          );
+          const updated = data.patients.find((p: PatientWithRole) => p.id === currentPatient.id);
           if (updated) {
             setCurrentPatient(updated);
           }

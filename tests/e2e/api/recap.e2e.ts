@@ -10,9 +10,11 @@ import { createTestRequest, parseResponse } from "../../helpers/test-client";
 
 // Mock the AI module
 vi.mock("@/lib/ai/openai", () => ({
-  generateDailyRecap: vi.fn().mockResolvedValue(
-    "Today was a productive day for the patient. Blood pressure was stable at 120/80. Dr. Smith visited for a routine checkup. One visitor came by in the afternoon."
-  ),
+  generateDailyRecap: vi
+    .fn()
+    .mockResolvedValue(
+      "Today was a productive day for the patient. Blood pressure was stable at 120/80. Dr. Smith visited for a routine checkup. One visitor came by in the afternoon."
+    ),
 }));
 
 describe("/api/recap", () => {
@@ -47,7 +49,7 @@ describe("/api/recap", () => {
       expect(response.status).toBe(400);
     });
 
-    it("returns 404 when user has no access to patient", async () => {
+    it("returns 403 when user has no access to patient", async () => {
       initializeUserWithoutPatientAccess();
 
       const request = createTestRequest("/api/recap", {
@@ -59,7 +61,7 @@ describe("/api/recap", () => {
 
       const response = await POST(request as never);
 
-      expect(response.status).toBe(404);
+      expect(response.status).toBe(403);
     });
 
     it("generates recap successfully for authorized user", async () => {

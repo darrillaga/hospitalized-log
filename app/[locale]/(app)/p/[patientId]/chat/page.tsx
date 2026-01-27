@@ -92,13 +92,25 @@ function getStatusBadge(status: ActionStatus) {
     case "pending":
       return <Badge variant="outline">Pendiente</Badge>;
     case "approved":
-      return <Badge className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">Aprobada</Badge>;
+      return (
+        <Badge className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+          Aprobada
+        </Badge>
+      );
     case "rejected":
       return <Badge variant="secondary">Rechazada</Badge>;
     case "executing":
-      return <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">Ejecutando...</Badge>;
+      return (
+        <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+          Ejecutando...
+        </Badge>
+      );
     case "executed":
-      return <Badge className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">Ejecutada</Badge>;
+      return (
+        <Badge className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+          Ejecutada
+        </Badge>
+      );
     case "failed":
       return <Badge variant="destructive">Error</Badge>;
   }
@@ -119,7 +131,7 @@ function ActionCard({
 }) {
   return (
     <Card className="border">
-      <CardContent className="p-3 space-y-2">
+      <CardContent className="space-y-2 p-3">
         <div className="flex items-center justify-between gap-2">
           <Badge variant="outline" className="text-xs font-medium">
             {getToolLabel(action.tool)}
@@ -134,7 +146,7 @@ function ActionCard({
             <Button
               size="sm"
               variant="outline"
-              className="h-7 text-xs border-green-500 text-green-700 hover:bg-green-50 dark:text-green-400 dark:hover:bg-green-950/30"
+              className="h-7 border-green-500 text-xs text-green-700 hover:bg-green-50 dark:text-green-400 dark:hover:bg-green-950/30"
               onClick={() => onApprove(index)}
             >
               <Check className="mr-1 h-3 w-3" />
@@ -143,7 +155,7 @@ function ActionCard({
             <Button
               size="sm"
               variant="outline"
-              className="h-7 text-xs border-red-500 text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
+              className="h-7 border-red-500 text-xs text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
               onClick={() => onReject(index)}
             >
               <X className="mr-1 h-3 w-3" />
@@ -153,13 +165,13 @@ function ActionCard({
         )}
 
         {action.status === "executed" && action.result && (
-          <div className="text-xs rounded bg-green-50 dark:bg-green-950/20 p-2 text-green-800 dark:text-green-300">
+          <div className="rounded bg-green-50 p-2 text-xs text-green-800 dark:bg-green-950/20 dark:text-green-300">
             Accion completada exitosamente.
           </div>
         )}
 
         {action.status === "failed" && action.result?.error && (
-          <div className="text-xs rounded bg-red-50 dark:bg-red-950/20 p-2 text-red-800 dark:text-red-300">
+          <div className="rounded bg-red-50 p-2 text-xs text-red-800 dark:bg-red-950/20 dark:text-red-300">
             Error: {action.result.error}
           </div>
         )}
@@ -310,7 +322,11 @@ export default function PatientChatPage() {
               if (m.id !== messageId || !m.actions) return m;
               const newActions = m.actions.map((a) =>
                 a.status === "executing"
-                  ? { ...a, status: "failed" as const, result: { success: false, error: "Error de servidor" } }
+                  ? {
+                      ...a,
+                      status: "failed" as const,
+                      result: { success: false, error: "Error de servidor" },
+                    }
                   : a
               );
               return { ...m, actions: newActions };
@@ -324,7 +340,11 @@ export default function PatientChatPage() {
             if (m.id !== messageId || !m.actions) return m;
             const newActions = m.actions.map((a) =>
               a.status === "executing"
-                ? { ...a, status: "failed" as const, result: { success: false, error: "Error de conexion" } }
+                ? {
+                    ...a,
+                    status: "failed" as const,
+                    result: { success: false, error: "Error de conexion" },
+                  }
                 : a
             );
             return { ...m, actions: newActions };
@@ -371,7 +391,12 @@ export default function PatientChatPage() {
               role: "assistant",
               content: "He re-evaluado las acciones pendientes:",
               actions: data.actions.map(
-                (a: { tool: string; input: Record<string, unknown>; description: string; reasoning: string }) => ({
+                (a: {
+                  tool: string;
+                  input: Record<string, unknown>;
+                  description: string;
+                  reasoning: string;
+                }) => ({
                   ...a,
                   status: "pending" as const,
                 })
@@ -501,7 +526,9 @@ export default function PatientChatPage() {
           <div className="flex flex-col items-center justify-center py-12">
             <Bot className="h-16 w-16 text-muted-foreground/30" />
             <p className="mt-4 text-center text-muted-foreground">{t("emptyState")}</p>
-            <p className="mt-2 text-sm text-muted-foreground">Prueba con alguna de estas preguntas:</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Prueba con alguna de estas preguntas:
+            </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {suggestedQuestions.map((question) => (
                 <Button
@@ -530,26 +557,26 @@ export default function PatientChatPage() {
               <div className="max-w-[85%] space-y-2">
                 <Card
                   className={
-                    message.role === "user"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted"
+                    message.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted"
                   }
                 >
                   <CardContent className="p-3">
                     <p className="whitespace-pre-wrap text-sm">{message.content}</p>
                     {message.confidence === "insufficient" && (
-                      <Alert variant="warning" className="mt-2 py-2 px-3">
+                      <Alert variant="warning" className="mt-2 px-3 py-2">
                         <AlertTriangle className="h-3 w-3" />
                         <AlertDescription className="text-xs">
-                          Informacion limitada — Esta respuesta puede no estar completamente respaldada por los registros del paciente.
+                          Informacion limitada — Esta respuesta puede no estar completamente
+                          respaldada por los registros del paciente.
                         </AlertDescription>
                       </Alert>
                     )}
                     {message.confidence === "partial" && (
-                      <Alert className="mt-2 py-2 px-3">
+                      <Alert className="mt-2 px-3 py-2">
                         <Info className="h-3 w-3" />
                         <AlertDescription className="text-xs">
-                          Informacion parcial — Parte de esta respuesta puede no estar completamente respaldada.
+                          Informacion parcial — Parte de esta respuesta puede no estar completamente
+                          respaldada.
                         </AlertDescription>
                       </Alert>
                     )}
@@ -671,7 +698,8 @@ export default function PatientChatPage() {
       <div className="flex items-center gap-2 border-t py-2 text-xs text-muted-foreground">
         <AlertCircle className="h-3 w-3" />
         <span>
-          Las respuestas se basan en la informacion registrada. Siempre consulta con el equipo medico.
+          Las respuestas se basan en la informacion registrada. Siempre consulta con el equipo
+          medico.
         </span>
       </div>
 
@@ -685,11 +713,7 @@ export default function PatientChatPage() {
           className="flex-1"
         />
         <Button type="submit" disabled={!input.trim() || isLoading || !patientId}>
-          {isLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Send className="h-4 w-4" />
-          )}
+          {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         </Button>
       </form>
     </div>

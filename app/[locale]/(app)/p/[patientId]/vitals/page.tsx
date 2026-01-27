@@ -186,7 +186,9 @@ export default function PatientVitalsPage() {
         <div>
           <h1 className="text-2xl font-bold">{t("title")}</h1>
           <p className="text-muted-foreground">
-            {patient ? `Signos vitales de ${patient.name}` : `${vitals.length} registro${vitals.length !== 1 ? "s" : ""}`}
+            {patient
+              ? `Signos vitales de ${patient.name}`
+              : `${vitals.length} registro${vitals.length !== 1 ? "s" : ""}`}
           </p>
         </div>
       </div>

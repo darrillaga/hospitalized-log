@@ -1,6 +1,10 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { GET, POST } from "@/app/api/patients/route";
-import { GET as GETPatient, PUT as PUTPatient, DELETE as DELETEPatient } from "@/app/api/patients/[patientId]/route";
+import {
+  GET as GETPatient,
+  PUT as PUTPatient,
+  DELETE as DELETEPatient,
+} from "@/app/api/patients/[patientId]/route";
 import {
   initializeAuthenticatedUserMocks,
   initializeUnauthenticatedMocks,
@@ -16,7 +20,7 @@ describe("/api/patients", () => {
     it("returns 401 when not authenticated", async () => {
       initializeUnauthenticatedMocks();
 
-      const response = await GET();
+      const response = await GET(createTestRequest("/api/patients") as never);
 
       expect(response.status).toBe(401);
       const data = await parseResponse<{ error: string }>(response);
@@ -49,7 +53,7 @@ describe("/api/patients", () => {
         updatedAt: new Date(),
       });
 
-      const response = await GET();
+      const response = await GET(createTestRequest("/api/patients") as never);
 
       expect(response.status).toBe(200);
       const data = await parseResponse<{
@@ -89,7 +93,7 @@ describe("/api/patients", () => {
         updatedAt: new Date(),
       });
 
-      const response = await GET();
+      const response = await GET(createTestRequest("/api/patients") as never);
 
       expect(response.status).toBe(200);
       const data = await parseResponse<{
@@ -289,7 +293,7 @@ describe("/api/patients/[patientId]", () => {
       expect(data.role).toBe("OWNER");
     });
 
-    it("returns 404 when user has no access to patient", async () => {
+    it("returns 403 when user has no access to patient", async () => {
       initializeUserWithoutPatientAccess();
 
       const response = await GETPatient(
@@ -297,7 +301,7 @@ describe("/api/patients/[patientId]", () => {
         createRouteContext({ patientId: "patient-1" })
       );
 
-      expect(response.status).toBe(404);
+      expect(response.status).toBe(403);
     });
   });
 
@@ -446,7 +450,10 @@ describe("/api/patients/[patientId]", () => {
 
       prismaMock.patient.delete.mockResolvedValue(patient as never);
       prismaMock.userPatient.findFirst.mockResolvedValue(remainingPatient as never);
-      prismaMock.userPatient.update.mockResolvedValue({ ...remainingPatient, isPrimary: true } as never);
+      prismaMock.userPatient.update.mockResolvedValue({
+        ...remainingPatient,
+        isPrimary: true,
+      } as never);
 
       const response = await DELETEPatient(
         createTestRequest("/api/patients/patient-1", { method: "DELETE" }) as never,

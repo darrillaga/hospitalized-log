@@ -1,7 +1,12 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { GET, POST } from "@/app/api/webhooks/whatsapp/route";
 import { initializeWebhookMocks } from "../../helpers/mock-initializers";
-import { prismaMock, createMockPatient, createMockUser, createMockNote } from "../../__mocks__/prisma";
+import {
+  prismaMock,
+  createMockPatient,
+  createMockUser,
+  createMockNote,
+} from "../../__mocks__/prisma";
 import { createTestRequest, parseResponse } from "../../helpers/test-client";
 
 describe("/api/webhooks/whatsapp", () => {

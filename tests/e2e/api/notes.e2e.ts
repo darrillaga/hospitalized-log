@@ -8,7 +8,13 @@ import {
   initializeUserWithoutPatientAccess,
 } from "../../helpers/mock-initializers";
 import { prismaMock, createMockNote } from "../../__mocks__/prisma";
-import { createTestRequest, createRouteContext, parseResponse, withPatientId, withPagination } from "../../helpers/test-client";
+import {
+  createTestRequest,
+  createRouteContext,
+  parseResponse,
+  withPatientId,
+  withPagination,
+} from "../../helpers/test-client";
 import { testPatient, textNote, voiceNote } from "../../fixtures/patients";
 
 describe("/api/notes", () => {
@@ -306,10 +312,7 @@ describe("/api/notes/[id]", () => {
         body: { content: "Updated content" },
       });
 
-      const response = await PUTNote(
-        request,
-        createRouteContext({ id: "note-1" })
-      );
+      const response = await PUTNote(request, createRouteContext({ id: "note-1" }));
 
       expect(response.status).toBe(401);
     });
@@ -329,10 +332,7 @@ describe("/api/notes/[id]", () => {
         body: { content: "Updated content" },
       });
 
-      const response = await PUTNote(
-        request,
-        createRouteContext({ id: textNote.id })
-      );
+      const response = await PUTNote(request, createRouteContext({ id: textNote.id }));
 
       expect(response.status).toBe(200);
       const data = await parseResponse<{ content: string }>(response);
@@ -349,10 +349,7 @@ describe("/api/notes/[id]", () => {
         body: { content: "Updated content" },
       });
 
-      const response = await PUTNote(
-        request,
-        createRouteContext({ id: "nonexistent" })
-      );
+      const response = await PUTNote(request, createRouteContext({ id: "nonexistent" }));
 
       expect(response.status).toBe(404);
     });
@@ -364,10 +361,7 @@ describe("/api/notes/[id]", () => {
 
       const request = createTestRequest("/api/notes/note-1", { method: "DELETE" });
 
-      const response = await DELETENote(
-        request,
-        createRouteContext({ id: "note-1" })
-      );
+      const response = await DELETENote(request, createRouteContext({ id: "note-1" }));
 
       expect(response.status).toBe(401);
     });
@@ -380,10 +374,7 @@ describe("/api/notes/[id]", () => {
 
       const request = createTestRequest("/api/notes/note-1", { method: "DELETE" });
 
-      const response = await DELETENote(
-        request,
-        createRouteContext({ id: textNote.id })
-      );
+      const response = await DELETENote(request, createRouteContext({ id: textNote.id }));
 
       expect(response.status).toBe(200);
       const data = await parseResponse<{ success: boolean }>(response);
@@ -397,10 +388,7 @@ describe("/api/notes/[id]", () => {
 
       const request = createTestRequest("/api/notes/nonexistent", { method: "DELETE" });
 
-      const response = await DELETENote(
-        request,
-        createRouteContext({ id: "nonexistent" })
-      );
+      const response = await DELETENote(request, createRouteContext({ id: "nonexistent" }));
 
       expect(response.status).toBe(404);
     });

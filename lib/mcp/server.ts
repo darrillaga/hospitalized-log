@@ -8,13 +8,7 @@ import { healthTools } from "./tools/health";
 import { questionTools } from "./tools/questions";
 
 // Combine all tools
-const allTools = [
-  ...patientTools,
-  ...noteTools,
-  ...roundTools,
-  ...healthTools,
-  ...questionTools,
-];
+const allTools = [...patientTools, ...noteTools, ...roundTools, ...healthTools, ...questionTools];
 
 // Create MCP server
 export function createMcpServer() {

@@ -85,10 +85,7 @@ describe("listMedicationsCommand", () => {
   it("passes activeOnly=true when active is 'true'", async () => {
     vi.mocked(medicationRepository.findMany).mockResolvedValue([]);
 
-    await listMedicationsCommand(
-      { patientId: "pat-1", active: "true" },
-      makeContext()
-    );
+    await listMedicationsCommand({ patientId: "pat-1", active: "true" }, makeContext());
 
     expect(medicationRepository.findMany).toHaveBeenCalledWith({
       patientId: "pat-1",
@@ -132,9 +129,9 @@ describe("getMedicationCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(medicationRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      getMedicationCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Medication not found");
+    await expect(getMedicationCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Medication not found"
+    );
   });
 });
 
@@ -146,10 +143,7 @@ describe("updateMedicationCommand", () => {
     const updated = { id: "med-1", name: "Updated" };
     vi.mocked(medicationRepository.update).mockResolvedValue(updated as never);
 
-    const result = await updateMedicationCommand(
-      { id: "med-1", name: "Updated" },
-      makeContext()
-    );
+    const result = await updateMedicationCommand({ id: "med-1", name: "Updated" }, makeContext());
 
     expect(result).toEqual(updated);
   });
@@ -157,9 +151,9 @@ describe("updateMedicationCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(medicationRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      updateMedicationCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Medication not found");
+    await expect(updateMedicationCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Medication not found"
+    );
   });
 
   it("handles date conversions", async () => {
@@ -209,9 +203,9 @@ describe("deleteMedicationCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(medicationRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      deleteMedicationCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Medication not found");
+    await expect(deleteMedicationCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Medication not found"
+    );
   });
 });
 
@@ -241,9 +235,9 @@ describe("createMedicationLogCommand", () => {
   it("throws NotFoundError when medication missing", async () => {
     vi.mocked(medicationRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      createMedicationLogCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Medication not found");
+    await expect(createMedicationLogCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Medication not found"
+    );
   });
 
   it("uses provided administeredAt", async () => {
@@ -297,8 +291,8 @@ describe("listMedicationLogsCommand", () => {
   it("throws NotFoundError when medication missing", async () => {
     vi.mocked(medicationRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      listMedicationLogsCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Medication not found");
+    await expect(listMedicationLogsCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Medication not found"
+    );
   });
 });

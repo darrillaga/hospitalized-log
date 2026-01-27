@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const createRoundSchema = z.object({
-  patientId: z.string().min(1, "patientId is required"),
+  patientId: z.string({ error: "patientId is required" }).min(1, "patientId is required"),
   doctorName: z.string().min(1),
   specialty: z.string().optional(),
   notes: z.string().min(1),
@@ -27,7 +27,7 @@ export const deleteRoundSchema = z.object({
 });
 
 export const listRoundsSchema = z.object({
-  patientId: z.string().min(1, "patientId is required"),
+  patientId: z.string({ error: "patientId is required" }).min(1, "patientId is required"),
   type: z.string().optional(), // "past" | "scheduled" | "all"
 });
 

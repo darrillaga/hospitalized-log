@@ -55,68 +55,67 @@ export const sendTextMessage = vi.fn().mockImplementation(async (to: string, bod
 /**
  * Mock send template message function
  */
-export const sendTemplateMessage = vi.fn().mockImplementation(async (
-  to: string,
-  templateName: string,
-  languageCode: string,
-  components?: Array<{ type: string; parameters: Array<{ type: string; text: string }> }>
-) => {
-  if (mockConfig.shouldFail) {
-    throw new Error(mockConfig.errorMessage);
-  }
-  return {
-    messaging_product: "whatsapp",
-    contacts: [{ input: to, wa_id: to }],
-    messages: [{ id: mockConfig.messageId }],
-  };
-});
+export const sendTemplateMessage = vi
+  .fn()
+  .mockImplementation(
+    async (
+      to: string,
+      templateName: string,
+      languageCode: string,
+      components?: Array<{ type: string; parameters: Array<{ type: string; text: string }> }>
+    ) => {
+      if (mockConfig.shouldFail) {
+        throw new Error(mockConfig.errorMessage);
+      }
+      return {
+        messaging_product: "whatsapp",
+        contacts: [{ input: to, wa_id: to }],
+        messages: [{ id: mockConfig.messageId }],
+      };
+    }
+  );
 
 /**
  * Mock send round reminder function
  */
-export const sendRoundReminder = vi.fn().mockImplementation(async (
-  phoneNumber: string,
-  patientName: string,
-  doctorName: string,
-  scheduledTime: Date
-) => {
-  if (mockConfig.shouldFail) {
-    throw new Error(mockConfig.errorMessage);
-  }
-  return {
-    messaging_product: "whatsapp",
-    contacts: [{ input: phoneNumber, wa_id: phoneNumber }],
-    messages: [{ id: mockConfig.messageId }],
-  };
-});
+export const sendRoundReminder = vi
+  .fn()
+  .mockImplementation(
+    async (phoneNumber: string, patientName: string, doctorName: string, scheduledTime: Date) => {
+      if (mockConfig.shouldFail) {
+        throw new Error(mockConfig.errorMessage);
+      }
+      return {
+        messaging_product: "whatsapp",
+        contacts: [{ input: phoneNumber, wa_id: phoneNumber }],
+        messages: [{ id: mockConfig.messageId }],
+      };
+    }
+  );
 
 /**
  * Mock verify webhook function
  */
-export const verifyWebhook = vi.fn().mockImplementation((
-  mode: string,
-  token: string,
-  challenge: string
-) => {
-  if (mode === "subscribe" && token === process.env.WHATSAPP_VERIFY_TOKEN) {
-    return challenge;
-  }
-  return null;
-});
+export const verifyWebhook = vi
+  .fn()
+  .mockImplementation((mode: string, token: string, challenge: string) => {
+    if (mode === "subscribe" && token === process.env.WHATSAPP_VERIFY_TOKEN) {
+      return challenge;
+    }
+    return null;
+  });
 
 /**
  * Mock process incoming message function
  */
-export const processIncomingMessage = vi.fn().mockImplementation(async (message: {
-  from: string;
-  body: string;
-  messageId: string;
-}) => {
-  return {
-    success: true,
-    messageId: message.messageId,
-  };
-});
+export const processIncomingMessage = vi
+  .fn()
+  .mockImplementation(async (message: { from: string; body: string; messageId: string }) => {
+    return {
+      success: true,
+      messageId: message.messageId,
+    };
+  });
 
 // Track sent messages for assertions
 const sentMessages: Array<{ to: string; body?: string; template?: string }> = [];

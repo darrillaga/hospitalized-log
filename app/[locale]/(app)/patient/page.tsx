@@ -162,7 +162,10 @@ export default function PatientPage() {
       if (response.ok) {
         setPatient((prev) =>
           prev
-            ? { ...prev, emergencyContacts: prev.emergencyContacts.filter((c) => c.id !== contactId) }
+            ? {
+                ...prev,
+                emergencyContacts: prev.emergencyContacts.filter((c) => c.id !== contactId),
+              }
             : prev
         );
         toast.success("Contacto eliminado");
@@ -329,9 +332,7 @@ export default function PatientPage() {
         <Card>
           <CardHeader>
             <CardTitle>{t("emergencyContacts")}</CardTitle>
-            <CardDescription>
-              Contactos importantes para el cuidado del paciente
-            </CardDescription>
+            <CardDescription>Contactos importantes para el cuidado del paciente</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {patient.emergencyContacts.length > 0 && (

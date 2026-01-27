@@ -80,7 +80,11 @@ export function PatientSelector({ className, variant = "default" }: PatientSelec
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className={cn("justify-between", className, variant === "compact" ? "w-[180px]" : "w-full")}
+          className={cn(
+            "justify-between",
+            className,
+            variant === "compact" ? "w-[180px]" : "w-full"
+          )}
         >
           {selectedPatient ? (
             <div className="flex items-center gap-2 truncate">

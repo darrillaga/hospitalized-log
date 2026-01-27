@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const createVisitorSchema = z.object({
-  patientId: z.string().min(1, "patientId is required"),
+  patientId: z.string({ error: "patientId is required" }).min(1, "patientId is required"),
   name: z.string().min(1),
   relationship: z.string().optional(),
   visitedAt: z.string().datetime().optional(),
@@ -21,7 +21,7 @@ export const deleteVisitorSchema = z.object({
 });
 
 export const listVisitorsSchema = z.object({
-  patientId: z.string().min(1, "patientId is required"),
+  patientId: z.string({ error: "patientId is required" }).min(1, "patientId is required"),
   limit: z.coerce.number().int().positive().max(200).default(50),
 });
 

@@ -142,10 +142,7 @@ describe("getNotificationSettingsCommand", () => {
       whatsappNotifications: true,
     } as never);
 
-    const result = await getNotificationSettingsCommand(
-      { patientId: "pat-1" },
-      makeContext()
-    );
+    const result = await getNotificationSettingsCommand({ patientId: "pat-1" }, makeContext());
 
     expect(result).toEqual({ ...settings, isPremium: true });
   });
@@ -156,10 +153,7 @@ describe("getNotificationSettingsCommand", () => {
     vi.mocked(notificationRepository.upsertSettings).mockResolvedValue(defaultSettings as never);
     vi.mocked(notificationRepository.findFeatureFlags).mockResolvedValue(null);
 
-    const result = await getNotificationSettingsCommand(
-      { patientId: "pat-1" },
-      makeContext()
-    );
+    const result = await getNotificationSettingsCommand({ patientId: "pat-1" }, makeContext());
 
     expect(notificationRepository.upsertSettings).toHaveBeenCalledWith("pat-1", {});
     expect(result).toEqual({ ...defaultSettings, isPremium: false });
@@ -173,10 +167,7 @@ describe("updateNotificationSettingsCommand", () => {
     vi.mocked(notificationRepository.findFeatureFlags).mockResolvedValue(null);
 
     await expect(
-      updateNotificationSettingsCommand(
-        { patientId: "pat-1", enabled: true },
-        makeContext()
-      )
+      updateNotificationSettingsCommand({ patientId: "pat-1", enabled: true }, makeContext())
     ).rejects.toThrow("premium");
   });
 
@@ -206,18 +197,18 @@ describe("sendNotificationCommand", () => {
   it("throws ValidationError when WhatsApp not configured", async () => {
     vi.mocked(isWhatsAppConfigured).mockReturnValue(false);
 
-    await expect(
-      sendNotificationCommand({ notificationId: "n-1" }, makeContext())
-    ).rejects.toThrow("WhatsApp is not configured");
+    await expect(sendNotificationCommand({ notificationId: "n-1" }, makeContext())).rejects.toThrow(
+      "WhatsApp is not configured"
+    );
   });
 
   it("throws ValidationError when notification not found", async () => {
     vi.mocked(isWhatsAppConfigured).mockReturnValue(true);
     vi.mocked(notificationRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      sendNotificationCommand({ notificationId: "n-1" }, makeContext())
-    ).rejects.toThrow("Notification not found");
+    await expect(sendNotificationCommand({ notificationId: "n-1" }, makeContext())).rejects.toThrow(
+      "Notification not found"
+    );
   });
 
   it("throws ForbiddenError when access denied", async () => {
@@ -229,9 +220,9 @@ describe("sendNotificationCommand", () => {
     } as never);
     vi.mocked(validatePatientAccess).mockResolvedValue(null);
 
-    await expect(
-      sendNotificationCommand({ notificationId: "n-1" }, makeContext())
-    ).rejects.toThrow("Access denied");
+    await expect(sendNotificationCommand({ notificationId: "n-1" }, makeContext())).rejects.toThrow(
+      "Access denied"
+    );
   });
 
   it("throws ForbiddenError without premium", async () => {
@@ -244,9 +235,9 @@ describe("sendNotificationCommand", () => {
     vi.mocked(validatePatientAccess).mockResolvedValue({ role: "OWNER" } as never);
     vi.mocked(notificationRepository.findFeatureFlags).mockResolvedValue(null);
 
-    await expect(
-      sendNotificationCommand({ notificationId: "n-1" }, makeContext())
-    ).rejects.toThrow("premium");
+    await expect(sendNotificationCommand({ notificationId: "n-1" }, makeContext())).rejects.toThrow(
+      "premium"
+    );
   });
 
   it("sends to PENDING recipients and updates status", async () => {
@@ -272,10 +263,7 @@ describe("sendNotificationCommand", () => {
     vi.mocked(notificationRepository.updateRecipient).mockResolvedValue({} as never);
     vi.mocked(notificationRepository.update).mockResolvedValue({} as never);
 
-    const result = await sendNotificationCommand(
-      { notificationId: "n-1" },
-      makeContext()
-    );
+    const result = await sendNotificationCommand({ notificationId: "n-1" }, makeContext());
 
     expect(result.success).toBe(true);
     expect(sendTextMessage).toHaveBeenCalledTimes(1);
@@ -293,10 +281,7 @@ describe("testNotificationCommand", () => {
     vi.mocked(isWhatsAppConfigured).mockReturnValue(false);
 
     await expect(
-      testNotificationCommand(
-        { patientId: "pat-1", phoneNumber: "+1234" },
-        makeContext()
-      )
+      testNotificationCommand({ patientId: "pat-1", phoneNumber: "+1234" }, makeContext())
     ).rejects.toThrow("WhatsApp is not configured");
   });
 
@@ -305,10 +290,7 @@ describe("testNotificationCommand", () => {
     vi.mocked(notificationRepository.findFeatureFlags).mockResolvedValue(null);
 
     await expect(
-      testNotificationCommand(
-        { patientId: "pat-1", phoneNumber: "+1234" },
-        makeContext()
-      )
+      testNotificationCommand({ patientId: "pat-1", phoneNumber: "+1234" }, makeContext())
     ).rejects.toThrow("premium");
   });
 

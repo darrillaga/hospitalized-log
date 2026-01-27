@@ -1,9 +1,6 @@
 import { NextRequest } from "next/server";
 import { handleCommandWithParams } from "@/lib/modules/core/core.module";
-import {
-  deleteWhitelistCommand,
-  deleteWhitelistSchema,
-} from "@/lib/modules/admin/admin.module";
+import { deleteWhitelistCommand, deleteWhitelistSchema } from "@/lib/modules/admin/admin.module";
 
 interface RouteParams {
   params: Promise<{ id: string }>;

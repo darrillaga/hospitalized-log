@@ -65,9 +65,7 @@ export function initializeAuthenticatedUserMocks(
   } as typeof userPatient & { patient: typeof patient });
 
   // Setup feature flags
-  prismaMock.featureFlag.findUnique.mockResolvedValue(
-    createMockFeatureFlags({ userId })
-  );
+  prismaMock.featureFlag.findUnique.mockResolvedValue(createMockFeatureFlags({ userId }));
 
   return { user, patient, userPatient };
 }
@@ -100,10 +98,7 @@ export function initializeAdminMocks(adminEmail = "admin@example.com") {
 /**
  * Initialize mocks for a premium user with AI features enabled
  */
-export function initializePremiumUserMocks(
-  userId = "premium-1",
-  patientId = "patient-1"
-) {
+export function initializePremiumUserMocks(userId = "premium-1", patientId = "patient-1") {
   initializeApiTestMocks();
 
   const user = createMockUser({
@@ -173,10 +168,7 @@ export function initializeWebhookMocks() {
 /**
  * Initialize mocks for a user with only AI features enabled (not full premium)
  */
-export function initializeAIEnabledUserMocks(
-  userId = "user-1",
-  patientId = "patient-1"
-) {
+export function initializeAIEnabledUserMocks(userId = "user-1", patientId = "patient-1") {
   const result = initializeAuthenticatedUserMocks(userId, patientId, "OWNER");
 
   // Override with AI-enabled feature flags
@@ -199,20 +191,14 @@ export function initializeAIEnabledUserMocks(
 /**
  * Initialize mocks for a viewer (read-only) user
  */
-export function initializeViewerUserMocks(
-  userId = "viewer-1",
-  patientId = "patient-1"
-) {
+export function initializeViewerUserMocks(userId = "viewer-1", patientId = "patient-1") {
   return initializeAuthenticatedUserMocks(userId, patientId, "VIEWER");
 }
 
 /**
  * Initialize mocks for a caregiver user
  */
-export function initializeCaregiverUserMocks(
-  userId = "caregiver-1",
-  patientId = "patient-1"
-) {
+export function initializeCaregiverUserMocks(userId = "caregiver-1", patientId = "patient-1") {
   return initializeAuthenticatedUserMocks(userId, patientId, "CAREGIVER");
 }
 
@@ -246,9 +232,7 @@ export function initializeUserWithoutPatientAccess(
   prismaMock.userPatient.findUnique.mockResolvedValue(null);
 
   // Setup feature flags
-  prismaMock.featureFlag.findUnique.mockResolvedValue(
-    createMockFeatureFlags({ userId })
-  );
+  prismaMock.featureFlag.findUnique.mockResolvedValue(createMockFeatureFlags({ userId }));
 
   return { user };
 }

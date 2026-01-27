@@ -48,9 +48,7 @@ function getConfig(): WhatsAppConfig | null {
 /**
  * Send a text message via WhatsApp
  */
-export async function sendTextMessage(
-  params: SendTextParams
-): Promise<SendMessageResult> {
+export async function sendTextMessage(params: SendTextParams): Promise<SendMessageResult> {
   const config = getConfig();
 
   if (!config) {
@@ -105,9 +103,7 @@ export async function sendTextMessage(
 /**
  * Send a template message via WhatsApp
  */
-export async function sendTemplateMessage(
-  params: SendTemplateParams
-): Promise<SendMessageResult> {
+export async function sendTemplateMessage(params: SendTemplateParams): Promise<SendMessageResult> {
   const config = getConfig();
 
   if (!config) {

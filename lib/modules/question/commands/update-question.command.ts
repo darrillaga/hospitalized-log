@@ -3,10 +3,7 @@ import { NotFoundError } from "@/lib/modules/core/errors";
 import { questionRepository } from "../repositories/question.repository";
 import { UpdateQuestionInput } from "../dto/question.dto";
 
-export async function updateQuestionCommand(
-  input: UpdateQuestionInput,
-  context: CommandContext
-) {
+export async function updateQuestionCommand(input: UpdateQuestionInput, context: CommandContext) {
   const existing = await questionRepository.findById(input.id);
   if (!existing) {
     throw new NotFoundError("Question not found");

@@ -21,10 +21,7 @@ export async function addMemberCommand(
   }
 
   // Check if already a member
-  const alreadyMember = await memberRepository.existsByEmail(
-    input.email,
-    input.patientId
-  );
+  const alreadyMember = await memberRepository.existsByEmail(input.email, input.patientId);
   if (alreadyMember) {
     throw new ConflictError("Este usuario ya es miembro del paciente.");
   }

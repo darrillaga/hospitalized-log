@@ -99,9 +99,7 @@ export default function AuditLogsPage() {
       if (startDate) params.set("startDate", new Date(startDate).toISOString());
       if (endDate) params.set("endDate", new Date(endDate).toISOString());
 
-      const response = await fetch(
-        `/api/patients/${patientId}/audit-logs?${params.toString()}`
-      );
+      const response = await fetch(`/api/patients/${patientId}/audit-logs?${params.toString()}`);
       if (response.ok) {
         const data = await response.json();
         setLogs(data.logs ?? []);
@@ -147,21 +145,31 @@ export default function AuditLogsPage() {
 
   const getActionLabel = (act: string) => {
     switch (act) {
-      case "CREATE": return t("actionCreate");
-      case "UPDATE": return t("actionUpdate");
-      case "DELETE": return t("actionDelete");
-      default: return act;
+      case "CREATE":
+        return t("actionCreate");
+      case "UPDATE":
+        return t("actionUpdate");
+      case "DELETE":
+        return t("actionDelete");
+      default:
+        return act;
     }
   };
 
   const getSourceLabel = (src: string) => {
     switch (src) {
-      case "COMMAND": return t("sourceCommand");
-      case "MCP": return t("sourceMcp");
-      case "WEBHOOK": return t("sourceWebhook");
-      case "AUTH": return t("sourceAuth");
-      case "SYSTEM": return t("sourceSystem");
-      default: return src;
+      case "COMMAND":
+        return t("sourceCommand");
+      case "MCP":
+        return t("sourceMcp");
+      case "WEBHOOK":
+        return t("sourceWebhook");
+      case "AUTH":
+        return t("sourceAuth");
+      case "SYSTEM":
+        return t("sourceSystem");
+      default:
+        return src;
     }
   };
 
@@ -181,9 +189,7 @@ export default function AuditLogsPage() {
         <CardContent className="pt-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="mb-1 block text-sm font-medium">
-                {t("filterByType")}
-              </label>
+              <label className="mb-1 block text-sm font-medium">{t("filterByType")}</label>
               <Select
                 value={entityType}
                 onValueChange={(val) => {
@@ -206,9 +212,7 @@ export default function AuditLogsPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-sm font-medium">
-                {t("filterByAction")}
-              </label>
+              <label className="mb-1 block text-sm font-medium">{t("filterByAction")}</label>
               <Select
                 value={action}
                 onValueChange={(val) => {
@@ -229,9 +233,7 @@ export default function AuditLogsPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-sm font-medium">
-                {t("startDate")}
-              </label>
+              <label className="mb-1 block text-sm font-medium">{t("startDate")}</label>
               <Input
                 type="date"
                 value={startDate}
@@ -243,9 +245,7 @@ export default function AuditLogsPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-sm font-medium">
-                {t("endDate")}
-              </label>
+              <label className="mb-1 block text-sm font-medium">{t("endDate")}</label>
               <Input
                 type="date"
                 value={endDate}
@@ -269,9 +269,7 @@ export default function AuditLogsPage() {
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
             <Shield className="h-12 w-12 text-muted-foreground/50" />
             <p className="mt-4 text-lg font-medium">{t("noLogs")}</p>
-            <p className="text-sm text-muted-foreground">
-              {t("noLogsDescription")}
-            </p>
+            <p className="text-sm text-muted-foreground">{t("noLogsDescription")}</p>
           </CardContent>
         </Card>
       ) : (
@@ -293,16 +291,12 @@ export default function AuditLogsPage() {
                   <Fragment key={log.id}>
                     <TableRow
                       className="cursor-pointer hover:bg-muted/50"
-                      onClick={() =>
-                        setExpandedId(expandedId === log.id ? null : log.id)
-                      }
+                      onClick={() => setExpandedId(expandedId === log.id ? null : log.id)}
                     >
                       <TableCell className="whitespace-nowrap text-sm">
                         {formatDate(log.timestamp)}
                       </TableCell>
-                      <TableCell className="text-sm">
-                        {log.userEmail ?? t("system")}
-                      </TableCell>
+                      <TableCell className="text-sm">{log.userEmail ?? t("system")}</TableCell>
                       <TableCell>
                         <span
                           className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${getActionBadgeClass(log.action)}`}
@@ -311,12 +305,10 @@ export default function AuditLogsPage() {
                         </span>
                       </TableCell>
                       <TableCell className="text-sm">{log.entityType}</TableCell>
-                      <TableCell className="max-w-[120px] truncate text-sm font-mono">
+                      <TableCell className="max-w-[120px] truncate font-mono text-sm">
                         {log.entityId}
                       </TableCell>
-                      <TableCell className="text-sm">
-                        {getSourceLabel(log.source)}
-                      </TableCell>
+                      <TableCell className="text-sm">{getSourceLabel(log.source)}</TableCell>
                     </TableRow>
                     {expandedId === log.id && (
                       <TableRow key={`${log.id}-detail`}>
@@ -324,9 +316,7 @@ export default function AuditLogsPage() {
                           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                             {log.dataBefore != null && (
                               <div>
-                                <p className="mb-1 text-sm font-semibold">
-                                  {t("before")}
-                                </p>
+                                <p className="mb-1 text-sm font-semibold">{t("before")}</p>
                                 <pre className="max-h-48 overflow-auto rounded bg-muted p-2 text-xs">
                                   {JSON.stringify(log.dataBefore, null, 2)}
                                 </pre>
@@ -334,9 +324,7 @@ export default function AuditLogsPage() {
                             )}
                             {log.dataAfter != null && (
                               <div>
-                                <p className="mb-1 text-sm font-semibold">
-                                  {t("after")}
-                                </p>
+                                <p className="mb-1 text-sm font-semibold">{t("after")}</p>
                                 <pre className="max-h-48 overflow-auto rounded bg-muted p-2 text-xs">
                                   {JSON.stringify(log.dataAfter, null, 2)}
                                 </pre>
@@ -359,9 +347,7 @@ export default function AuditLogsPage() {
 
           {/* Pagination */}
           <div className="flex items-center justify-between">
-            <p className="text-sm text-muted-foreground">
-              {pagination.total} registros
-            </p>
+            <p className="text-sm text-muted-foreground">{pagination.total} registros</p>
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"

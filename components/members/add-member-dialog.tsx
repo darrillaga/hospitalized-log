@@ -128,9 +128,7 @@ export function AddMemberDialog({
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>{t("addMember")}</DialogTitle>
-            <DialogDescription>
-              {t("addMemberDescription")}
-            </DialogDescription>
+            <DialogDescription>{t("addMemberDescription")}</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4">
@@ -171,12 +169,8 @@ export function AddMemberDialog({
                         className="gap-2"
                       >
                         <Mail className="h-4 w-4" />
-                        <span>
-                          {t("inviteEmail", { email: query })}
-                        </span>
-                        {isAdding && (
-                          <Loader2 className="ml-auto h-4 w-4 animate-spin" />
-                        )}
+                        <span>{t("inviteEmail", { email: query })}</span>
+                        {isAdding && <Loader2 className="ml-auto h-4 w-4 animate-spin" />}
                       </CommandItem>
                     </CommandGroup>
                   )}
@@ -197,13 +191,9 @@ export function AddMemberDialog({
                             </AvatarFallback>
                           </Avatar>
                           <div className="flex flex-col">
-                            <span className="text-sm">
-                              {user.name ?? user.email}
-                            </span>
+                            <span className="text-sm">{user.name ?? user.email}</span>
                             {user.name && (
-                              <span className="text-xs text-muted-foreground">
-                                {user.email}
-                              </span>
+                              <span className="text-xs text-muted-foreground">{user.email}</span>
                             )}
                           </div>
                         </CommandItem>
@@ -222,18 +212,12 @@ export function AddMemberDialog({
             {/* Member count */}
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <UserPlus className="h-4 w-4" />
-              <span>
-                {t("memberCount", { current: memberCount, max: maxMembers })}
-              </span>
+              <span>{t("memberCount", { current: memberCount, max: maxMembers })}</span>
             </div>
           </div>
 
           <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-              disabled={isAdding}
-            >
+            <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isAdding}>
               {t("cancel")}
             </Button>
           </DialogFooter>

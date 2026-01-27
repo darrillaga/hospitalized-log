@@ -45,8 +45,7 @@ export function createAuditExtension(basePrisma: PrismaClient) {
 
           const result = await query(args);
           const id =
-            (result as Record<string, unknown>)?.id ??
-            (args.where as Record<string, unknown>)?.id;
+            (result as Record<string, unknown>)?.id ?? (args.where as Record<string, unknown>)?.id;
           if (id) {
             writeAuditLog({
               action: "UPDATE",

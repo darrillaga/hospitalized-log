@@ -38,7 +38,12 @@ export function PatientCard({ patient, showActions = true }: PatientCardProps) {
   );
 
   return (
-    <Card className={cn("relative transition-shadow hover:shadow-md", patient.isPrimary && "ring-2 ring-primary/20")}>
+    <Card
+      className={cn(
+        "relative transition-shadow hover:shadow-md",
+        patient.isPrimary && "ring-2 ring-primary/20"
+      )}
+    >
       {patient.isPrimary && (
         <div className="absolute right-3 top-3">
           <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />

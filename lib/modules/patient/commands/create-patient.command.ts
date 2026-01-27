@@ -3,10 +3,7 @@ import { ForbiddenError } from "@/lib/modules/core/errors";
 import { patientRepository } from "../repositories/patient.repository";
 import { CreatePatientInput } from "../dto/patient.dto";
 
-export async function createPatientCommand(
-  input: CreatePatientInput,
-  context: CommandContext
-) {
+export async function createPatientCommand(input: CreatePatientInput, context: CommandContext) {
   const userId = context.user!.id;
 
   const limits = await patientRepository.canCreatePatient(userId);

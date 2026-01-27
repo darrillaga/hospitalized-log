@@ -15,19 +15,11 @@ const notificationWithRecipientsAndPatient = {
 } as const;
 
 class NotificationRepository {
-  async findMany(filters: {
-    patientId: string;
-    status?: string;
-    take?: number;
-    skip?: number;
-  }) {
+  async findMany(filters: { patientId: string; status?: string; take?: number; skip?: number }) {
     const where: Prisma.NotificationWhereInput = {
       patientId: filters.patientId,
     };
-    if (
-      filters.status &&
-      ["PENDING", "SENT", "FAILED"].includes(filters.status)
-    ) {
+    if (filters.status && ["PENDING", "SENT", "FAILED"].includes(filters.status)) {
       where.status = filters.status as NotificationStatus;
     }
 
@@ -66,10 +58,7 @@ class NotificationRepository {
     });
   }
 
-  async updateRecipient(
-    id: string,
-    data: Prisma.NotificationRecipientUpdateInput
-  ) {
+  async updateRecipient(id: string, data: Prisma.NotificationRecipientUpdateInput) {
     return prisma.notificationRecipient.update({
       where: { id },
       data,

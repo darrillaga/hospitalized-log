@@ -60,12 +60,7 @@ export function MedicationImageUpload({
     return (
       <div className="relative inline-block">
         <div className="relative h-32 w-32 overflow-hidden rounded-lg border">
-          <Image
-            src={imageUrl}
-            alt={t("uploadImage")}
-            fill
-            className="object-cover"
-          />
+          <Image src={imageUrl} alt={t("uploadImage")} fill className="object-cover" />
         </div>
         <button
           type="button"

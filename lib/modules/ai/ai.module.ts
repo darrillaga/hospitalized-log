@@ -24,14 +24,8 @@ export {
 } from "./dto/ai.dto";
 
 // Services
-export {
-  gatherPatientContext,
-  gatherDayEvents,
-} from "./services/patient-context.service";
-export type {
-  PatientContextEntry,
-  PatientDayEvent,
-} from "./services/patient-context.service";
+export { gatherPatientContext, gatherDayEvents } from "./services/patient-context.service";
+export type { PatientContextEntry, PatientDayEvent } from "./services/patient-context.service";
 
 export { tryCommonQuestion } from "./services/common-questions.service";
 export { classifyIntent } from "./services/intent-classifier.service";

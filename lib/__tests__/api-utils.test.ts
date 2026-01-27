@@ -1,11 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import {
-  unauthorized,
-  badRequest,
-  notFound,
-  forbidden,
-  serverError,
-} from "../api-utils";
+import { unauthorized, badRequest, notFound, forbidden, serverError } from "../api-utils";
 
 describe("api-utils", () => {
   describe("response helpers", () => {

@@ -100,8 +100,7 @@ export const patientTools = [
   },
   {
     name: "update_patient_info",
-    description:
-      "Update patient information such as name, room number, floor, or hospital.",
+    description: "Update patient information such as name, room number, floor, or hospital.",
     inputSchema: updatePatientInfoSchema,
     handler: updatePatientInfo,
   },

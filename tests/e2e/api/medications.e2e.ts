@@ -1,6 +1,10 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { GET, POST } from "@/app/api/medications/route";
-import { GET as GETMed, PUT as PUTMed, DELETE as DELETEMed } from "@/app/api/medications/[id]/route";
+import {
+  GET as GETMed,
+  PUT as PUTMed,
+  DELETE as DELETEMed,
+} from "@/app/api/medications/[id]/route";
 import {
   initializeAuthenticatedUserMocks,
   initializeUnauthenticatedMocks,
@@ -8,7 +12,12 @@ import {
   initializeUserWithoutPatientAccess,
 } from "../../helpers/mock-initializers";
 import { prismaMock, createMockMedication, createMockMedicationLog } from "../../__mocks__/prisma";
-import { createTestRequest, createRouteContext, parseResponse, withPatientId } from "../../helpers/test-client";
+import {
+  createTestRequest,
+  createRouteContext,
+  parseResponse,
+  withPatientId,
+} from "../../helpers/test-client";
 import { activeMedication, inactiveMedication } from "../../fixtures/patients";
 
 describe("/api/medications", () => {
@@ -32,7 +41,7 @@ describe("/api/medications", () => {
 
       expect(response.status).toBe(400);
       const data = await parseResponse<{ error: string }>(response);
-      expect(data.error).toBe("Patient ID is required");
+      expect(data.error).toBe("patientId is required");
     });
 
     it("returns 403 when user has no access to patient", async () => {
@@ -289,10 +298,7 @@ describe("/api/medications/[id]", () => {
         body: { name: "Updated Medication" },
       });
 
-      const response = await PUTMed(
-        request,
-        createRouteContext({ id: "med-1" })
-      );
+      const response = await PUTMed(request, createRouteContext({ id: "med-1" }));
 
       expect(response.status).toBe(401);
     });
@@ -311,10 +317,7 @@ describe("/api/medications/[id]", () => {
         body: { name: "Updated Medication" },
       });
 
-      const response = await PUTMed(
-        request,
-        createRouteContext({ id: activeMedication.id })
-      );
+      const response = await PUTMed(request, createRouteContext({ id: activeMedication.id }));
 
       expect(response.status).toBe(200);
       const data = await parseResponse<{ name: string }>(response);
@@ -331,10 +334,7 @@ describe("/api/medications/[id]", () => {
         body: { name: "Updated" },
       });
 
-      const response = await PUTMed(
-        request,
-        createRouteContext({ id: "nonexistent" })
-      );
+      const response = await PUTMed(request, createRouteContext({ id: "nonexistent" }));
 
       expect(response.status).toBe(404);
     });
@@ -353,10 +353,7 @@ describe("/api/medications/[id]", () => {
         body: { active: false },
       });
 
-      const response = await PUTMed(
-        request,
-        createRouteContext({ id: activeMedication.id })
-      );
+      const response = await PUTMed(request, createRouteContext({ id: activeMedication.id }));
 
       expect(response.status).toBe(200);
       const data = await parseResponse<{ active: boolean }>(response);
@@ -370,10 +367,7 @@ describe("/api/medications/[id]", () => {
 
       const request = createTestRequest("/api/medications/med-1", { method: "DELETE" });
 
-      const response = await DELETEMed(
-        request,
-        createRouteContext({ id: "med-1" })
-      );
+      const response = await DELETEMed(request, createRouteContext({ id: "med-1" }));
 
       expect(response.status).toBe(401);
     });
@@ -386,10 +380,7 @@ describe("/api/medications/[id]", () => {
 
       const request = createTestRequest("/api/medications/med-1", { method: "DELETE" });
 
-      const response = await DELETEMed(
-        request,
-        createRouteContext({ id: activeMedication.id })
-      );
+      const response = await DELETEMed(request, createRouteContext({ id: activeMedication.id }));
 
       expect(response.status).toBe(200);
       const data = await parseResponse<{ success: boolean }>(response);
@@ -403,10 +394,7 @@ describe("/api/medications/[id]", () => {
 
       const request = createTestRequest("/api/medications/nonexistent", { method: "DELETE" });
 
-      const response = await DELETEMed(
-        request,
-        createRouteContext({ id: "nonexistent" })
-      );
+      const response = await DELETEMed(request, createRouteContext({ id: "nonexistent" }));
 
       expect(response.status).toBe(404);
     });

@@ -2,10 +2,7 @@ import { CommandContext } from "@/lib/modules/core/types/context";
 import { roundRepository } from "../repositories/round.repository";
 import { CreateRoundInput } from "../dto/round.dto";
 
-export async function createRoundCommand(
-  input: CreateRoundInput,
-  context: CommandContext
-) {
+export async function createRoundCommand(input: CreateRoundInput, context: CommandContext) {
   const round = await roundRepository.create({
     patientId: input.patientId,
     doctorName: input.doctorName,

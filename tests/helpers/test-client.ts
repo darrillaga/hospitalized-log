@@ -14,10 +14,7 @@ interface TestRequestConfig {
  * Creates a NextRequest-like object for testing API routes
  * This creates a proper NextRequest with nextUrl property
  */
-export function createTestRequest(
-  path: string,
-  config: TestRequestConfig = {}
-): NextRequest {
+export function createTestRequest(path: string, config: TestRequestConfig = {}): NextRequest {
   const { method = "GET", body, searchParams, headers = {} } = config;
 
   // Build URL with search params
@@ -61,15 +58,10 @@ export async function parseResponse<T>(response: Response): Promise<T> {
 /**
  * Helper to assert response status and parse body
  */
-export async function assertResponse<T>(
-  response: Response,
-  expectedStatus: number
-): Promise<T> {
+export async function assertResponse<T>(response: Response, expectedStatus: number): Promise<T> {
   if (response.status !== expectedStatus) {
     const body = await response.text();
-    throw new Error(
-      `Expected status ${expectedStatus}, got ${response.status}. Body: ${body}`
-    );
+    throw new Error(`Expected status ${expectedStatus}, got ${response.status}. Body: ${body}`);
   }
   return parseResponse<T>(response);
 }
@@ -84,7 +76,10 @@ export function createRouteContext<T extends Record<string, string>>(params: T) 
 /**
  * Helper for testing with patientId query param
  */
-export function withPatientId(patientId: string, config: TestRequestConfig = {}): TestRequestConfig {
+export function withPatientId(
+  patientId: string,
+  config: TestRequestConfig = {}
+): TestRequestConfig {
   return {
     ...config,
     searchParams: {
@@ -115,10 +110,7 @@ export function withPagination(
 /**
  * Helper for testing with authorization header
  */
-export function withAuthHeader(
-  token: string,
-  config: TestRequestConfig = {}
-): TestRequestConfig {
+export function withAuthHeader(token: string, config: TestRequestConfig = {}): TestRequestConfig {
   return {
     ...config,
     headers: {

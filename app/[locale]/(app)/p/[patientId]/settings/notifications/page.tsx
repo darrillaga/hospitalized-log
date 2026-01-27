@@ -10,7 +10,17 @@ import { Switch } from "@/components/ui/switch";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Bell, Loader2, Save, Send, Crown, Clock, Phone, AlertTriangle, CheckCircle2 } from "lucide-react";
+import {
+  Bell,
+  Loader2,
+  Save,
+  Send,
+  Crown,
+  Clock,
+  Phone,
+  AlertTriangle,
+  CheckCircle2,
+} from "lucide-react";
 import { toast } from "sonner";
 
 interface NotificationSettings {
@@ -87,7 +97,7 @@ export default function NotificationSettingsPage() {
 
       if (response.ok) {
         const data = await response.json();
-        setSettings((prev) => prev ? { ...prev, ...data } : data);
+        setSettings((prev) => (prev ? { ...prev, ...data } : data));
         toast.success(t("settingsSaved"));
       } else {
         const error = await response.json();
@@ -165,9 +175,7 @@ export default function NotificationSettingsPage() {
         <Alert>
           <Crown className="h-4 w-4" />
           <AlertTitle>{t("premiumRequired")}</AlertTitle>
-          <AlertDescription>
-            {t("premiumRequiredDescription")}
-          </AlertDescription>
+          <AlertDescription>{t("premiumRequiredDescription")}</AlertDescription>
         </Alert>
       )}
 
@@ -176,7 +184,11 @@ export default function NotificationSettingsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             {t("roundReminders")}
-            {!isPremium && <Badge variant="secondary"><Crown className="mr-1 h-3 w-3" /> Premium</Badge>}
+            {!isPremium && (
+              <Badge variant="secondary">
+                <Crown className="mr-1 h-3 w-3" /> Premium
+              </Badge>
+            )}
           </CardTitle>
           <CardDescription>{t("roundRemindersDescription")}</CardDescription>
         </CardHeader>
@@ -214,9 +226,7 @@ export default function NotificationSettingsPage() {
               />
               <span className="text-sm text-muted-foreground">{t("minutesBefore")}</span>
             </div>
-            <p className="text-xs text-muted-foreground">
-              {t("reminderTimeHelp")}
-            </p>
+            <p className="text-xs text-muted-foreground">{t("reminderTimeHelp")}</p>
           </div>
 
           {/* Save Button */}
@@ -274,12 +284,8 @@ export default function NotificationSettingsPage() {
                 ) : (
                   <AlertTriangle className="h-4 w-4" />
                 )}
-                <AlertTitle>
-                  {testResult.success ? t("testSuccess") : t("testFailed")}
-                </AlertTitle>
-                {testResult.error && (
-                  <AlertDescription>{testResult.error}</AlertDescription>
-                )}
+                <AlertTitle>{testResult.success ? t("testSuccess") : t("testFailed")}</AlertTitle>
+                {testResult.error && <AlertDescription>{testResult.error}</AlertDescription>}
               </Alert>
             )}
           </CardContent>

@@ -92,7 +92,7 @@ export function transformRounds(rounds: RawRound[]): TimelineEvent[] {
     timestamp: (round.completedAt ?? round.scheduledAt ?? round.createdAt).toISOString(),
     author: round.createdBy,
     metadata: {
-      "Médico": round.doctorName,
+      Médico: round.doctorName,
       ...(round.specialty ? { Especialidad: round.specialty } : {}),
     },
   }));
@@ -136,7 +136,7 @@ export function transformVisitors(visitors: RawVisitor[]): TimelineEvent[] {
     timestamp: visitor.visitedAt.toISOString(),
     author: visitor.loggedByUser,
     metadata: {
-      ...(visitor.relationship ? { "Relación": visitor.relationship } : {}),
+      ...(visitor.relationship ? { Relación: visitor.relationship } : {}),
       ...(visitor.leftAt ? { Salida: new Date(visitor.leftAt).toLocaleTimeString("es") } : {}),
     },
   }));

@@ -1,9 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import {
-  formatPhoneNumber,
-  isWhatsAppConfigured,
-  sendTextMessage,
-} from "../whatsapp";
+import { formatPhoneNumber, isWhatsAppConfigured, sendTextMessage } from "../whatsapp";
 
 // Mock fetch
 global.fetch = vi.fn();

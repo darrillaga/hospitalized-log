@@ -12,16 +12,10 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const result = await triggerRemindersCommand(
-      {},
-      { user: null, patientAccess: null }
-    );
+    const result = await triggerRemindersCommand({}, { user: null, patientAccess: null });
     return NextResponse.json(result);
   } catch (error) {
     console.error("Failed to trigger reminders:", error);
-    return NextResponse.json(
-      { error: "Failed to trigger reminders" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Failed to trigger reminders" }, { status: 500 });
   }
 }

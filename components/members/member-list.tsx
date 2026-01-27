@@ -140,9 +140,7 @@ export function MemberList({
           {members.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <Users className="h-12 w-12 text-muted-foreground/50" />
-              <p className="mt-4 text-sm text-muted-foreground">
-                {t("noMembers")}
-              </p>
+              <p className="mt-4 text-sm text-muted-foreground">{t("noMembers")}</p>
             </div>
           ) : (
             <Table>
@@ -151,9 +149,7 @@ export function MemberList({
                   <TableHead>{t("member")}</TableHead>
                   <TableHead>{t("role")}</TableHead>
                   <TableHead>{t("addedDate")}</TableHead>
-                  {isOwner && (
-                    <TableHead className="text-right">{t("actions")}</TableHead>
-                  )}
+                  {isOwner && <TableHead className="text-right">{t("actions")}</TableHead>}
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -168,13 +164,9 @@ export function MemberList({
                           </AvatarFallback>
                         </Avatar>
                         <div>
-                          <p className="font-medium text-sm">
-                            {member.name ?? member.email}
-                          </p>
+                          <p className="text-sm font-medium">{member.name ?? member.email}</p>
                           {member.name && (
-                            <p className="text-xs text-muted-foreground">
-                              {member.email}
-                            </p>
+                            <p className="text-xs text-muted-foreground">{member.email}</p>
                           )}
                         </div>
                       </div>
@@ -199,9 +191,7 @@ export function MemberList({
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                              <DropdownMenuItem
-                                onClick={() => setEditMember(member)}
-                              >
+                              <DropdownMenuItem onClick={() => setEditMember(member)}>
                                 <Pencil className="mr-2 h-4 w-4" />
                                 {t("editRole")}
                               </DropdownMenuItem>
@@ -249,21 +239,14 @@ export function MemberList({
       )}
 
       {/* Remove Confirmation */}
-      <AlertDialog
-        open={!!removeMemberId}
-        onOpenChange={() => setRemoveMemberId(null)}
-      >
+      <AlertDialog open={!!removeMemberId} onOpenChange={() => setRemoveMemberId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("removeConfirmTitle")}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t("removeConfirmDescription")}
-            </AlertDialogDescription>
+            <AlertDialogDescription>{t("removeConfirmDescription")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isRemoving}>
-              {t("cancel")}
-            </AlertDialogCancel>
+            <AlertDialogCancel disabled={isRemoving}>{t("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleRemove}
               disabled={isRemoving}

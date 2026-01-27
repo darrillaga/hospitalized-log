@@ -127,7 +127,9 @@ export default function ChatPage() {
           <div className="flex flex-col items-center justify-center py-12">
             <Bot className="h-16 w-16 text-muted-foreground/30" />
             <p className="mt-4 text-center text-muted-foreground">{t("emptyState")}</p>
-            <p className="mt-2 text-sm text-muted-foreground">Prueba con alguna de estas preguntas:</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Prueba con alguna de estas preguntas:
+            </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {suggestedQuestions.map((question) => (
                 <Button
@@ -155,9 +157,7 @@ export default function ChatPage() {
               )}
               <Card
                 className={`max-w-[85%] ${
-                  message.role === "user"
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted"
+                  message.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted"
                 }`}
               >
                 <CardContent className="p-3">
@@ -204,7 +204,8 @@ export default function ChatPage() {
       <div className="flex items-center gap-2 border-t py-2 text-xs text-muted-foreground">
         <AlertCircle className="h-3 w-3" />
         <span>
-          Las respuestas se basan en la información registrada. Siempre consulta con el equipo médico.
+          Las respuestas se basan en la información registrada. Siempre consulta con el equipo
+          médico.
         </span>
       </div>
 
@@ -218,11 +219,7 @@ export default function ChatPage() {
           className="flex-1"
         />
         <Button type="submit" disabled={!input.trim() || isLoading || !patientId}>
-          {isLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Send className="h-4 w-4" />
-          )}
+          {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         </Button>
       </form>
     </div>

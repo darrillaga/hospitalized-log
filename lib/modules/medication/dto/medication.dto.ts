@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const createMedicationSchema = z.object({
-  patientId: z.string().min(1, "patientId is required"),
+  patientId: z.string({ error: "patientId is required" }).min(1, "patientId is required"),
   name: z.string().min(1),
   dosage: z.string().min(1),
   frequency: z.string().min(1),
@@ -22,7 +22,7 @@ export const updateMedicationSchema = z.object({
 });
 
 export const analyzeMedicationImageSchema = z.object({
-  patientId: z.string().min(1, "patientId is required"),
+  patientId: z.string({ error: "patientId is required" }).min(1, "patientId is required"),
   imageUrl: z.string().url("Valid image URL is required"),
 });
 
@@ -35,7 +35,7 @@ export const deleteMedicationSchema = z.object({
 });
 
 export const listMedicationsSchema = z.object({
-  patientId: z.string().min(1, "patientId is required"),
+  patientId: z.string({ error: "patientId is required" }).min(1, "patientId is required"),
   active: z.string().optional(),
 });
 

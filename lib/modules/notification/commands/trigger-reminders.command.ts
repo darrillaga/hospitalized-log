@@ -12,8 +12,7 @@ export async function triggerRemindersCommand(
   }
 
   const now = new Date();
-  const patientsWithSettings =
-    await notificationRepository.findPatientsWithEnabledSettings();
+  const patientsWithSettings = await notificationRepository.findPatientsWithEnabledSettings();
 
   const sentNotifications: string[] = [];
   const errors: string[] = [];
@@ -28,9 +27,7 @@ export async function triggerRemindersCommand(
     if (!hasPremium) continue;
 
     // Get phone numbers from emergency contacts
-    const phoneNumbers = patient.emergencyContacts
-      .map((c) => c.phone)
-      .filter(Boolean);
+    const phoneNumbers = patient.emergencyContacts.map((c) => c.phone).filter(Boolean);
     if (phoneNumbers.length === 0) continue;
 
     for (const round of patient.medicalRounds) {
@@ -46,11 +43,10 @@ export async function triggerRemindersCommand(
       if (timeDiff > fiveMinutes) continue;
 
       // Check if notification already sent for this round
-      const existing =
-        await notificationRepository.findExistingRoundNotification(
-          patient.id,
-          round.id
-        );
+      const existing = await notificationRepository.findExistingRoundNotification(
+        patient.id,
+        round.id
+      );
       if (existing) continue;
 
       // Create notification record
@@ -83,20 +79,14 @@ export async function triggerRemindersCommand(
         });
 
         if (result.success) {
-          sentNotifications.push(
-            `Round reminder for ${patient.name} to ${recipient.phoneNumber}`
-          );
+          sentNotifications.push(`Round reminder for ${patient.name} to ${recipient.phoneNumber}`);
         } else {
-          errors.push(
-            `Failed to send to ${recipient.phoneNumber}: ${result.error}`
-          );
+          errors.push(`Failed to send to ${recipient.phoneNumber}: ${result.error}`);
         }
       }
 
       // Update notification status
-      const sentCount = notification.recipients.filter(
-        (r) => r.status !== "FAILED"
-      ).length;
+      const sentCount = notification.recipients.filter((r) => r.status !== "FAILED").length;
 
       await notificationRepository.update(notification.id, {
         status: sentCount > 0 ? "SENT" : "FAILED",

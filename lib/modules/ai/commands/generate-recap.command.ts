@@ -4,10 +4,7 @@ import { generateDailyRecap } from "@/lib/ai/openai";
 import { gatherDayEvents } from "../services/patient-context.service";
 import { GenerateRecapInput } from "../dto/ai.dto";
 
-export async function generateRecapCommand(
-  input: GenerateRecapInput,
-  _context: CommandContext
-) {
+export async function generateRecapCommand(input: GenerateRecapInput, _context: CommandContext) {
   const targetDate = input.date ? new Date(input.date) : new Date();
   const events = await gatherDayEvents(input.patientId, targetDate);
 

@@ -125,9 +125,9 @@ describe("getRoundCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(roundRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      getRoundCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Round not found");
+    await expect(getRoundCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Round not found"
+    );
   });
 });
 
@@ -139,10 +139,7 @@ describe("updateRoundCommand", () => {
     const updated = { id: "r-1", notes: "Updated" };
     vi.mocked(roundRepository.update).mockResolvedValue(updated as never);
 
-    const result = await updateRoundCommand(
-      { id: "r-1", notes: "Updated" },
-      makeContext()
-    );
+    const result = await updateRoundCommand({ id: "r-1", notes: "Updated" }, makeContext());
 
     expect(result).toEqual(updated);
   });
@@ -150,19 +147,16 @@ describe("updateRoundCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(roundRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      updateRoundCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Round not found");
+    await expect(updateRoundCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Round not found"
+    );
   });
 
   it("handles null date values", async () => {
     vi.mocked(roundRepository.findById).mockResolvedValue({ id: "r-1" } as never);
     vi.mocked(roundRepository.update).mockResolvedValue({ id: "r-1" } as never);
 
-    await updateRoundCommand(
-      { id: "r-1", scheduledAt: null, completedAt: null },
-      makeContext()
-    );
+    await updateRoundCommand({ id: "r-1", scheduledAt: null, completedAt: null }, makeContext());
 
     expect(roundRepository.update).toHaveBeenCalledWith(
       "r-1",
@@ -174,10 +168,7 @@ describe("updateRoundCommand", () => {
     vi.mocked(roundRepository.findById).mockResolvedValue({ id: "r-1" } as never);
     vi.mocked(roundRepository.update).mockResolvedValue({ id: "r-1" } as never);
 
-    await updateRoundCommand(
-      { id: "r-1", scheduledAt: "2024-07-01T10:00:00.000Z" },
-      makeContext()
-    );
+    await updateRoundCommand({ id: "r-1", scheduledAt: "2024-07-01T10:00:00.000Z" }, makeContext());
 
     expect(roundRepository.update).toHaveBeenCalledWith(
       "r-1",
@@ -201,8 +192,8 @@ describe("deleteRoundCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(roundRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      deleteRoundCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Round not found");
+    await expect(deleteRoundCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Round not found"
+    );
   });
 });

@@ -117,6 +117,7 @@ The `claude-auto` wrapper provides:
 - ✅ **Pre-configured** - Permissions already set for dev container
 
 **Configuration**: Edit `~/.claude-auto.conf` to customize:
+
 ```bash
 # View current config
 cat ~/.claude-auto.conf
@@ -126,6 +127,7 @@ vim ~/.claude-auto.conf
 ```
 
 **Source & Updates**:
+
 - Open source: https://github.com/darrillaga/claude-auto
 - License: MIT
 - Built automatically from GitHub during container build
@@ -133,9 +135,11 @@ vim ~/.claude-auto.conf
 
 **Install in Running Container**:
 If you don't want to rebuild, install manually:
+
 ```bash
 bash .devcontainer/install-claude-auto.sh
 ```
+
 See [INSTALL_CLAUDE_AUTO.md](.devcontainer/INSTALL_CLAUDE_AUTO.md) for details.
 
 ### Working with Claude

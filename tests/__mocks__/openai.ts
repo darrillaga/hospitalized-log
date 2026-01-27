@@ -87,35 +87,39 @@ export class OpenAI {
 
     this.chat = {
       completions: {
-        create: vi.fn().mockImplementation(async (params: { messages: Array<{ role: string; content: string }> }) => {
-          if (mockConfig.shouldFail) {
-            throw new Error(mockConfig.errorMessage);
-          }
+        create: vi
+          .fn()
+          .mockImplementation(
+            async (params: { messages: Array<{ role: string; content: string }> }) => {
+              if (mockConfig.shouldFail) {
+                throw new Error(mockConfig.errorMessage);
+              }
 
-          // Detect the type of request based on messages
-          const lastMessage = params.messages[params.messages.length - 1];
-          const systemMessage = params.messages.find((m) => m.role === "system");
+              // Detect the type of request based on messages
+              const lastMessage = params.messages[params.messages.length - 1];
+              const systemMessage = params.messages.find((m) => m.role === "system");
 
-          // Check for question extraction request
-          if (
-            systemMessage?.content?.includes("extract questions") ||
-            lastMessage?.content?.includes("extract questions")
-          ) {
-            return createChatCompletion(JSON.stringify(mockConfig.extractedQuestions));
-          }
+              // Check for question extraction request
+              if (
+                systemMessage?.content?.includes("extract questions") ||
+                lastMessage?.content?.includes("extract questions")
+              ) {
+                return createChatCompletion(JSON.stringify(mockConfig.extractedQuestions));
+              }
 
-          // Check for recap request
-          if (
-            systemMessage?.content?.includes("recap") ||
-            systemMessage?.content?.includes("summary") ||
-            lastMessage?.content?.includes("recap")
-          ) {
-            return createChatCompletion(mockConfig.recapResponse);
-          }
+              // Check for recap request
+              if (
+                systemMessage?.content?.includes("recap") ||
+                systemMessage?.content?.includes("summary") ||
+                lastMessage?.content?.includes("recap")
+              ) {
+                return createChatCompletion(mockConfig.recapResponse);
+              }
 
-          // Default chat response
-          return createChatCompletion(mockConfig.chatResponse);
-        }),
+              // Default chat response
+              return createChatCompletion(mockConfig.chatResponse);
+            }
+          ),
       },
     };
   }

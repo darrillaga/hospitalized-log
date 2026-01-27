@@ -4,7 +4,10 @@ import { PatientRole } from "@prisma/client";
 import { getAuthenticatedUser, validatePatientAccess } from "@/lib/api-utils";
 import { CommandContext, AuthenticatedUser, PatientAccess } from "../types/context";
 import { AppError, UnauthorizedError, ForbiddenError } from "../errors";
-import { runWithAuditContext, AuditContext } from "@/lib/modules/audit/services/audit-context.service";
+import {
+  runWithAuditContext,
+  AuditContext,
+} from "@/lib/modules/audit/services/audit-context.service";
 
 interface CommandConfig<TInput, TOutput> {
   schema: ZodSchema<TInput>;
@@ -45,8 +48,7 @@ export async function handleCommand<TInput, TOutput>(
     }
 
     // 2. Parse input (body + query params + route params)
-    const body =
-      request.method !== "GET" ? await request.json().catch(() => ({})) : {};
+    const body = request.method !== "GET" ? await request.json().catch(() => ({})) : {};
     const queryParams = Object.fromEntries(request.nextUrl.searchParams);
     const rawInput = { ...queryParams, ...config.routeParams, ...body };
 
@@ -55,15 +57,9 @@ export async function handleCommand<TInput, TOutput>(
 
     // 4. Patient access check (if patientId present in input)
     let patientAccess: PatientAccess | null = null;
-    const patientId = (input as Record<string, unknown>).patientId as
-      | string
-      | undefined;
+    const patientId = (input as Record<string, unknown>).patientId as string | undefined;
     if (patientId && user) {
-      const access = await validatePatientAccess(
-        user.id,
-        patientId,
-        config.requiredRole
-      );
+      const access = await validatePatientAccess(user.id, patientId, config.requiredRole);
       if (!access) {
         throw new ForbiddenError("No access to this patient");
       }
@@ -82,13 +78,12 @@ export async function handleCommand<TInput, TOutput>(
       userEmail: user?.email ?? null,
       source: "COMMAND",
       patientId: patientId ?? undefined,
-      ipAddress: request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? undefined,
+      ipAddress:
+        request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? undefined,
       userAgent: request.headers.get("user-agent") ?? undefined,
       requestPath: request.nextUrl.pathname,
     };
-    const result = await runWithAuditContext(auditCtx, () =>
-      config.handler(input, context)
-    );
+    const result = await runWithAuditContext(auditCtx, () => config.handler(input, context));
 
     // 6. Success response
     return NextResponse.json(result, { status: config.successStatus ?? 200 });
@@ -123,10 +118,7 @@ function handleError(error: unknown): NextResponse {
 
   // Application errors
   if (error instanceof AppError) {
-    return NextResponse.json(
-      { error: error.message },
-      { status: error.statusCode }
-    );
+    return NextResponse.json({ error: error.message }, { status: error.statusCode });
   }
 
   // Unexpected errors

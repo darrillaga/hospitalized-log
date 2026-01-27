@@ -249,7 +249,9 @@ export default function PatientQuestionsPage() {
           <div>
             <h1 className="text-2xl font-bold">{t("title")}</h1>
             <p className="text-muted-foreground">
-              {patient ? `Preguntas para ${patient.name}` : `${pendingQuestions.length} ${t("pending").toLowerCase()}`}
+              {patient
+                ? `Preguntas para ${patient.name}`
+                : `${pendingQuestions.length} ${t("pending").toLowerCase()}`}
             </p>
           </div>
         </div>

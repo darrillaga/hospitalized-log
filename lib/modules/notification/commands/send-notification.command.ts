@@ -62,7 +62,10 @@ export async function sendNotificationCommand(
     sentAt: anySent ? new Date() : null,
     failedAt: !anySent ? new Date() : null,
     errorMessage: !anySent
-      ? results.map((r) => r.error).filter(Boolean).join(", ")
+      ? results
+          .map((r) => r.error)
+          .filter(Boolean)
+          .join(", ")
       : null,
   });
 

@@ -2,10 +2,7 @@ import { CommandContext } from "@/lib/modules/core/types/context";
 import { patientRepository } from "../repositories/patient.repository";
 import { UpdatePatientInput } from "../dto/patient.dto";
 
-export async function updatePatientCommand(
-  input: UpdatePatientInput,
-  context: CommandContext
-) {
+export async function updatePatientCommand(input: UpdatePatientInput, context: CommandContext) {
   const userId = context.user!.id;
   const { patientId, isPrimary, admissionDate, ...rest } = input;
 

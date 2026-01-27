@@ -2,10 +2,7 @@ import { CommandContext } from "@/lib/modules/core/types/context";
 import { questionRepository } from "../repositories/question.repository";
 import { CreateQuestionInput } from "../dto/question.dto";
 
-export async function createQuestionCommand(
-  input: CreateQuestionInput,
-  context: CommandContext
-) {
+export async function createQuestionCommand(input: CreateQuestionInput, context: CommandContext) {
   const question = await questionRepository.create({
     patientId: input.patientId,
     content: input.content,

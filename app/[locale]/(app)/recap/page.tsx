@@ -5,11 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { FileText, Loader2, CalendarIcon, Sparkles, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -165,7 +161,7 @@ export default function RecapPage() {
             </p>
           </CardHeader>
           <CardContent>
-            <div className="prose prose-sm max-w-none dark:prose-invert">
+            <div className="prose prose-sm dark:prose-invert max-w-none">
               {recap.split("\n").map((line, i) => {
                 if (line.startsWith("##") || line.startsWith("**")) {
                   return (

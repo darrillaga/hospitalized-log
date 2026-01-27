@@ -12,19 +12,12 @@ export async function evaluateActionsCommand(
   const contextEntries = await gatherPatientContext(input.patientId);
 
   const patientContext = contextEntries
-    .map(
-      (c) =>
-        `[${c.timestamp.toLocaleDateString("es")}] ${c.type}: ${c.content}`
-    )
+    .map((c) => `[${c.timestamp.toLocaleDateString("es")}] ${c.type}: ${c.content}`)
     .join("\n");
 
   const tools = getOpenAIToolDefinitions();
 
-  let actions = await evaluateMcpActions(
-    input.message,
-    patientContext,
-    tools
-  );
+  let actions = await evaluateMcpActions(input.message, patientContext, tools);
 
   if (!actions) {
     throw new InternalError("No se pudieron evaluar las acciones. Intenta de nuevo.");

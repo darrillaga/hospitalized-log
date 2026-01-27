@@ -5,10 +5,7 @@ import { gatherPatientContext } from "../services/patient-context.service";
 import { tryCommonQuestion } from "../services/common-questions.service";
 import { AnswerQuestionInput } from "../dto/ai.dto";
 
-export async function answerQuestionCommand(
-  input: AnswerQuestionInput,
-  _context: CommandContext
-) {
+export async function answerQuestionCommand(input: AnswerQuestionInput, _context: CommandContext) {
   // Try to answer common factual questions directly from DB
   const commonAnswer = await tryCommonQuestion(input.question, input.patientId);
   if (commonAnswer) {

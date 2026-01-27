@@ -17,16 +17,11 @@ export async function updateMemberRoleCommand(
   if (member.role === "OWNER") {
     const ownerCount = await memberRepository.countOwners(input.patientId);
     if (ownerCount <= 1) {
-      throw new ForbiddenError(
-        "No se puede cambiar el rol del último propietario."
-      );
+      throw new ForbiddenError("No se puede cambiar el rol del último propietario.");
     }
   }
 
-  const updated = await memberRepository.updateRole(
-    input.memberId,
-    input.role as PatientRole
-  );
+  const updated = await memberRepository.updateRole(input.memberId, input.role as PatientRole);
 
   return {
     id: updated.id,

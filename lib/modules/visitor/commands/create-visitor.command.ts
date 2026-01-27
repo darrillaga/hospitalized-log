@@ -2,10 +2,7 @@ import { CommandContext } from "@/lib/modules/core/types/context";
 import { visitorRepository } from "../repositories/visitor.repository";
 import { CreateVisitorInput } from "../dto/visitor.dto";
 
-export async function createVisitorCommand(
-  input: CreateVisitorInput,
-  context: CommandContext
-) {
+export async function createVisitorCommand(input: CreateVisitorInput, context: CommandContext) {
   const visitor = await visitorRepository.create({
     patientId: input.patientId,
     name: input.name,

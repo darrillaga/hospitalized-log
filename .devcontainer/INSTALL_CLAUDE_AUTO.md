@@ -13,6 +13,7 @@ bash .devcontainer/install-claude-auto.sh
 ```
 
 That's it! The script will:
+
 - ✅ Download pre-built binary from GitHub releases
 - ✅ Install to ~/.local/bin (no sudo needed)
 - ✅ Add to PATH automatically
@@ -47,11 +48,13 @@ claude-auto --verbose
 ## What Gets Installed
 
 **Binary:**
+
 - Location: `~/.local/bin/claude-auto`
 - Version: Latest from GitHub releases
 - Platform: Linux (automatically detected: amd64 or arm64)
 
 **Config:**
+
 - Location: `~/.claude-auto.conf`
 - Pre-configured with `--dangerously-skip-permissions` for dev containers
 - Auto-resume enabled by default
@@ -59,15 +62,18 @@ claude-auto --verbose
 ## Troubleshooting
 
 **"Download failed"**
+
 - GitHub release might still be building (check https://github.com/darrillaga/claude-auto/releases)
 - Check internet connection in container
 - Try specifying version: `CLAUDE_AUTO_VERSION=v1.0.0 bash .devcontainer/install-claude-auto.sh`
 
 **"claude-auto not found"**
+
 - Restart your terminal: `exec bash` or `exec zsh`
 - Or manually add to PATH: `export PATH="$HOME/.local/bin:$PATH"`
 
 **"Permission denied"**
+
 - Script installs to user directory, no sudo needed
 - If issues persist, manually download:
   ```bash

@@ -46,15 +46,13 @@ describe("listWhitelistCommand", () => {
   it("throws UnauthorizedError for non-admin", async () => {
     vi.mocked(isAdmin).mockReturnValue(false);
 
-    await expect(
-      listWhitelistCommand({}, makeContext("user@test.com"))
-    ).rejects.toThrow("Unauthorized");
+    await expect(listWhitelistCommand({}, makeContext("user@test.com"))).rejects.toThrow(
+      "Unauthorized"
+    );
   });
 
   it("throws UnauthorizedError when no user", async () => {
-    await expect(
-      listWhitelistCommand({}, makeNonAdminContext())
-    ).rejects.toThrow("Unauthorized");
+    await expect(listWhitelistCommand({}, makeNonAdminContext())).rejects.toThrow("Unauthorized");
   });
 
   it("returns whitelist entries for admin", async () => {
@@ -74,9 +72,9 @@ describe("createWhitelistCommand", () => {
   it("throws UnauthorizedError for non-admin", async () => {
     vi.mocked(isAdmin).mockReturnValue(false);
 
-    await expect(
-      createWhitelistCommand({ email: "new@test.com" }, makeContext())
-    ).rejects.toThrow("Unauthorized");
+    await expect(createWhitelistCommand({ email: "new@test.com" }, makeContext())).rejects.toThrow(
+      "Unauthorized"
+    );
   });
 
   it("throws ValidationError for duplicate email", async () => {
@@ -123,18 +121,18 @@ describe("deleteWhitelistCommand", () => {
   it("throws UnauthorizedError for non-admin", async () => {
     vi.mocked(isAdmin).mockReturnValue(false);
 
-    await expect(
-      deleteWhitelistCommand({ id: "w-1" }, makeContext())
-    ).rejects.toThrow("Unauthorized");
+    await expect(deleteWhitelistCommand({ id: "w-1" }, makeContext())).rejects.toThrow(
+      "Unauthorized"
+    );
   });
 
   it("throws NotFoundError when entry missing", async () => {
     vi.mocked(isAdmin).mockReturnValue(true);
     vi.mocked(adminRepository.findWhitelistById).mockResolvedValue(null);
 
-    await expect(
-      deleteWhitelistCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Entrada no encontrada");
+    await expect(deleteWhitelistCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Entrada no encontrada"
+    );
   });
 
   it("throws ValidationError when self-deleting", async () => {
@@ -144,9 +142,9 @@ describe("deleteWhitelistCommand", () => {
       email: "admin@test.com",
     } as never);
 
-    await expect(
-      deleteWhitelistCommand({ id: "w-1" }, makeContext())
-    ).rejects.toThrow("No puedes eliminarte a ti mismo");
+    await expect(deleteWhitelistCommand({ id: "w-1" }, makeContext())).rejects.toThrow(
+      "No puedes eliminarte a ti mismo"
+    );
   });
 
   it("deletes entry successfully", async () => {
@@ -170,9 +168,7 @@ describe("listFeatureFlagsCommand", () => {
   it("throws UnauthorizedError for non-admin", async () => {
     vi.mocked(isAdmin).mockReturnValue(false);
 
-    await expect(
-      listFeatureFlagsCommand({}, makeContext())
-    ).rejects.toThrow("Unauthorized");
+    await expect(listFeatureFlagsCommand({}, makeContext())).rejects.toThrow("Unauthorized");
   });
 
   it("returns users with flags for admin", async () => {
@@ -193,10 +189,7 @@ describe("updateFeatureFlagsCommand", () => {
     vi.mocked(isAdmin).mockReturnValue(false);
 
     await expect(
-      updateFeatureFlagsCommand(
-        { userId: "u-1", isPremium: true },
-        makeContext()
-      )
+      updateFeatureFlagsCommand({ userId: "u-1", isPremium: true }, makeContext())
     ).rejects.toThrow("Unauthorized");
   });
 
@@ -205,10 +198,7 @@ describe("updateFeatureFlagsCommand", () => {
     vi.mocked(adminRepository.findUserById).mockResolvedValue(null);
 
     await expect(
-      updateFeatureFlagsCommand(
-        { userId: "missing", isPremium: true },
-        makeContext()
-      )
+      updateFeatureFlagsCommand({ userId: "missing", isPremium: true }, makeContext())
     ).rejects.toThrow("User not found");
   });
 
@@ -250,10 +240,7 @@ describe("updateFeatureFlagsCommand", () => {
     vi.mocked(adminRepository.findUserById).mockResolvedValue({ id: "u-1" } as never);
     vi.mocked(adminRepository.upsertFeatureFlags).mockResolvedValue({} as never);
 
-    await updateFeatureFlagsCommand(
-      { userId: "u-1", premiumUntil: null },
-      makeContext()
-    );
+    await updateFeatureFlagsCommand({ userId: "u-1", premiumUntil: null }, makeContext());
 
     expect(adminRepository.upsertFeatureFlags).toHaveBeenCalledWith("u-1", {
       premiumUntil: null,

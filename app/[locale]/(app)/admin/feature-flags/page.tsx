@@ -111,9 +111,7 @@ export default function AdminFeatureFlagsPage() {
     setEditingFlags({
       userId: user.id,
       isPremium: flags?.isPremium ?? false,
-      premiumUntil: flags?.premiumUntil
-        ? format(new Date(flags.premiumUntil), "yyyy-MM-dd")
-        : "",
+      premiumUntil: flags?.premiumUntil ? format(new Date(flags.premiumUntil), "yyyy-MM-dd") : "",
       maxPatients: flags?.maxPatients ?? 1,
       aiChat: flags?.aiChat ?? false,
       aiAutoExtract: flags?.aiAutoExtract ?? false,
@@ -153,9 +151,7 @@ export default function AdminFeatureFlagsPage() {
       if (response.ok) {
         const updatedFlags = await response.json();
         setUsers((prev) =>
-          prev.map((u) =>
-            u.id === editingUser.id ? { ...u, featureFlags: updatedFlags } : u
-          )
+          prev.map((u) => (u.id === editingUser.id ? { ...u, featureFlags: updatedFlags } : u))
         );
         setEditingUser(null);
         setEditingFlags(null);
@@ -198,9 +194,7 @@ export default function AdminFeatureFlagsPage() {
         </div>
         <div>
           <h1 className="text-2xl font-bold">Feature Flags</h1>
-          <p className="text-muted-foreground">
-            Gestiona las funciones premium de cada usuario
-          </p>
+          <p className="text-muted-foreground">Gestiona las funciones premium de cada usuario</p>
         </div>
       </div>
 
@@ -231,9 +225,7 @@ export default function AdminFeatureFlagsPage() {
           {filteredUsers.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <Settings className="h-12 w-12 text-muted-foreground/50" />
-              <p className="mt-4 text-sm text-muted-foreground">
-                No se encontraron usuarios
-              </p>
+              <p className="mt-4 text-sm text-muted-foreground">No se encontraron usuarios</p>
             </div>
           ) : (
             <Table>
@@ -292,18 +284,12 @@ export default function AdminFeatureFlagsPage() {
                           </Badge>
                         )}
                         {!user.featureFlags && (
-                          <span className="text-xs text-muted-foreground">
-                            Sin configurar
-                          </span>
+                          <span className="text-xs text-muted-foreground">Sin configurar</span>
                         )}
                       </div>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleEditUser(user)}
-                      >
+                      <Button variant="ghost" size="sm" onClick={() => handleEditUser(user)}>
                         Configurar
                       </Button>
                     </TableCell>
@@ -326,9 +312,7 @@ export default function AdminFeatureFlagsPage() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>Configurar Feature Flags</DialogTitle>
-            <DialogDescription>
-              {editingUser?.email}
-            </DialogDescription>
+            <DialogDescription>{editingUser?.email}</DialogDescription>
           </DialogHeader>
 
           {editingFlags && (

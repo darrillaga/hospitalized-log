@@ -10,7 +10,10 @@ interface McpToolDefinition {
   name: string;
   description: string;
   inputSchema: z.ZodType;
-  handler: (input: unknown, context: McpContext) => Promise<{ success: boolean; data?: unknown; error?: string }>;
+  handler: (
+    input: unknown,
+    context: McpContext
+  ) => Promise<{ success: boolean; data?: unknown; error?: string }>;
 }
 
 const allTools: McpToolDefinition[] = [
@@ -80,7 +83,12 @@ export function getOpenAIToolDefinitions(): Array<{
  */
 export function getToolHandler(
   toolName: string
-): ((input: unknown, context: McpContext) => Promise<{ success: boolean; data?: unknown; error?: string }>) | null {
+):
+  | ((
+      input: unknown,
+      context: McpContext
+    ) => Promise<{ success: boolean; data?: unknown; error?: string }>)
+  | null {
   const tool = allTools.find((t) => t.name === toolName);
   return tool?.handler ?? null;
 }

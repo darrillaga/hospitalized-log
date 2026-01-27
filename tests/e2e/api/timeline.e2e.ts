@@ -6,7 +6,12 @@ import {
   initializeUserWithoutPatientAccess,
 } from "../../helpers/mock-initializers";
 import { prismaMock } from "../../__mocks__/prisma";
-import { createTestRequest, parseResponse, withPatientId, withPagination } from "../../helpers/test-client";
+import {
+  createTestRequest,
+  parseResponse,
+  withPatientId,
+  withPagination,
+} from "../../helpers/test-client";
 import {
   textNote,
   completedRound,
@@ -128,12 +133,14 @@ describe("/api/timeline", () => {
       const { user, patient } = initializeAuthenticatedUserMocks();
 
       // Create multiple notes
-      const manyNotes = Array(20).fill(null).map((_, i) => ({
-        ...textNote,
-        id: `note-${i}`,
-        createdAt: new Date(Date.now() - i * 1000),
-        author: { name: user.name, image: null },
-      }));
+      const manyNotes = Array(20)
+        .fill(null)
+        .map((_, i) => ({
+          ...textNote,
+          id: `note-${i}`,
+          createdAt: new Date(Date.now() - i * 1000),
+          author: { name: user.name, image: null },
+        }));
 
       prismaMock.note.findMany.mockResolvedValue(manyNotes as never);
       prismaMock.medicalRound.findMany.mockResolvedValue([]);
@@ -166,8 +173,18 @@ describe("/api/timeline", () => {
       const newerDate = new Date();
 
       prismaMock.note.findMany.mockResolvedValue([
-        { ...textNote, id: "older-note", createdAt: olderDate, author: { name: user.name, image: null } },
-        { ...textNote, id: "newer-note", createdAt: newerDate, author: { name: user.name, image: null } },
+        {
+          ...textNote,
+          id: "older-note",
+          createdAt: olderDate,
+          author: { name: user.name, image: null },
+        },
+        {
+          ...textNote,
+          id: "newer-note",
+          createdAt: newerDate,
+          author: { name: user.name, image: null },
+        },
       ] as never);
       prismaMock.medicalRound.findMany.mockResolvedValue([]);
       prismaMock.medicationLog.findMany.mockResolvedValue([]);

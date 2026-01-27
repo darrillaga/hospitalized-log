@@ -1,7 +1,13 @@
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { validatePatientAccess } from "@/lib/api-utils";
-import { McpContext, McpToolResult, patientIdSchema, paginationSchema, dateRangeSchema } from "../types";
+import {
+  McpContext,
+  McpToolResult,
+  patientIdSchema,
+  paginationSchema,
+  dateRangeSchema,
+} from "../types";
 
 // Input schemas
 const listNotesSchema = patientIdSchema.merge(paginationSchema).merge(dateRangeSchema);
@@ -203,8 +209,7 @@ export async function deleteNote(
 export const noteTools = [
   {
     name: "list_notes",
-    description:
-      "List notes for a patient with optional pagination and date filtering.",
+    description: "List notes for a patient with optional pagination and date filtering.",
     inputSchema: listNotesSchema,
     handler: listNotes,
   },

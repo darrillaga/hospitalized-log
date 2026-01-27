@@ -106,9 +106,27 @@ describe("getTimelineCommand", () => {
   it("paginates results correctly", async () => {
     // Mock transformers to return multiple events with different timestamps
     vi.mocked(transformNotes).mockReturnValue([
-      { id: "1", type: "note", title: "N", description: "D", timestamp: "2024-06-15T10:00:00.000Z" },
-      { id: "2", type: "note", title: "N", description: "D", timestamp: "2024-06-15T09:00:00.000Z" },
-      { id: "3", type: "note", title: "N", description: "D", timestamp: "2024-06-15T08:00:00.000Z" },
+      {
+        id: "1",
+        type: "note",
+        title: "N",
+        description: "D",
+        timestamp: "2024-06-15T10:00:00.000Z",
+      },
+      {
+        id: "2",
+        type: "note",
+        title: "N",
+        description: "D",
+        timestamp: "2024-06-15T09:00:00.000Z",
+      },
+      {
+        id: "3",
+        type: "note",
+        title: "N",
+        description: "D",
+        timestamp: "2024-06-15T08:00:00.000Z",
+      },
     ] as never);
     vi.mocked(prisma.note.findMany).mockResolvedValue([{}, {}, {}] as never);
 
@@ -128,8 +146,20 @@ describe("getTimelineCommand", () => {
 
   it("sorts events by timestamp descending", async () => {
     vi.mocked(transformNotes).mockReturnValue([
-      { id: "old", type: "note", title: "N", description: "D", timestamp: "2024-06-15T08:00:00.000Z" },
-      { id: "new", type: "note", title: "N", description: "D", timestamp: "2024-06-15T12:00:00.000Z" },
+      {
+        id: "old",
+        type: "note",
+        title: "N",
+        description: "D",
+        timestamp: "2024-06-15T08:00:00.000Z",
+      },
+      {
+        id: "new",
+        type: "note",
+        title: "N",
+        description: "D",
+        timestamp: "2024-06-15T12:00:00.000Z",
+      },
     ] as never);
     vi.mocked(prisma.note.findMany).mockResolvedValue([{}, {}] as never);
 

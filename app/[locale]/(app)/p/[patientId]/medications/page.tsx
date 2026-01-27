@@ -184,7 +184,11 @@ export default function PatientMedicationsPage() {
     }
   };
 
-  const handleApplySuggestions = (suggestions: { name: string; dosage: string; frequency: string }) => {
+  const handleApplySuggestions = (suggestions: {
+    name: string;
+    dosage: string;
+    frequency: string;
+  }) => {
     setName(suggestions.name);
     setDosage(suggestions.dosage);
     setFrequency(suggestions.frequency);
@@ -248,7 +252,9 @@ export default function PatientMedicationsPage() {
           <div>
             <h1 className="text-2xl font-bold">{t("title")}</h1>
             <p className="text-muted-foreground">
-              {patient ? `Medicamentos de ${patient.name}` : `${activeMedications.length} ${t("activeMedications").toLowerCase()}`}
+              {patient
+                ? `Medicamentos de ${patient.name}`
+                : `${activeMedications.length} ${t("activeMedications").toLowerCase()}`}
             </p>
           </div>
         </div>
@@ -324,12 +330,26 @@ export default function PatientMedicationsPage() {
 
                 {medication.logs.length > 0 && (
                   <div className="space-y-1 border-t pt-2">
-                    <p className="text-xs font-medium text-muted-foreground">Ultimas administraciones:</p>
+                    <p className="text-xs font-medium text-muted-foreground">
+                      Ultimas administraciones:
+                    </p>
                     {medication.logs.slice(0, 3).map((log) => (
-                      <div key={log.id} className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <div
+                        key={log.id}
+                        className="flex items-center gap-2 text-xs text-muted-foreground"
+                      >
                         <Clock className="h-3 w-3" />
-                        <span>{format(new Date(log.administeredAt), "d MMM, HH:mm", { locale: es })}</span>
-                        <span>({formatDistanceToNow(new Date(log.administeredAt), { addSuffix: true, locale: es })})</span>
+                        <span>
+                          {format(new Date(log.administeredAt), "d MMM, HH:mm", { locale: es })}
+                        </span>
+                        <span>
+                          (
+                          {formatDistanceToNow(new Date(log.administeredAt), {
+                            addSuffix: true,
+                            locale: es,
+                          })}
+                          )
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -388,9 +408,7 @@ export default function PatientMedicationsPage() {
               )}
 
               {imageUrl && !hasAiFeature && (
-                <p className="text-xs text-muted-foreground">
-                  {t("premiumFeature")}
-                </p>
+                <p className="text-xs text-muted-foreground">{t("premiumFeature")}</p>
               )}
 
               {/* Analysis Results */}
@@ -403,15 +421,33 @@ export default function PatientMedicationsPage() {
 
               <div className="space-y-2">
                 <Label htmlFor="name">{t("name")} *</Label>
-                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Paracetamol" required />
+                <Input
+                  id="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Paracetamol"
+                  required
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="dosage">{t("dosage")} *</Label>
-                <Input id="dosage" value={dosage} onChange={(e) => setDosage(e.target.value)} placeholder="500mg" required />
+                <Input
+                  id="dosage"
+                  value={dosage}
+                  onChange={(e) => setDosage(e.target.value)}
+                  placeholder="500mg"
+                  required
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="frequency">{t("frequency")} *</Label>
-                <Input id="frequency" value={frequency} onChange={(e) => setFrequency(e.target.value)} placeholder="Cada 8 horas" required />
+                <Input
+                  id="frequency"
+                  value={frequency}
+                  onChange={(e) => setFrequency(e.target.value)}
+                  placeholder="Cada 8 horas"
+                  required
+                />
               </div>
             </div>
             <DialogFooter>
@@ -426,7 +462,10 @@ export default function PatientMedicationsPage() {
               >
                 {tCommon("cancel")}
               </Button>
-              <Button type="submit" disabled={!name.trim() || !dosage.trim() || !frequency.trim() || isSubmitting}>
+              <Button
+                type="submit"
+                disabled={!name.trim() || !dosage.trim() || !frequency.trim() || isSubmitting}
+              >
                 {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {tCommon("save")}
               </Button>
@@ -439,11 +478,17 @@ export default function PatientMedicationsPage() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Eliminar medicamento</AlertDialogTitle>
-            <AlertDialogDescription>Estas seguro de que deseas eliminar este medicamento?</AlertDialogDescription>
+            <AlertDialogDescription>
+              Estas seguro de que deseas eliminar este medicamento?
+            </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isDeleting}>{tCommon("cancel")}</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} disabled={isDeleting} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+            <AlertDialogAction
+              onClick={handleDelete}
+              disabled={isDeleting}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
               {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {tCommon("delete")}
             </AlertDialogAction>

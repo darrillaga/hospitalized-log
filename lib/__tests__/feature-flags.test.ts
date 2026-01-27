@@ -1,9 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import {
-  getUserFeatures,
-  hasFeature,
-  getPremiumFeatureDescriptions,
-} from "../feature-flags";
+import { getUserFeatures, hasFeature, getPremiumFeatureDescriptions } from "../feature-flags";
 import { prisma } from "../db";
 
 // Mock the database

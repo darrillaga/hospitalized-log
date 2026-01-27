@@ -203,7 +203,9 @@ export default function PatientRoundsPage() {
           <div>
             <h1 className="text-2xl font-bold">{t("title")}</h1>
             <p className="text-muted-foreground">
-              {patient ? `Rondas de ${patient.name}` : `${rounds.length} ronda${rounds.length !== 1 ? "s" : ""} registrada${rounds.length !== 1 ? "s" : ""}`}
+              {patient
+                ? `Rondas de ${patient.name}`
+                : `${rounds.length} ronda${rounds.length !== 1 ? "s" : ""} registrada${rounds.length !== 1 ? "s" : ""}`}
             </p>
           </div>
         </div>

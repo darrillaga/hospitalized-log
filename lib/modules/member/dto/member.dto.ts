@@ -8,7 +8,10 @@ export const listMembersSchema = z.object({
 
 export const addMemberSchema = z.object({
   patientId: z.string().min(1, "patientId is required"),
-  email: z.string().email("Invalid email").transform((e) => e.toLowerCase()),
+  email: z
+    .string()
+    .email("Invalid email")
+    .transform((e) => e.toLowerCase()),
   role: z.enum(["CAREGIVER", "VIEWER"]),
 });
 

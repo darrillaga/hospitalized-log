@@ -35,12 +35,7 @@ interface EditRoleDialogProps {
   onUpdateRole: (memberId: string, role: string) => Promise<boolean>;
 }
 
-export function EditRoleDialog({
-  open,
-  onOpenChange,
-  member,
-  onUpdateRole,
-}: EditRoleDialogProps) {
+export function EditRoleDialog({ open, onOpenChange, member, onUpdateRole }: EditRoleDialogProps) {
   const t = useTranslations("Members");
   const [role, setRole] = useState(member.role);
   const [isSaving, setIsSaving] = useState(false);
@@ -84,11 +79,7 @@ export function EditRoleDialog({
         </div>
 
         <DialogFooter>
-          <Button
-            variant="outline"
-            onClick={() => onOpenChange(false)}
-            disabled={isSaving}
-          >
+          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isSaving}>
             {t("cancel")}
           </Button>
           <Button onClick={handleSave} disabled={isSaving}>

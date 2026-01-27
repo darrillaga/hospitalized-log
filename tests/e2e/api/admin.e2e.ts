@@ -20,7 +20,7 @@ describe("/api/admin/whitelist", () => {
     it("returns 401 when not authenticated", async () => {
       initializeUnauthenticatedMocks();
 
-      const response = await GET();
+      const response = await GET(createTestRequest("/api/admin/whitelist") as never);
 
       expect(response.status).toBe(401);
     });
@@ -28,7 +28,7 @@ describe("/api/admin/whitelist", () => {
     it("returns 401 for non-admin user", async () => {
       initializeAuthenticatedUserMocks();
 
-      const response = await GET();
+      const response = await GET(createTestRequest("/api/admin/whitelist") as never);
 
       expect(response.status).toBe(401);
     });
@@ -43,7 +43,7 @@ describe("/api/admin/whitelist", () => {
 
       prismaMock.whitelistEntry.findMany.mockResolvedValue(mockEntries as never);
 
-      const response = await GET();
+      const response = await GET(createTestRequest("/api/admin/whitelist") as never);
 
       expect(response.status).toBe(200);
       const data = await parseResponse<{ entries: unknown[] }>(response);
@@ -55,7 +55,7 @@ describe("/api/admin/whitelist", () => {
 
       prismaMock.whitelistEntry.findMany.mockResolvedValue([]);
 
-      const response = await GET();
+      const response = await GET(createTestRequest("/api/admin/whitelist") as never);
 
       expect(response.status).toBe(200);
       const data = await parseResponse<{ entries: unknown[] }>(response);

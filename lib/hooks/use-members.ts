@@ -29,9 +29,7 @@ export function useMembers(patientId: string) {
     maxMembers: 10,
   });
 
-  const isOwner = members.some(
-    (m) => m.role === "OWNER"
-  );
+  const isOwner = members.some((m) => m.role === "OWNER");
 
   const fetchMembers = useCallback(async () => {
     if (!patientId) return;
@@ -91,14 +89,11 @@ export function useMembers(patientId: string) {
   const updateRole = useCallback(
     async (memberId: string, role: string) => {
       try {
-        const response = await fetch(
-          `/api/patients/${patientId}/members/${memberId}`,
-          {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ role }),
-          }
-        );
+        const response = await fetch(`/api/patients/${patientId}/members/${memberId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role }),
+        });
 
         if (response.ok) {
           toast.success("Rol actualizado exitosamente");
@@ -120,10 +115,9 @@ export function useMembers(patientId: string) {
   const removeMember = useCallback(
     async (memberId: string) => {
       try {
-        const response = await fetch(
-          `/api/patients/${patientId}/members/${memberId}`,
-          { method: "DELETE" }
-        );
+        const response = await fetch(`/api/patients/${patientId}/members/${memberId}`, {
+          method: "DELETE",
+        });
 
         if (response.ok) {
           toast.success("Miembro eliminado exitosamente");

@@ -53,9 +53,6 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error("Chat route error:", error);
-    return NextResponse.json(
-      { error: "Error procesando el mensaje" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Error procesando el mensaje" }, { status: 500 });
   }
 }

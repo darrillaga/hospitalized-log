@@ -41,9 +41,7 @@ const patientNavItems = [
   { href: "/settings", icon: Settings, labelKey: "settings" },
 ];
 
-const bottomNavItems = [
-  { href: "/patients", icon: Users2, labelKey: "patients" },
-];
+const bottomNavItems = [{ href: "/patients", icon: Users2, labelKey: "patients" }];
 
 export function Sidebar() {
   const pathname = usePathname();

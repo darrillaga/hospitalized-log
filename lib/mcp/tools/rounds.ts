@@ -5,10 +5,7 @@ import { McpContext, McpToolResult, patientIdSchema, paginationSchema } from "..
 
 // Input schemas
 const listRoundsSchema = patientIdSchema.merge(paginationSchema).extend({
-  type: z
-    .enum(["past", "scheduled", "all"])
-    .default("all")
-    .describe("Filter by round type"),
+  type: z.enum(["past", "scheduled", "all"]).default("all").describe("Filter by round type"),
 });
 
 const logRoundSchema = patientIdSchema.extend({
@@ -80,11 +77,7 @@ export async function listRounds(
           select: { name: true, email: true },
         },
       },
-      orderBy: [
-        { scheduledAt: "desc" },
-        { completedAt: "desc" },
-        { createdAt: "desc" },
-      ],
+      orderBy: [{ scheduledAt: "desc" }, { completedAt: "desc" }, { createdAt: "desc" }],
       take: input.limit,
       skip: input.offset,
     }),
@@ -242,8 +235,7 @@ export async function cancelRound(
 export const roundTools = [
   {
     name: "list_rounds",
-    description:
-      "List medical rounds for a patient. Can filter by past, scheduled, or all rounds.",
+    description: "List medical rounds for a patient. Can filter by past, scheduled, or all rounds.",
     inputSchema: listRoundsSchema,
     handler: listRounds,
   },
@@ -256,8 +248,7 @@ export const roundTools = [
   },
   {
     name: "schedule_round",
-    description:
-      "Schedule a future medical round. Include expected doctor info and any notes.",
+    description: "Schedule a future medical round. Include expected doctor info and any notes.",
     inputSchema: scheduleRoundSchema,
     handler: scheduleRound,
   },

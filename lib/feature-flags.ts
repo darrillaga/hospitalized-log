@@ -215,7 +215,10 @@ export async function setPremiumStatus(
 /**
  * Get all premium feature descriptions for upgrade prompts
  */
-export function getPremiumFeatureDescriptions(): Record<FeatureName, { title: string; description: string }> {
+export function getPremiumFeatureDescriptions(): Record<
+  FeatureName,
+  { title: string; description: string }
+> {
   return {
     aiChat: {
       title: "Asistente IA",

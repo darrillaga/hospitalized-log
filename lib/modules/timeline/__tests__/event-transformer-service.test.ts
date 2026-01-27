@@ -133,7 +133,7 @@ describe("transformRounds", () => {
     const result = transformRounds(rounds);
 
     expect(result[0].metadata).toEqual({
-      "Médico": "Dr. Smith",
+      Médico: "Dr. Smith",
       Especialidad: "Neuro",
     });
   });
@@ -154,7 +154,7 @@ describe("transformRounds", () => {
 
     const result = transformRounds(rounds);
 
-    expect(result[0].metadata).toEqual({ "Médico": "Dr. X" });
+    expect(result[0].metadata).toEqual({ Médico: "Dr. X" });
   });
 });
 

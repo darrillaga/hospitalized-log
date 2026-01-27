@@ -31,7 +31,7 @@ describe("/api/vitals", () => {
 
       expect(response.status).toBe(400);
       const data = await parseResponse<{ error: string }>(response);
-      expect(data.error).toBe("Patient ID is required");
+      expect(data.error).toBe("patientId is required");
     });
 
     it("returns 403 when user has no access to patient", async () => {
@@ -87,10 +87,12 @@ describe("/api/vitals", () => {
     it("respects limit parameter", async () => {
       const { user, patient } = initializeAuthenticatedUserMocks();
 
-      const mockVitals = Array(10).fill(null).map((_, i) => ({
-        ...createMockVitalSign({ id: `vital-${i}` }),
-        recordedByUser: { id: user.id, name: user.name },
-      }));
+      const mockVitals = Array(10)
+        .fill(null)
+        .map((_, i) => ({
+          ...createMockVitalSign({ id: `vital-${i}` }),
+          recordedByUser: { id: user.id, name: user.name },
+        }));
 
       prismaMock.vitalSign.findMany.mockResolvedValue(mockVitals as never);
 

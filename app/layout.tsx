@@ -6,11 +6,7 @@ export const metadata: Metadata = {
   description: "Aplicacion para coordinar el cuidado de familiares hospitalizados",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" suppressHydrationWarning>
       <body className="antialiased">{children}</body>

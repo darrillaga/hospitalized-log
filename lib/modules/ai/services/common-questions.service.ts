@@ -25,7 +25,13 @@ function matchesPattern(normalizedQuestion: string, keywords: string[]): boolean
 
 const patterns: CommonQuestionPattern[] = [
   {
-    keywords: ["dias hospitalizado", "cuanto tiempo", "cuantos dias", "tiempo internado", "dias internado"],
+    keywords: [
+      "dias hospitalizado",
+      "cuanto tiempo",
+      "cuantos dias",
+      "tiempo internado",
+      "dias internado",
+    ],
     handler: async (patientId: string): Promise<StructuredAnswerResponse | null> => {
       const patient = await prisma.patient.findUnique({
         where: { id: patientId },
@@ -60,9 +66,7 @@ const patterns: CommonQuestionPattern[] = [
         };
       }
 
-      const medList = medications
-        .map((m) => `- ${m.name} ${m.dosage} (${m.frequency})`)
-        .join("\n");
+      const medList = medications.map((m) => `- ${m.name} ${m.dosage} (${m.frequency})`).join("\n");
 
       return {
         answer: `Medicamentos activos actuales:\n${medList}`,

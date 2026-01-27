@@ -31,7 +31,10 @@ import {
 import { McpContext } from "@/lib/mcp/types";
 
 // Tool registry mapping tool names to handlers
-type ToolHandler = (input: unknown, context: McpContext) => Promise<{ success: boolean; data?: unknown; error?: string }>;
+type ToolHandler = (
+  input: unknown,
+  context: McpContext
+) => Promise<{ success: boolean; data?: unknown; error?: string }>;
 
 const toolHandlers: Record<string, ToolHandler> = {
   // Patient
@@ -115,7 +118,8 @@ export async function POST(request: NextRequest) {
         userEmail: user.email ?? null,
         source: "MCP",
         patientId: context.patientId,
-        ipAddress: request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? undefined,
+        ipAddress:
+          request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? undefined,
         userAgent: request.headers.get("user-agent") ?? undefined,
         requestPath: request.nextUrl.pathname,
       },
@@ -169,11 +173,7 @@ function getToolDescription(name: string): string {
 }
 
 // Audit logging (stores in database or logging service)
-async function logToolCall(
-  userId: string,
-  tool: string,
-  input: Record<string, unknown>
-) {
+async function logToolCall(userId: string, tool: string, input: Record<string, unknown>) {
   // Remove sensitive data from logs
   const sanitizedInput = { ...input };
   delete sanitizedInput.password;

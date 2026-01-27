@@ -59,11 +59,11 @@ export function UpgradePrompt({
         </DialogHeader>
 
         <div className="space-y-3 py-4">
-          <p className="text-sm font-medium text-center">Con Premium obtienes:</p>
+          <p className="text-center text-sm font-medium">Con Premium obtienes:</p>
           <ul className="space-y-2">
             {premiumBenefits.map((benefit, i) => (
               <li key={i} className="flex items-center gap-2 text-sm">
-                <Check className="h-4 w-4 text-green-500 shrink-0" />
+                <Check className="h-4 w-4 shrink-0 text-green-500" />
                 <span>{benefit}</span>
               </li>
             ))}
@@ -97,7 +97,7 @@ export function UpgradeBanner({ feature, description, onUpgrade }: UpgradeBanner
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-yellow-400 to-orange-500">
           <Crown className="h-5 w-5 text-white" />
         </div>
-        <div className="flex-1 min-w-0">
+        <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <h3 className="font-semibold text-yellow-900">{feature}</h3>
             <Badge variant="secondary" className="text-xs">

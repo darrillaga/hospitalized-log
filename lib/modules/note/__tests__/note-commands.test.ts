@@ -134,9 +134,9 @@ describe("getNoteCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(noteRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      getNoteCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Note not found");
+    await expect(getNoteCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Note not found"
+    );
   });
 });
 
@@ -148,10 +148,7 @@ describe("updateNoteCommand", () => {
     const updated = { id: "n-1", content: "Updated" };
     vi.mocked(noteRepository.update).mockResolvedValue(updated as never);
 
-    const result = await updateNoteCommand(
-      { id: "n-1", content: "Updated" },
-      makeContext()
-    );
+    const result = await updateNoteCommand({ id: "n-1", content: "Updated" }, makeContext());
 
     expect(result).toEqual(updated);
   });
@@ -159,9 +156,9 @@ describe("updateNoteCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(noteRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      updateNoteCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Note not found");
+    await expect(updateNoteCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Note not found"
+    );
   });
 
   it("excludes id from update data", async () => {
@@ -191,8 +188,8 @@ describe("deleteNoteCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(noteRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      deleteNoteCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Note not found");
+    await expect(deleteNoteCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Note not found"
+    );
   });
 });

@@ -138,9 +138,9 @@ describe("getPatientCommand", () => {
   it("throws NotFoundError when patient missing", async () => {
     vi.mocked(patientRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      getPatientCommand({ patientId: "missing" }, makeContext())
-    ).rejects.toThrow("Patient not found");
+    await expect(getPatientCommand({ patientId: "missing" }, makeContext())).rejects.toThrow(
+      "Patient not found"
+    );
   });
 });
 
@@ -170,10 +170,7 @@ describe("updatePatientCommand", () => {
       isPrimary: true,
     } as never);
 
-    await updatePatientCommand(
-      { patientId: "pat-1", isPrimary: true },
-      makeContext()
-    );
+    await updatePatientCommand({ patientId: "pat-1", isPrimary: true }, makeContext());
 
     expect(patientRepository.setPrimaryPatient).toHaveBeenCalledWith("user-1", "pat-1");
   });
@@ -271,18 +268,18 @@ describe("updatePrimaryPatientCommand", () => {
   it("throws ValidationError when no primary patient", async () => {
     vi.mocked(patientRepository.findPrimaryPatientId).mockResolvedValue(null);
 
-    await expect(
-      updatePrimaryPatientCommand({ name: "X" }, makeContext())
-    ).rejects.toThrow("No patient found");
+    await expect(updatePrimaryPatientCommand({ name: "X" }, makeContext())).rejects.toThrow(
+      "No patient found"
+    );
   });
 
   it("throws ForbiddenError when access denied", async () => {
     vi.mocked(patientRepository.findPrimaryPatientId).mockResolvedValue("pat-1");
     vi.mocked(validatePatientAccess).mockResolvedValue(null);
 
-    await expect(
-      updatePrimaryPatientCommand({ name: "X" }, makeContext())
-    ).rejects.toThrow("permission");
+    await expect(updatePrimaryPatientCommand({ name: "X" }, makeContext())).rejects.toThrow(
+      "permission"
+    );
   });
 
   it("converts admissionDate", async () => {
@@ -290,10 +287,7 @@ describe("updatePrimaryPatientCommand", () => {
     vi.mocked(validatePatientAccess).mockResolvedValue({ role: "OWNER" } as never);
     vi.mocked(patientRepository.update).mockResolvedValue({ id: "pat-1" } as never);
 
-    await updatePrimaryPatientCommand(
-      { admissionDate: "2024-05-01T00:00:00.000Z" },
-      makeContext()
-    );
+    await updatePrimaryPatientCommand({ admissionDate: "2024-05-01T00:00:00.000Z" }, makeContext());
 
     expect(patientRepository.update).toHaveBeenCalledWith(
       "pat-1",
@@ -340,8 +334,8 @@ describe("deleteContactCommand", () => {
   it("throws NotFoundError for missing contact", async () => {
     vi.mocked(patientRepository.findContactById).mockResolvedValue(null);
 
-    await expect(
-      deleteContactCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Contact not found");
+    await expect(deleteContactCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Contact not found"
+    );
   });
 });

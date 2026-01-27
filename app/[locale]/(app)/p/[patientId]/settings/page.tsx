@@ -8,7 +8,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { User, Loader2, Save, Calendar, Building, MapPin, Phone, Plus, Trash2, Bell, ChevronRight } from "lucide-react";
+import {
+  User,
+  Loader2,
+  Save,
+  Calendar,
+  Building,
+  MapPin,
+  Phone,
+  Plus,
+  Trash2,
+  Bell,
+  ChevronRight,
+} from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { format, differenceInDays } from "date-fns";
@@ -125,7 +137,7 @@ export default function PatientSettingsPage() {
 
       if (response.ok) {
         const data = await response.json();
-        setPatientDetails((prev) => prev ? { ...prev, ...data } : data);
+        setPatientDetails((prev) => (prev ? { ...prev, ...data } : data));
         setIsEditing(false);
         toast.success("Paciente actualizado");
       } else {
@@ -185,7 +197,10 @@ export default function PatientSettingsPage() {
       if (response.ok) {
         setPatientDetails((prev) =>
           prev
-            ? { ...prev, emergencyContacts: prev.emergencyContacts.filter((c) => c.id !== contactId) }
+            ? {
+                ...prev,
+                emergencyContacts: prev.emergencyContacts.filter((c) => c.id !== contactId),
+              }
             : prev
         );
         toast.success("Contacto eliminado");
@@ -242,7 +257,8 @@ export default function PatientSettingsPage() {
             <CardDescription>
               <Badge variant="secondary" className="gap-1">
                 <Calendar className="h-3 w-3" />
-                Ingreso: {format(new Date(patientDetails.admissionDate), "d MMMM yyyy", { locale: es })}
+                Ingreso:{" "}
+                {format(new Date(patientDetails.admissionDate), "d MMMM yyyy", { locale: es })}
               </Badge>
             </CardDescription>
           )}
@@ -395,9 +411,7 @@ export default function PatientSettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle>{t("emergencyContacts")}</CardTitle>
-            <CardDescription>
-              Contactos importantes para el cuidado del paciente
-            </CardDescription>
+            <CardDescription>Contactos importantes para el cuidado del paciente</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {patientDetails.emergencyContacts.length > 0 && (

@@ -41,7 +41,13 @@ describe("gatherPatientContext", () => {
     vi.mocked(prisma.patient.findUnique).mockResolvedValue(null);
     vi.mocked(prisma.note.findMany).mockResolvedValue([]);
     vi.mocked(prisma.vitalSign.findMany).mockResolvedValue([
-      { type: "TEMPERATURE", value: "37.5", unit: "°C", notes: "Normal", recordedAt: new Date("2024-06-15T09:00:00Z") },
+      {
+        type: "TEMPERATURE",
+        value: "37.5",
+        unit: "°C",
+        notes: "Normal",
+        recordedAt: new Date("2024-06-15T09:00:00Z"),
+      },
     ] as never);
     vi.mocked(prisma.medication.findMany).mockResolvedValue([]);
     vi.mocked(prisma.medicalRound.findMany).mockResolvedValue([]);
@@ -75,7 +81,12 @@ describe("gatherPatientContext", () => {
     vi.mocked(prisma.vitalSign.findMany).mockResolvedValue([]);
     vi.mocked(prisma.medication.findMany).mockResolvedValue([]);
     vi.mocked(prisma.medicalRound.findMany).mockResolvedValue([
-      { doctorName: "Dr. Smith", specialty: "Cardiology", notes: "All good", scheduledAt: new Date("2024-06-15T11:00:00Z") },
+      {
+        doctorName: "Dr. Smith",
+        specialty: "Cardiology",
+        notes: "All good",
+        scheduledAt: new Date("2024-06-15T11:00:00Z"),
+      },
     ] as never);
 
     const result = await gatherPatientContext("pat-1");
@@ -93,7 +104,13 @@ describe("gatherPatientContext", () => {
       { content: "Note 2", type: "TEXT", createdAt: new Date("2024-06-15T12:00:00Z") },
     ] as never);
     vi.mocked(prisma.vitalSign.findMany).mockResolvedValue([
-      { type: "TEMPERATURE", value: "37", unit: "°C", notes: null, recordedAt: new Date("2024-06-15T10:00:00Z") },
+      {
+        type: "TEMPERATURE",
+        value: "37",
+        unit: "°C",
+        notes: null,
+        recordedAt: new Date("2024-06-15T10:00:00Z"),
+      },
     ] as never);
     vi.mocked(prisma.medication.findMany).mockResolvedValue([]);
     vi.mocked(prisma.medicalRound.findMany).mockResolvedValue([]);
@@ -115,7 +132,12 @@ describe("gatherDayEvents", () => {
       { content: "Morning note", type: "TEXT", createdAt: new Date("2024-06-15T08:00:00Z") },
     ] as never);
     vi.mocked(prisma.vitalSign.findMany).mockResolvedValue([
-      { type: "TEMPERATURE", value: "37", unit: "°C", recordedAt: new Date("2024-06-15T09:00:00Z") },
+      {
+        type: "TEMPERATURE",
+        value: "37",
+        unit: "°C",
+        recordedAt: new Date("2024-06-15T09:00:00Z"),
+      },
     ] as never);
     vi.mocked(prisma.medicationLog.findMany).mockResolvedValue([
       {
@@ -125,10 +147,21 @@ describe("gatherDayEvents", () => {
       },
     ] as never);
     vi.mocked(prisma.visitor.findMany).mockResolvedValue([
-      { name: "Jane", relationship: "Daughter", visitedAt: new Date("2024-06-15T14:00:00Z"), leftAt: null },
+      {
+        name: "Jane",
+        relationship: "Daughter",
+        visitedAt: new Date("2024-06-15T14:00:00Z"),
+        leftAt: null,
+      },
     ] as never);
     vi.mocked(prisma.medicalRound.findMany).mockResolvedValue([
-      { doctorName: "Dr. X", specialty: null, notes: null, scheduledAt: new Date("2024-06-15T11:00:00Z"), completedAt: null },
+      {
+        doctorName: "Dr. X",
+        specialty: null,
+        notes: null,
+        scheduledAt: new Date("2024-06-15T11:00:00Z"),
+        completedAt: null,
+      },
     ] as never);
 
     const result = await gatherDayEvents("pat-1", date);

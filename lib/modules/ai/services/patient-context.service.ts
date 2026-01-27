@@ -16,9 +16,7 @@ export interface PatientDayEvent {
 /**
  * Gathers context from all patient data sources for AI chat
  */
-export async function gatherPatientContext(
-  patientId: string
-): Promise<PatientContextEntry[]> {
+export async function gatherPatientContext(patientId: string): Promise<PatientContextEntry[]> {
   const [patient, notes, vitals, medications, rounds] = await Promise.all([
     prisma.patient.findUnique({
       where: { id: patientId },

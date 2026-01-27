@@ -23,7 +23,11 @@ vi.mock("@/lib/db", () => ({
 }));
 
 import { gatherPatientContext, gatherDayEvents } from "../services/patient-context.service";
-import { answerPatientQuestion, generateDailyRecap, extractQuestionsFromNotes } from "@/lib/ai/openai";
+import {
+  answerPatientQuestion,
+  generateDailyRecap,
+  extractQuestionsFromNotes,
+} from "@/lib/ai/openai";
 import { prisma } from "@/lib/db";
 
 function makeContext(): CommandContext {
@@ -57,10 +61,7 @@ describe("answerQuestionCommand", () => {
     vi.mocked(answerPatientQuestion).mockResolvedValue(null);
 
     await expect(
-      answerQuestionCommand(
-        { patientId: "pat-1", question: "Test?" },
-        makeContext()
-      )
+      answerQuestionCommand({ patientId: "pat-1", question: "Test?" }, makeContext())
     ).rejects.toThrow("No se pudo procesar la pregunta");
   });
 });
@@ -76,10 +77,7 @@ describe("generateRecapCommand", () => {
     vi.mocked(gatherDayEvents).mockResolvedValue(events as never);
     vi.mocked(generateDailyRecap).mockResolvedValue("Summary of today" as never);
 
-    const result = await generateRecapCommand(
-      { patientId: "pat-1" },
-      makeContext()
-    );
+    const result = await generateRecapCommand({ patientId: "pat-1" }, makeContext());
 
     expect(result.recap).toBe("Summary of today");
     expect(result.eventCount).toBe(1);
@@ -104,10 +102,7 @@ describe("generateRecapCommand", () => {
   it("returns null recap for empty events", async () => {
     vi.mocked(gatherDayEvents).mockResolvedValue([]);
 
-    const result = await generateRecapCommand(
-      { patientId: "pat-1" },
-      makeContext()
-    );
+    const result = await generateRecapCommand({ patientId: "pat-1" }, makeContext());
 
     expect(result.recap).toBeNull();
     expect(result.message).toBe("No hay eventos para esta fecha");
@@ -120,9 +115,9 @@ describe("generateRecapCommand", () => {
     ] as never);
     vi.mocked(generateDailyRecap).mockResolvedValue(null);
 
-    await expect(
-      generateRecapCommand({ patientId: "pat-1" }, makeContext())
-    ).rejects.toThrow("No se pudo generar el resumen");
+    await expect(generateRecapCommand({ patientId: "pat-1" }, makeContext())).rejects.toThrow(
+      "No se pudo generar el resumen"
+    );
   });
 });
 
@@ -132,10 +127,7 @@ describe("extractQuestionsCommand", () => {
   it("returns empty when no notes exist", async () => {
     vi.mocked(prisma.note.findMany).mockResolvedValue([]);
 
-    const result = await extractQuestionsCommand(
-      { patientId: "pat-1" },
-      makeContext()
-    );
+    const result = await extractQuestionsCommand({ patientId: "pat-1" }, makeContext());
 
     expect(result.questions).toEqual([]);
     expect(result.message).toBe("No hay notas para analizar");
@@ -147,10 +139,7 @@ describe("extractQuestionsCommand", () => {
     ] as never);
     vi.mocked(extractQuestionsFromNotes).mockResolvedValue([]);
 
-    const result = await extractQuestionsCommand(
-      { patientId: "pat-1" },
-      makeContext()
-    );
+    const result = await extractQuestionsCommand({ patientId: "pat-1" }, makeContext());
 
     expect(result.questions).toEqual([]);
     expect(result.message).toBe("No se encontraron preguntas relevantes");
@@ -160,16 +149,11 @@ describe("extractQuestionsCommand", () => {
     vi.mocked(prisma.note.findMany).mockResolvedValue([
       { content: "Should we change medication?", createdAt: new Date() },
     ] as never);
-    vi.mocked(extractQuestionsFromNotes).mockResolvedValue([
-      "Should we change the medication?",
-    ]);
+    vi.mocked(extractQuestionsFromNotes).mockResolvedValue(["Should we change the medication?"]);
     const createdQuestion = { id: "q-1", content: "Should we change the medication?" };
     vi.mocked(prisma.question.create).mockResolvedValue(createdQuestion as never);
 
-    const result = await extractQuestionsCommand(
-      { patientId: "pat-1" },
-      makeContext()
-    );
+    const result = await extractQuestionsCommand({ patientId: "pat-1" }, makeContext());
 
     expect(result.questions).toEqual([createdQuestion]);
     expect(result.message).toContain("1 pregunta");

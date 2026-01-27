@@ -269,10 +269,7 @@ describe("searchUsersCommand", () => {
   it("passes query and patientId", async () => {
     vi.mocked(memberRepository.searchUsers).mockResolvedValue([]);
 
-    await searchUsersCommand(
-      { q: "john", patientId: "pat-1" },
-      makeContext()
-    );
+    await searchUsersCommand({ q: "john", patientId: "pat-1" }, makeContext());
 
     expect(memberRepository.searchUsers).toHaveBeenCalledWith("john", "pat-1");
   });
@@ -281,10 +278,7 @@ describe("searchUsersCommand", () => {
     const users = [{ id: "u-1", name: "John", email: "j@t.com", image: null }];
     vi.mocked(memberRepository.searchUsers).mockResolvedValue(users as never);
 
-    const result = await searchUsersCommand(
-      { q: "john", patientId: "pat-1" },
-      makeContext()
-    );
+    const result = await searchUsersCommand({ q: "john", patientId: "pat-1" }, makeContext());
 
     expect(result).toEqual({ users });
   });

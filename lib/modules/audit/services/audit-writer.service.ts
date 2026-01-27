@@ -1,12 +1,7 @@
 import { AuditAction } from "@prisma/client";
 import { getAuditContext } from "./audit-context.service";
 
-const SKIPPED_MODELS = new Set([
-  "AuditLog",
-  "Session",
-  "Account",
-  "VerificationToken",
-]);
+const SKIPPED_MODELS = new Set(["AuditLog", "Session", "Account", "VerificationToken"]);
 
 const SENSITIVE_FIELDS = new Set([
   "access_token",
@@ -65,33 +60,33 @@ export function writeAuditLog(entry: AuditLogEntry): void {
   const ctx = getAuditContext();
 
   const patientId =
-    ctx?.patientId ??
-    extractPatientId(entry.dataAfter) ??
-    extractPatientId(entry.dataBefore);
+    ctx?.patientId ?? extractPatientId(entry.dataAfter) ?? extractPatientId(entry.dataBefore);
 
   // Fire-and-forget: import prismaBase lazily to avoid circular dep
-  import("@/lib/db").then(({ prismaBase }) => {
-    prismaBase.auditLog
-      .create({
-        data: {
-          userId: ctx?.userId ?? null,
-          userEmail: ctx?.userEmail ?? null,
-          source: ctx?.source ?? "SYSTEM",
-          action: entry.action,
-          entityType: entry.entityType,
-          entityId: entry.entityId,
-          patientId: patientId ?? null,
-          dataBefore: entry.dataBefore ? (sanitize(entry.dataBefore) as object) : undefined,
-          dataAfter: entry.dataAfter ? (sanitize(entry.dataAfter) as object) : undefined,
-          ipAddress: ctx?.ipAddress ?? null,
-          userAgent: ctx?.userAgent ?? null,
-          requestPath: ctx?.requestPath ?? null,
-        },
-      })
-      .catch((err: unknown) => {
-        console.error("Failed to write audit log:", err);
-      });
-  }).catch((err: unknown) => {
-    console.error("Failed to import prismaBase for audit log:", err);
-  });
+  import("@/lib/db")
+    .then(({ prismaBase }) => {
+      prismaBase.auditLog
+        .create({
+          data: {
+            userId: ctx?.userId ?? null,
+            userEmail: ctx?.userEmail ?? null,
+            source: ctx?.source ?? "SYSTEM",
+            action: entry.action,
+            entityType: entry.entityType,
+            entityId: entry.entityId,
+            patientId: patientId ?? null,
+            dataBefore: entry.dataBefore ? (sanitize(entry.dataBefore) as object) : undefined,
+            dataAfter: entry.dataAfter ? (sanitize(entry.dataAfter) as object) : undefined,
+            ipAddress: ctx?.ipAddress ?? null,
+            userAgent: ctx?.userAgent ?? null,
+            requestPath: ctx?.requestPath ?? null,
+          },
+        })
+        .catch((err: unknown) => {
+          console.error("Failed to write audit log:", err);
+        });
+    })
+    .catch((err: unknown) => {
+      console.error("Failed to import prismaBase for audit log:", err);
+    });
 }

@@ -2,10 +2,7 @@ import { CommandContext } from "@/lib/modules/core/types/context";
 import { patientRepository } from "../repositories/patient.repository";
 import { ListPatientsInput } from "../dto/patient.dto";
 
-export async function listPatientsCommand(
-  _input: ListPatientsInput,
-  context: CommandContext
-) {
+export async function listPatientsCommand(_input: ListPatientsInput, context: CommandContext) {
   const userId = context.user!.id;
 
   const patients = await patientRepository.findUserPatients(userId);

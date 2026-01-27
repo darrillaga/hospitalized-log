@@ -8,11 +8,7 @@ import type { MedicationAnalysisResult } from "@/lib/ai/openai";
 
 interface MedicationAnalysisResultsProps {
   analysis: MedicationAnalysisResult;
-  onApplySuggestions: (suggestions: {
-    name: string;
-    dosage: string;
-    frequency: string;
-  }) => void;
+  onApplySuggestions: (suggestions: { name: string; dosage: string; frequency: string }) => void;
 }
 
 export function MedicationAnalysisResults({
@@ -29,8 +25,10 @@ export function MedicationAnalysisResults({
 
   const severityColors = {
     low: "border-yellow-300 bg-yellow-50 text-yellow-800 dark:border-yellow-700 dark:bg-yellow-950 dark:text-yellow-200",
-    moderate: "border-orange-300 bg-orange-50 text-orange-800 dark:border-orange-700 dark:bg-orange-950 dark:text-orange-200",
-    severe: "border-red-300 bg-red-50 text-red-800 dark:border-red-700 dark:bg-red-950 dark:text-red-200",
+    moderate:
+      "border-orange-300 bg-orange-50 text-orange-800 dark:border-orange-700 dark:bg-orange-950 dark:text-orange-200",
+    severe:
+      "border-red-300 bg-red-50 text-red-800 dark:border-red-700 dark:bg-red-950 dark:text-red-200",
   };
 
   const conf = confidenceConfig[analysis.confidence];
@@ -80,10 +78,7 @@ export function MedicationAnalysisResults({
         <div className="space-y-1">
           <h5 className="text-xs font-medium">{t("warnings")}</h5>
           {analysis.warnings.map((warning, i) => (
-            <div
-              key={i}
-              className="flex items-start gap-1.5 text-xs text-muted-foreground"
-            >
+            <div key={i} className="flex items-start gap-1.5 text-xs text-muted-foreground">
               <AlertTriangle className="mt-0.5 h-3 w-3 flex-shrink-0 text-yellow-500" />
               <span>{warning}</span>
             </div>

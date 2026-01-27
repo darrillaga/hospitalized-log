@@ -243,14 +243,23 @@ const answerJsonSchema = {
   schema: {
     type: "object" as const,
     properties: {
-      answer: { type: "string" as const, description: "La respuesta a la pregunta del usuario en español" },
+      answer: {
+        type: "string" as const,
+        description: "La respuesta a la pregunta del usuario en español",
+      },
       citations: {
         type: "array" as const,
         items: {
           type: "object" as const,
           properties: {
-            contextIndex: { type: "number" as const, description: "Índice del contexto referenciado (basado en 0)" },
-            quote: { type: "string" as const, description: "Cita textual corta del contexto que respalda la respuesta" },
+            contextIndex: {
+              type: "number" as const,
+              description: "Índice del contexto referenciado (basado en 0)",
+            },
+            quote: {
+              type: "string" as const,
+              description: "Cita textual corta del contexto que respalda la respuesta",
+            },
           },
           required: ["contextIndex", "quote"] as const,
           additionalProperties: false,
@@ -260,7 +269,8 @@ const answerJsonSchema = {
       confidence: {
         type: "string" as const,
         enum: ["high", "partial", "insufficient"],
-        description: "Nivel de confianza: high = completamente respaldada, partial = parcialmente respaldada, insufficient = información insuficiente",
+        description:
+          "Nivel de confianza: high = completamente respaldada, partial = parcialmente respaldada, insufficient = información insuficiente",
       },
     },
     required: ["answer", "citations", "confidence"] as const,

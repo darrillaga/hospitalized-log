@@ -13,10 +13,7 @@ export interface AuditContext {
 
 const auditStore = new AsyncLocalStorage<AuditContext>();
 
-export function runWithAuditContext<T>(
-  ctx: AuditContext,
-  fn: () => T
-): T {
+export function runWithAuditContext<T>(ctx: AuditContext, fn: () => T): T {
   return auditStore.run(ctx, fn);
 }
 

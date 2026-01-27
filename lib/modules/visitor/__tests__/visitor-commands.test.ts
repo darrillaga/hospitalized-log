@@ -56,10 +56,7 @@ describe("createVisitorCommand", () => {
   it("sets loggedBy from context user", async () => {
     vi.mocked(visitorRepository.create).mockResolvedValue({ id: "vis-1" } as never);
 
-    await createVisitorCommand(
-      { patientId: "pat-1", name: "Bob" },
-      makeContext()
-    );
+    await createVisitorCommand({ patientId: "pat-1", name: "Bob" }, makeContext());
 
     expect(visitorRepository.create).toHaveBeenCalledWith(
       expect.objectContaining({ loggedBy: "user-1" })
@@ -72,10 +69,7 @@ describe("createVisitorCommand", () => {
 
     vi.mocked(visitorRepository.create).mockResolvedValue({ id: "vis-1" } as never);
 
-    await createVisitorCommand(
-      { patientId: "pat-1", name: "Alice" },
-      makeContext()
-    );
+    await createVisitorCommand({ patientId: "pat-1", name: "Alice" }, makeContext());
 
     expect(visitorRepository.create).toHaveBeenCalledWith(
       expect.objectContaining({ visitedAt: new Date("2024-06-15T16:00:00.000Z") })
@@ -103,10 +97,7 @@ describe("listVisitorsCommand", () => {
     const visitors = [{ id: "vis-1" }];
     vi.mocked(visitorRepository.findMany).mockResolvedValue(visitors as never);
 
-    const result = await listVisitorsCommand(
-      { patientId: "pat-1", limit: 50 },
-      makeContext()
-    );
+    const result = await listVisitorsCommand({ patientId: "pat-1", limit: 50 }, makeContext());
 
     expect(result).toEqual({ visitors });
   });
@@ -120,10 +111,7 @@ describe("updateVisitorCommand", () => {
     const updated = { id: "vis-1", name: "Updated" };
     vi.mocked(visitorRepository.update).mockResolvedValue(updated as never);
 
-    const result = await updateVisitorCommand(
-      { id: "vis-1", name: "Updated" },
-      makeContext()
-    );
+    const result = await updateVisitorCommand({ id: "vis-1", name: "Updated" }, makeContext());
 
     expect(result).toEqual(updated);
   });
@@ -131,19 +119,16 @@ describe("updateVisitorCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(visitorRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      updateVisitorCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Visitor not found");
+    await expect(updateVisitorCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Visitor not found"
+    );
   });
 
   it("handles leftAt date conversion", async () => {
     vi.mocked(visitorRepository.findById).mockResolvedValue({ id: "vis-1" } as never);
     vi.mocked(visitorRepository.update).mockResolvedValue({ id: "vis-1" } as never);
 
-    await updateVisitorCommand(
-      { id: "vis-1", leftAt: "2024-06-01T16:00:00.000Z" },
-      makeContext()
-    );
+    await updateVisitorCommand({ id: "vis-1", leftAt: "2024-06-01T16:00:00.000Z" }, makeContext());
 
     expect(visitorRepository.update).toHaveBeenCalledWith(
       "vis-1",
@@ -179,8 +164,8 @@ describe("deleteVisitorCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(visitorRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      deleteVisitorCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Visitor not found");
+    await expect(deleteVisitorCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Visitor not found"
+    );
   });
 });

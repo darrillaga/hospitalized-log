@@ -161,10 +161,7 @@ export async function getUserPatients(userId: string) {
     include: {
       patient: true,
     },
-    orderBy: [
-      { isPrimary: "desc" },
-      { createdAt: "asc" },
-    ],
+    orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }],
   });
 
   return userPatients.map((up) => ({

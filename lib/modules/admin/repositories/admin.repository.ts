@@ -20,10 +20,7 @@ class AdminRepository {
     });
   }
 
-  async createWhitelistEntry(data: {
-    email: string;
-    approvedBy: string;
-  }) {
+  async createWhitelistEntry(data: { email: string; approvedBy: string }) {
     return prisma.whitelistEntry.create({
       data: {
         email: data.email,

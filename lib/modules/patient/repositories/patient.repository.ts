@@ -74,10 +74,7 @@ class PatientRepository {
     return { canCreate: currentCount < maxPatients, currentCount, maxPatients };
   }
 
-  async createPatientWithOwner(
-    data: Prisma.PatientUncheckedCreateInput,
-    userId: string
-  ) {
+  async createPatientWithOwner(data: Prisma.PatientUncheckedCreateInput, userId: string) {
     return prisma.$transaction(async (tx) => {
       const patient = await tx.patient.create({
         data,

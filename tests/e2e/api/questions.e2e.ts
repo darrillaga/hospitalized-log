@@ -31,7 +31,7 @@ describe("/api/questions", () => {
 
       expect(response.status).toBe(400);
       const data = await parseResponse<{ error: string }>(response);
-      expect(data.error).toBe("Patient ID is required");
+      expect(data.error).toBe("patientId is required");
     });
 
     it("returns 403 when user has no access to patient", async () => {

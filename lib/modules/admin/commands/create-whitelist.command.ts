@@ -4,10 +4,7 @@ import { isAdmin } from "@/lib/admin";
 import { adminRepository } from "../repositories/admin.repository";
 import { CreateWhitelistInput } from "../dto/admin.dto";
 
-export async function createWhitelistCommand(
-  input: CreateWhitelistInput,
-  context: CommandContext
-) {
+export async function createWhitelistCommand(input: CreateWhitelistInput, context: CommandContext) {
   if (!context.user || !isAdmin(context.user.email)) {
     throw new UnauthorizedError();
   }

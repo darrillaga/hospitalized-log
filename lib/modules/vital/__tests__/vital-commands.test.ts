@@ -88,10 +88,7 @@ describe("listVitalsCommand", () => {
   it("passes type filter and limit", async () => {
     vi.mocked(vitalRepository.findMany).mockResolvedValue([]);
 
-    await listVitalsCommand(
-      { patientId: "pat-1", type: "TEMPERATURE", limit: 10 },
-      makeContext()
-    );
+    await listVitalsCommand({ patientId: "pat-1", type: "TEMPERATURE", limit: 10 }, makeContext());
 
     expect(vitalRepository.findMany).toHaveBeenCalledWith({
       patientId: "pat-1",
@@ -104,10 +101,7 @@ describe("listVitalsCommand", () => {
     const vitals = [{ id: "v-1" }];
     vi.mocked(vitalRepository.findMany).mockResolvedValue(vitals as never);
 
-    const result = await listVitalsCommand(
-      { patientId: "pat-1", limit: 50 },
-      makeContext()
-    );
+    const result = await listVitalsCommand({ patientId: "pat-1", limit: 50 }, makeContext());
 
     expect(result).toEqual({ vitals });
   });

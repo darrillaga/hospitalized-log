@@ -16,9 +16,7 @@ export async function removeMemberCommand(
   if (member.role === "OWNER") {
     const ownerCount = await memberRepository.countOwners(input.patientId);
     if (ownerCount <= 1) {
-      throw new ForbiddenError(
-        "No se puede eliminar al último propietario."
-      );
+      throw new ForbiddenError("No se puede eliminar al último propietario.");
     }
   }
 

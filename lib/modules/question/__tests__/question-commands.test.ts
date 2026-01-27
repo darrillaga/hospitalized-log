@@ -67,10 +67,7 @@ describe("listQuestionsCommand", () => {
   it("passes status filter", async () => {
     vi.mocked(questionRepository.findMany).mockResolvedValue([]);
 
-    await listQuestionsCommand(
-      { patientId: "pat-1", status: "PENDING" },
-      makeContext()
-    );
+    await listQuestionsCommand({ patientId: "pat-1", status: "PENDING" }, makeContext());
 
     expect(questionRepository.findMany).toHaveBeenCalledWith({
       patientId: "pat-1",
@@ -103,9 +100,9 @@ describe("getQuestionCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(questionRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      getQuestionCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Question not found");
+    await expect(getQuestionCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Question not found"
+    );
   });
 });
 
@@ -117,10 +114,7 @@ describe("updateQuestionCommand", () => {
     const updated = { id: "q-1", content: "Updated?" };
     vi.mocked(questionRepository.update).mockResolvedValue(updated as never);
 
-    const result = await updateQuestionCommand(
-      { id: "q-1", content: "Updated?" },
-      makeContext()
-    );
+    const result = await updateQuestionCommand({ id: "q-1", content: "Updated?" }, makeContext());
 
     expect(result).toEqual(updated);
   });
@@ -128,9 +122,9 @@ describe("updateQuestionCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(questionRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      updateQuestionCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Question not found");
+    await expect(updateQuestionCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Question not found"
+    );
   });
 
   it("sets answeredById and answeredAt when answering", async () => {
@@ -162,12 +156,12 @@ describe("updateQuestionCommand", () => {
     vi.mocked(questionRepository.findById).mockResolvedValue({ id: "q-1" } as never);
     vi.mocked(questionRepository.update).mockResolvedValue({ id: "q-1" } as never);
 
-    await updateQuestionCommand(
-      { id: "q-1", status: "ASKED" },
-      makeContext()
-    );
+    await updateQuestionCommand({ id: "q-1", status: "ASKED" }, makeContext());
 
-    const updateCall = vi.mocked(questionRepository.update).mock.calls[0][1] as Record<string, unknown>;
+    const updateCall = vi.mocked(questionRepository.update).mock.calls[0][1] as Record<
+      string,
+      unknown
+    >;
     expect(updateCall).not.toHaveProperty("answeredById");
     expect(updateCall).not.toHaveProperty("answeredAt");
   });
@@ -188,8 +182,8 @@ describe("deleteQuestionCommand", () => {
   it("throws NotFoundError when missing", async () => {
     vi.mocked(questionRepository.findById).mockResolvedValue(null);
 
-    await expect(
-      deleteQuestionCommand({ id: "missing" }, makeContext())
-    ).rejects.toThrow("Question not found");
+    await expect(deleteQuestionCommand({ id: "missing" }, makeContext())).rejects.toThrow(
+      "Question not found"
+    );
   });
 });

@@ -4,10 +4,7 @@ import { isAdmin } from "@/lib/admin";
 import { adminRepository } from "../repositories/admin.repository";
 import { DeleteWhitelistInput } from "../dto/admin.dto";
 
-export async function deleteWhitelistCommand(
-  input: DeleteWhitelistInput,
-  context: CommandContext
-) {
+export async function deleteWhitelistCommand(input: DeleteWhitelistInput, context: CommandContext) {
   if (!context.user || !isAdmin(context.user.email)) {
     throw new UnauthorizedError();
   }

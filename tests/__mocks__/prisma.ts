@@ -20,16 +20,18 @@ export function resetPrismaMock() {
 }
 
 // Factory functions for common entities
-export function createMockUser(overrides: Partial<{
-  id: string;
-  email: string;
-  name: string | null;
-  role: "MEMBER" | "ADMIN";
-  createdAt: Date;
-  updatedAt: Date;
-  emailVerified: Date | null;
-  image: string | null;
-}> = {}) {
+export function createMockUser(
+  overrides: Partial<{
+    id: string;
+    email: string;
+    name: string | null;
+    role: "MEMBER" | "ADMIN";
+    createdAt: Date;
+    updatedAt: Date;
+    emailVerified: Date | null;
+    image: string | null;
+  }> = {}
+) {
   return {
     id: "user-1",
     email: "test@example.com",
@@ -43,16 +45,18 @@ export function createMockUser(overrides: Partial<{
   };
 }
 
-export function createMockPatient(overrides: Partial<{
-  id: string;
-  name: string;
-  roomNumber: string | null;
-  floor: string | null;
-  hospital: string;
-  admissionDate: Date;
-  createdAt: Date;
-  updatedAt: Date;
-}> = {}) {
+export function createMockPatient(
+  overrides: Partial<{
+    id: string;
+    name: string;
+    roomNumber: string | null;
+    floor: string | null;
+    hospital: string;
+    admissionDate: Date;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = {}
+) {
   return {
     id: "patient-1",
     name: "Test Patient",
@@ -66,15 +70,17 @@ export function createMockPatient(overrides: Partial<{
   };
 }
 
-export function createMockUserPatient(overrides: Partial<{
-  id: string;
-  userId: string;
-  patientId: string;
-  role: "OWNER" | "CAREGIVER" | "VIEWER";
-  isPrimary: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-}> = {}) {
+export function createMockUserPatient(
+  overrides: Partial<{
+    id: string;
+    userId: string;
+    patientId: string;
+    role: "OWNER" | "CAREGIVER" | "VIEWER";
+    isPrimary: boolean;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = {}
+) {
   return {
     id: "user-patient-1",
     userId: "user-1",
@@ -87,16 +93,18 @@ export function createMockUserPatient(overrides: Partial<{
   };
 }
 
-export function createMockNote(overrides: Partial<{
-  id: string;
-  patientId: string;
-  authorId: string;
-  content: string;
-  type: "TEXT" | "VOICE";
-  audioUrl: string | null;
-  createdAt: Date;
-  updatedAt: Date;
-}> = {}) {
+export function createMockNote(
+  overrides: Partial<{
+    id: string;
+    patientId: string;
+    authorId: string;
+    content: string;
+    type: "TEXT" | "VOICE";
+    audioUrl: string | null;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = {}
+) {
   return {
     id: "note-1",
     patientId: "patient-1",
@@ -110,18 +118,20 @@ export function createMockNote(overrides: Partial<{
   };
 }
 
-export function createMockMedication(overrides: Partial<{
-  id: string;
-  patientId: string;
-  name: string;
-  dosage: string;
-  frequency: string;
-  startDate: Date;
-  endDate: Date | null;
-  active: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-}> = {}) {
+export function createMockMedication(
+  overrides: Partial<{
+    id: string;
+    patientId: string;
+    name: string;
+    dosage: string;
+    frequency: string;
+    startDate: Date;
+    endDate: Date | null;
+    active: boolean;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = {}
+) {
   return {
     id: "medication-1",
     patientId: "patient-1",
@@ -137,16 +147,18 @@ export function createMockMedication(overrides: Partial<{
   };
 }
 
-export function createMockVitalSign(overrides: Partial<{
-  id: string;
-  patientId: string;
-  type: "BLOOD_PRESSURE" | "TEMPERATURE" | "OXYGEN" | "HEART_RATE" | "PAIN_LEVEL";
-  value: string;
-  unit: string;
-  recordedBy: string;
-  recordedAt: Date;
-  notes: string | null;
-}> = {}) {
+export function createMockVitalSign(
+  overrides: Partial<{
+    id: string;
+    patientId: string;
+    type: "BLOOD_PRESSURE" | "TEMPERATURE" | "OXYGEN" | "HEART_RATE" | "PAIN_LEVEL";
+    value: string;
+    unit: string;
+    recordedBy: string;
+    recordedAt: Date;
+    notes: string | null;
+  }> = {}
+) {
   return {
     id: "vital-1",
     patientId: "patient-1",
@@ -160,18 +172,20 @@ export function createMockVitalSign(overrides: Partial<{
   };
 }
 
-export function createMockMedicalRound(overrides: Partial<{
-  id: string;
-  patientId: string;
-  doctorName: string;
-  specialty: string | null;
-  notes: string;
-  scheduledAt: Date | null;
-  completedAt: Date | null;
-  createdById: string;
-  createdAt: Date;
-  updatedAt: Date;
-}> = {}) {
+export function createMockMedicalRound(
+  overrides: Partial<{
+    id: string;
+    patientId: string;
+    doctorName: string;
+    specialty: string | null;
+    notes: string;
+    scheduledAt: Date | null;
+    completedAt: Date | null;
+    createdById: string;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = {}
+) {
   return {
     id: "round-1",
     patientId: "patient-1",
@@ -187,21 +201,23 @@ export function createMockMedicalRound(overrides: Partial<{
   };
 }
 
-export function createMockQuestion(overrides: Partial<{
-  id: string;
-  patientId: string;
-  content: string;
-  category: string | null;
-  priority: "LOW" | "MEDIUM" | "HIGH";
-  status: "PENDING" | "ASKED" | "ANSWERED";
-  answer: string | null;
-  answeredById: string | null;
-  answeredAt: Date | null;
-  extractedByAI: boolean;
-  createdById: string;
-  createdAt: Date;
-  updatedAt: Date;
-}> = {}) {
+export function createMockQuestion(
+  overrides: Partial<{
+    id: string;
+    patientId: string;
+    content: string;
+    category: string | null;
+    priority: "LOW" | "MEDIUM" | "HIGH";
+    status: "PENDING" | "ASKED" | "ANSWERED";
+    answer: string | null;
+    answeredById: string | null;
+    answeredAt: Date | null;
+    extractedByAI: boolean;
+    createdById: string;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = {}
+) {
   return {
     id: "question-1",
     patientId: "patient-1",
@@ -220,16 +236,18 @@ export function createMockQuestion(overrides: Partial<{
   };
 }
 
-export function createMockVisitor(overrides: Partial<{
-  id: string;
-  patientId: string;
-  name: string;
-  relationship: string | null;
-  visitedAt: Date;
-  leftAt: Date | null;
-  notes: string | null;
-  loggedBy: string;
-}> = {}) {
+export function createMockVisitor(
+  overrides: Partial<{
+    id: string;
+    patientId: string;
+    name: string;
+    relationship: string | null;
+    visitedAt: Date;
+    leftAt: Date | null;
+    notes: string | null;
+    loggedBy: string;
+  }> = {}
+) {
   return {
     id: "visitor-1",
     patientId: "patient-1",
@@ -243,21 +261,23 @@ export function createMockVisitor(overrides: Partial<{
   };
 }
 
-export function createMockFeatureFlags(overrides: Partial<{
-  id: string;
-  userId: string;
-  isPremium: boolean;
-  premiumUntil: Date | null;
-  maxPatients: number;
-  aiAutoExtract: boolean;
-  aiChat: boolean;
-  aiRecap: boolean;
-  whatsappNotifications: boolean;
-  multiPatient: boolean;
-  unlimitedMembers: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-}> = {}) {
+export function createMockFeatureFlags(
+  overrides: Partial<{
+    id: string;
+    userId: string;
+    isPremium: boolean;
+    premiumUntil: Date | null;
+    maxPatients: number;
+    aiAutoExtract: boolean;
+    aiChat: boolean;
+    aiRecap: boolean;
+    whatsappNotifications: boolean;
+    multiPatient: boolean;
+    unlimitedMembers: boolean;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = {}
+) {
   return {
     id: "feature-flags-1",
     userId: "user-1",
@@ -276,21 +296,23 @@ export function createMockFeatureFlags(overrides: Partial<{
   };
 }
 
-export function createMockNotification(overrides: Partial<{
-  id: string;
-  patientId: string;
-  type: "ROUND_REMINDER" | "MEDICATION_REMINDER" | "GENERAL";
-  title: string;
-  body: string;
-  status: "PENDING" | "SENT" | "FAILED";
-  scheduledFor: Date | null;
-  sentAt: Date | null;
-  failedAt: Date | null;
-  errorMessage: string | null;
-  referenceId: string | null;
-  createdAt: Date;
-  updatedAt: Date;
-}> = {}) {
+export function createMockNotification(
+  overrides: Partial<{
+    id: string;
+    patientId: string;
+    type: "ROUND_REMINDER" | "MEDICATION_REMINDER" | "GENERAL";
+    title: string;
+    body: string;
+    status: "PENDING" | "SENT" | "FAILED";
+    scheduledFor: Date | null;
+    sentAt: Date | null;
+    failedAt: Date | null;
+    errorMessage: string | null;
+    referenceId: string | null;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = {}
+) {
   return {
     id: "notification-1",
     patientId: "patient-1",
@@ -309,13 +331,15 @@ export function createMockNotification(overrides: Partial<{
   };
 }
 
-export function createMockMedicationLog(overrides: Partial<{
-  id: string;
-  medicationId: string;
-  administeredBy: string;
-  administeredAt: Date;
-  notes: string | null;
-}> = {}) {
+export function createMockMedicationLog(
+  overrides: Partial<{
+    id: string;
+    medicationId: string;
+    administeredBy: string;
+    administeredAt: Date;
+    notes: string | null;
+  }> = {}
+) {
   return {
     id: "medication-log-1",
     medicationId: "medication-1",
@@ -326,14 +350,16 @@ export function createMockMedicationLog(overrides: Partial<{
   };
 }
 
-export function createMockWhitelistEntry(overrides: Partial<{
-  id: string;
-  email: string;
-  approved: boolean;
-  approvedBy: string | null;
-  approvedAt: Date | null;
-  createdAt: Date;
-}> = {}) {
+export function createMockWhitelistEntry(
+  overrides: Partial<{
+    id: string;
+    email: string;
+    approved: boolean;
+    approvedBy: string | null;
+    approvedAt: Date | null;
+    createdAt: Date;
+  }> = {}
+) {
   return {
     id: "whitelist-1",
     email: "allowed@example.com",
@@ -345,12 +371,14 @@ export function createMockWhitelistEntry(overrides: Partial<{
   };
 }
 
-export function createMockNotificationSettings(overrides: Partial<{
-  id: string;
-  patientId: string;
-  enabled: boolean;
-  roundReminderMinutes: number;
-}> = {}) {
+export function createMockNotificationSettings(
+  overrides: Partial<{
+    id: string;
+    patientId: string;
+    enabled: boolean;
+    roundReminderMinutes: number;
+  }> = {}
+) {
   return {
     id: "notification-settings-1",
     patientId: "patient-1",

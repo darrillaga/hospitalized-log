@@ -3,10 +3,7 @@ import { NotFoundError } from "@/lib/modules/core/errors";
 import { visitorRepository } from "../repositories/visitor.repository";
 import { DeleteVisitorInput } from "../dto/visitor.dto";
 
-export async function deleteVisitorCommand(
-  input: DeleteVisitorInput,
-  _context: CommandContext
-) {
+export async function deleteVisitorCommand(input: DeleteVisitorInput, _context: CommandContext) {
   const existing = await visitorRepository.findById(input.id);
   if (!existing) {
     throw new NotFoundError("Visitor not found");

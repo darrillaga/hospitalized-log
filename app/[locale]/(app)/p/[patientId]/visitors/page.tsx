@@ -189,7 +189,9 @@ export default function PatientVisitorsPage() {
           <div>
             <h1 className="text-2xl font-bold">{t("title")}</h1>
             <p className="text-muted-foreground">
-              {patient ? `Visitantes de ${patient.name}` : `${currentVisitors.length} visitante${currentVisitors.length !== 1 ? "s" : ""} ahora`}
+              {patient
+                ? `Visitantes de ${patient.name}`
+                : `${currentVisitors.length} visitante${currentVisitors.length !== 1 ? "s" : ""} ahora`}
             </p>
           </div>
         </div>

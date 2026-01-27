@@ -5,22 +5,13 @@ import { McpContext, McpToolResult, patientIdSchema, paginationSchema } from "..
 
 // Input schemas
 const listQuestionsSchema = patientIdSchema.merge(paginationSchema).extend({
-  status: z
-    .enum(["PENDING", "ASKED", "ANSWERED"])
-    .optional()
-    .describe("Filter by status"),
-  priority: z
-    .enum(["LOW", "MEDIUM", "HIGH"])
-    .optional()
-    .describe("Filter by priority"),
+  status: z.enum(["PENDING", "ASKED", "ANSWERED"]).optional().describe("Filter by status"),
+  priority: z.enum(["LOW", "MEDIUM", "HIGH"]).optional().describe("Filter by priority"),
 });
 
 const addQuestionSchema = patientIdSchema.extend({
   content: z.string().min(1).max(2000).describe("The question content"),
-  priority: z
-    .enum(["LOW", "MEDIUM", "HIGH"])
-    .default("MEDIUM")
-    .describe("Question priority"),
+  priority: z.enum(["LOW", "MEDIUM", "HIGH"]).default("MEDIUM").describe("Question priority"),
   category: z.string().max(100).optional().describe("Optional category"),
 });
 
@@ -202,22 +193,19 @@ export const questionTools = [
   },
   {
     name: "add_question",
-    description:
-      "Add a new question to ask the doctor. Set priority to indicate importance.",
+    description: "Add a new question to ask the doctor. Set priority to indicate importance.",
     inputSchema: addQuestionSchema,
     handler: addQuestion,
   },
   {
     name: "mark_question_asked",
-    description:
-      "Mark a question as asked (status changes from PENDING to ASKED).",
+    description: "Mark a question as asked (status changes from PENDING to ASKED).",
     inputSchema: markQuestionAskedSchema,
     handler: markQuestionAsked,
   },
   {
     name: "record_answer",
-    description:
-      "Record the doctor's answer to a question. Status changes to ANSWERED.",
+    description: "Record the doctor's answer to a question. Status changes to ANSWERED.",
     inputSchema: recordAnswerSchema,
     handler: recordAnswer,
   },

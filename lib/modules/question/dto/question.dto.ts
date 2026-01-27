@@ -2,7 +2,7 @@ import { z } from "zod";
 import { QuestionPriority, QuestionStatus } from "@prisma/client";
 
 export const createQuestionSchema = z.object({
-  patientId: z.string().min(1, "patientId is required"),
+  patientId: z.string({ error: "patientId is required" }).min(1, "patientId is required"),
   content: z.string().min(1),
   category: z.string().optional(),
   priority: z.nativeEnum(QuestionPriority).default("MEDIUM"),
@@ -26,7 +26,7 @@ export const deleteQuestionSchema = z.object({
 });
 
 export const listQuestionsSchema = z.object({
-  patientId: z.string().min(1, "patientId is required"),
+  patientId: z.string({ error: "patientId is required" }).min(1, "patientId is required"),
   status: z.string().optional(),
 });
 
