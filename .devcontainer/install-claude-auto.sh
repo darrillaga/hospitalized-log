@@ -131,7 +131,7 @@ echo "Verifying installation..."
 if command -v claude-auto &> /dev/null; then
     echo "✅ claude-auto is in PATH"
     echo ""
-    claude-auto 2>&1 | head -10
+    claude-auto --version
     echo ""
 else
     echo "⚠️  claude-auto not in current PATH"
@@ -140,7 +140,7 @@ else
     echo "  export PATH=\"\$HOME/.local/bin:\$PATH\""
     echo ""
     echo "Or restart your terminal, then run:"
-    echo "  claude-auto"
+    echo "  claude-auto --version"
 fi
 
 echo ""
