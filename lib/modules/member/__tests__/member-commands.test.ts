@@ -255,6 +255,28 @@ describe("updateMemberRoleCommand", () => {
     ).rejects.toThrow("último administrador");
   });
 
+  it("allows demoting OWNER when multiple owners exist", async () => {
+    vi.mocked(memberRepository.findById).mockResolvedValue({
+      id: "up-1",
+      role: "OWNER",
+    } as never);
+    vi.mocked(memberRepository.countOwners).mockResolvedValue(2);
+    vi.mocked(memberRepository.updateRole).mockResolvedValue({
+      id: "up-1",
+      user: { id: "u-1", name: "John", email: "j@t.com", image: null },
+      role: "VIEWER",
+      createdAt: new Date("2024-01-01"),
+    } as never);
+
+    const result = await updateMemberRoleCommand(
+      { patientId: "pat-1", memberId: "up-1", role: "VIEWER" },
+      makeContext()
+    );
+
+    expect(result.role).toBe("VIEWER");
+    expect(memberRepository.updateRole).toHaveBeenCalled();
+  });
+
   it("updates role successfully", async () => {
     vi.mocked(memberRepository.findById).mockResolvedValue({
       id: "up-1",

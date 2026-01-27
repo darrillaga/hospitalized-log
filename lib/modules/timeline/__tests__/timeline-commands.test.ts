@@ -103,6 +103,29 @@ describe("getTimelineCommand", () => {
     expect(result.events).toHaveLength(1);
   });
 
+  it("skips notes when filtering by a different type", async () => {
+    vi.mocked(transformRounds).mockReturnValue([
+      {
+        id: "r-1",
+        type: "round",
+        title: "Round",
+        description: "Dr. Smith",
+        timestamp: "2024-06-15T10:00:00.000Z",
+      },
+    ] as never);
+    vi.mocked(prisma.medicalRound.findMany).mockResolvedValue([{ id: "r-1" }] as never);
+
+    const result = await getTimelineCommand(
+      { patientId: "pat-1", type: "round", page: 1, limit: 50 },
+      makeContext()
+    );
+
+    expect(prisma.note.findMany).not.toHaveBeenCalled();
+    expect(prisma.medicalRound.findMany).toHaveBeenCalled();
+    expect(prisma.medicationLog.findMany).not.toHaveBeenCalled();
+    expect(result.events).toHaveLength(1);
+  });
+
   it("paginates results correctly", async () => {
     // Mock transformers to return multiple events with different timestamps
     vi.mocked(transformNotes).mockReturnValue([

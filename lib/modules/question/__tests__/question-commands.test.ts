@@ -152,6 +152,21 @@ describe("updateQuestionCommand", () => {
     vi.useRealTimers();
   });
 
+  it("updates category and priority when provided", async () => {
+    vi.mocked(questionRepository.findById).mockResolvedValue({ id: "q-1" } as never);
+    vi.mocked(questionRepository.update).mockResolvedValue({ id: "q-1" } as never);
+
+    await updateQuestionCommand(
+      { id: "q-1", category: "Diet", priority: "HIGH" },
+      makeContext()
+    );
+
+    expect(questionRepository.update).toHaveBeenCalledWith(
+      "q-1",
+      expect.objectContaining({ category: "Diet", priority: "HIGH" })
+    );
+  });
+
   it("does not set answeredById when status is not ANSWERED", async () => {
     vi.mocked(questionRepository.findById).mockResolvedValue({ id: "q-1" } as never);
     vi.mocked(questionRepository.update).mockResolvedValue({ id: "q-1" } as never);

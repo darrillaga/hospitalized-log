@@ -15,6 +15,10 @@ vi.mock("@/lib/ai/openai", () => ({
   extractQuestionsFromNotes: vi.fn(),
 }));
 
+vi.mock("../services/common-questions.service", () => ({
+  tryCommonQuestion: vi.fn(),
+}));
+
 vi.mock("@/lib/db", () => ({
   prisma: {
     note: { findMany: vi.fn() },
@@ -28,6 +32,7 @@ import {
   generateDailyRecap,
   extractQuestionsFromNotes,
 } from "@/lib/ai/openai";
+import { tryCommonQuestion } from "../services/common-questions.service";
 import { prisma } from "@/lib/db";
 
 function makeContext(): CommandContext {
@@ -40,7 +45,22 @@ function makeContext(): CommandContext {
 describe("answerQuestionCommand", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("gathers context and calls AI", async () => {
+  it("returns common answer when tryCommonQuestion matches", async () => {
+    const commonAnswer = { answer: "3 days", citations: [], confidence: "high" as const };
+    vi.mocked(tryCommonQuestion).mockResolvedValue(commonAnswer);
+
+    const result = await answerQuestionCommand(
+      { patientId: "pat-1", question: "cuantos dias hospitalizado" },
+      makeContext()
+    );
+
+    expect(result).toEqual(commonAnswer);
+    expect(gatherPatientContext).not.toHaveBeenCalled();
+    expect(answerPatientQuestion).not.toHaveBeenCalled();
+  });
+
+  it("gathers context and calls AI when no common answer", async () => {
+    vi.mocked(tryCommonQuestion).mockResolvedValue(null);
     const context = [{ type: "Nota", content: "Patient resting", timestamp: new Date() }];
     vi.mocked(gatherPatientContext).mockResolvedValue(context);
     const aiResult = { answer: "The patient is doing well", confidence: 0.9 };
@@ -57,6 +77,7 @@ describe("answerQuestionCommand", () => {
   });
 
   it("throws InternalError when AI returns null", async () => {
+    vi.mocked(tryCommonQuestion).mockResolvedValue(null);
     vi.mocked(gatherPatientContext).mockResolvedValue([]);
     vi.mocked(answerPatientQuestion).mockResolvedValue(null);
 

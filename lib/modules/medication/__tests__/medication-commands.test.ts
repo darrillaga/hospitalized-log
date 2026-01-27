@@ -59,6 +59,26 @@ describe("createMedicationCommand", () => {
     });
   });
 
+  it("includes imageUrl when provided", async () => {
+    vi.mocked(medicationRepository.create).mockResolvedValue({ id: "med-1" } as never);
+
+    await createMedicationCommand(
+      {
+        patientId: "pat-1",
+        name: "Aspirin",
+        dosage: "500mg",
+        frequency: "daily",
+        startDate: "2024-01-01T00:00:00.000Z",
+        imageUrl: "https://example.com/pill.jpg",
+      },
+      makeContext()
+    );
+
+    expect(medicationRepository.create).toHaveBeenCalledWith(
+      expect.objectContaining({ imageUrl: "https://example.com/pill.jpg" })
+    );
+  });
+
   it("sets endDate to null when omitted", async () => {
     vi.mocked(medicationRepository.create).mockResolvedValue({ id: "med-1" } as never);
 
@@ -175,6 +195,21 @@ describe("updateMedicationCommand", () => {
         startDate: new Date("2024-06-01T00:00:00.000Z"),
         endDate: null,
       })
+    );
+  });
+
+  it("converts endDate string to Date when provided", async () => {
+    vi.mocked(medicationRepository.findById).mockResolvedValue({ id: "med-1" } as never);
+    vi.mocked(medicationRepository.update).mockResolvedValue({ id: "med-1" } as never);
+
+    await updateMedicationCommand(
+      { id: "med-1", endDate: "2024-12-31T00:00:00.000Z" },
+      makeContext()
+    );
+
+    expect(medicationRepository.update).toHaveBeenCalledWith(
+      "med-1",
+      expect.objectContaining({ endDate: new Date("2024-12-31T00:00:00.000Z") })
     );
   });
 

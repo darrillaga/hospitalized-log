@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest } from "next/server";
-import { z, ZodError } from "zod";
+import { z, ZodError, ZodIssue } from "zod";
 import { handleCommand, handleCommandWithParams } from "../handlers/command-handler";
 import { AppError, ForbiddenError, NotFoundError } from "../errors";
 
@@ -208,6 +208,41 @@ describe("handleCommand", () => {
     expect(res.status).toBe(404);
     const body = await res.json();
     expect(body.error).toBe("Gone");
+  });
+
+  it("handles request.json() failure gracefully", async () => {
+    vi.mocked(getAuthenticatedUser).mockResolvedValue(mockUser);
+    const handler = vi.fn().mockResolvedValue({ ok: true });
+
+    // Create request where json() rejects
+    const url = new URL("http://localhost/api/test");
+    url.searchParams.set("name", "from-query");
+    const req = new NextRequest(url, { method: "POST" });
+    vi.spyOn(req, "json").mockRejectedValue(new Error("Invalid JSON"));
+
+    const res = await handleCommand(req, {
+      schema: testSchema,
+      handler,
+    });
+
+    expect(res.status).toBe(200);
+    // Should still work - falls back to empty object from catch(() => ({}))
+    const body = await res.json();
+    expect(body.ok).toBe(true);
+  });
+
+  it("uses fallback message when ZodError has no issues", async () => {
+    vi.mocked(getAuthenticatedUser).mockResolvedValue(mockUser);
+    const handler = vi.fn().mockRejectedValue(new ZodError([]));
+
+    const res = await handleCommand(makeRequest({ body: { name: "test" } }), {
+      schema: testSchema,
+      handler,
+    });
+
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.error).toBe("Validation failed");
   });
 
   it("handles unknown errors as 500", async () => {
