@@ -4,6 +4,7 @@ import { PatientRole } from "@prisma/client";
 import { getAuthenticatedUser, validatePatientAccess } from "@/lib/api-utils";
 import { CommandContext, AuthenticatedUser, PatientAccess } from "../types/context";
 import { AppError, UnauthorizedError, ForbiddenError } from "../errors";
+import { runWithAuditContext, AuditContext } from "@/lib/modules/audit/services/audit-context.service";
 
 interface CommandConfig<TInput, TOutput> {
   schema: ZodSchema<TInput>;
@@ -74,9 +75,20 @@ export async function handleCommand<TInput, TOutput>(
       };
     }
 
-    // 5. Execute command
+    // 5. Execute command (wrapped in audit context)
     const context: CommandContext = { user, patientAccess };
-    const result = await config.handler(input, context);
+    const auditCtx: AuditContext = {
+      userId: user?.id ?? null,
+      userEmail: user?.email ?? null,
+      source: "COMMAND",
+      patientId: patientId ?? undefined,
+      ipAddress: request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? undefined,
+      userAgent: request.headers.get("user-agent") ?? undefined,
+      requestPath: request.nextUrl.pathname,
+    };
+    const result = await runWithAuditContext(auditCtx, () =>
+      config.handler(input, context)
+    );
 
     // 6. Success response
     return NextResponse.json(result, { status: config.successStatus ?? 200 });

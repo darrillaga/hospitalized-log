@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { runWithAuditContext } from "@/lib/modules/audit/services/audit-context.service";
 
 // GET /api/webhooks/whatsapp - Verify webhook
 export async function GET(request: NextRequest) {
@@ -69,7 +70,15 @@ export async function POST(request: NextRequest) {
         const messages = change.value.messages ?? [];
 
         for (const message of messages) {
-          await processMessage(message);
+          await runWithAuditContext(
+            {
+              userId: null,
+              userEmail: null,
+              source: "WEBHOOK",
+              requestPath: "/api/webhooks/whatsapp",
+            },
+            () => processMessage(message)
+          );
         }
       }
     }
@@ -98,7 +107,7 @@ async function processMessage(message: WhatsAppMessage) {
 
     // Get message body
     let body = "";
-    let mediaUrl: string | null = null;
+    const mediaUrl: string | null = null;
 
     if (message.type === "text" && message.text) {
       body = message.text.body;

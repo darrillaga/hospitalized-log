@@ -20,6 +20,7 @@ import {
   Settings,
   Clock,
   Shield,
+  ShieldCheck,
   Bot,
   Sparkles,
   Users2,
@@ -55,10 +56,12 @@ export function Sidebar() {
 
   // Get current patient from context
   let currentPatientId: string | null = null;
+  let isPatientOwner = false;
   try {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const { currentPatient, patients } = usePatient();
     currentPatientId = currentPatient?.id ?? patients[0]?.id ?? null;
+    isPatientOwner = currentPatient?.role === "OWNER";
   } catch {
     // PatientProvider might not be available
     // Extract patientId from URL if in patient-scoped route
@@ -125,6 +128,20 @@ export function Sidebar() {
 
         <div className="border-t px-3 py-4">
           <nav className="flex flex-col gap-1">
+            {isPatientOwner && currentPatientId && (
+              <Link
+                href={getPatientHref("/audit-logs")}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+                  pathname.includes("/audit-logs")
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <ShieldCheck className="h-4 w-4" />
+                {t("auditLog")}
+              </Link>
+            )}
             {userIsAdmin && (
               <Link
                 href={`/${locale}/admin/whitelist`}
