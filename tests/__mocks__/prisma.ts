@@ -313,6 +313,58 @@ export function createMockMedicationLog(
   };
 }
 
+export function createMockNotification(
+  overrides: Partial<{
+    id: string;
+    patientId: string;
+    type: string;
+    title: string;
+    body: string;
+    status: string;
+    scheduledFor: Date | null;
+    sentAt: Date | null;
+    referenceId: string | null;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = {}
+) {
+  return {
+    id: "notif-1",
+    patientId: "patient-1",
+    type: "GENERAL",
+    title: "Notification",
+    body: "Notification body",
+    status: "PENDING",
+    scheduledFor: null,
+    sentAt: null,
+    referenceId: null,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    ...overrides,
+  };
+}
+
+export function createMockNotificationSettings(
+  overrides: Partial<{
+    id: string;
+    patientId: string;
+    enabled: boolean;
+    roundReminderMinutes: number;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = {}
+) {
+  return {
+    id: "notif-settings-1",
+    patientId: "patient-1",
+    enabled: true,
+    roundReminderMinutes: 60,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    ...overrides,
+  };
+}
+
 export function createMockWhitelistEntry(
   overrides: Partial<{
     id: string;
@@ -333,4 +385,3 @@ export function createMockWhitelistEntry(
     ...overrides,
   };
 }
-

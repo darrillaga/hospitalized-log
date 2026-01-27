@@ -35,7 +35,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     redirect(`/${locale}/patients`);
   } catch (error) {
     // Re-throw Next.js redirect errors (they use throw internally)
-    if (error instanceof Error && "digest" in error && typeof (error as { digest: unknown }).digest === "string" && (error as { digest: string }).digest.startsWith("NEXT_REDIRECT")) {
+    if (
+      error instanceof Error &&
+      "digest" in error &&
+      typeof (error as { digest: unknown }).digest === "string" &&
+      (error as { digest: string }).digest.startsWith("NEXT_REDIRECT")
+    ) {
       throw error;
     }
     console.error("[HomePage] Server component error:", error);

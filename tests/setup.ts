@@ -37,7 +37,6 @@ vi.mock("@/lib/auth/options", () => ({
 // Mock OpenAI
 vi.mock("openai", () => import("./__mocks__/openai"));
 
-
 // Reset mocks between tests
 beforeEach(() => {
   vi.clearAllMocks();
