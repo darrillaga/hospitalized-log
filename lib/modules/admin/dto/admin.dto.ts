@@ -25,6 +25,7 @@ export const updateFeatureFlagsSchema = z.object({
   multiPatient: z.boolean().optional(),
   unlimitedMembers: z.boolean().optional(),
   aiMedicationAnalysis: z.boolean().optional(),
+  chatImport: z.boolean().optional(),
 });
 
 export type ListWhitelistInput = z.infer<typeof listWhitelistSchema>;

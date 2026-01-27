@@ -45,6 +45,7 @@ interface UserWithFlags {
     multiPatient: boolean;
     unlimitedMembers: boolean;
     aiMedicationAnalysis: boolean;
+    chatImport: boolean;
   } | null;
 }
 
@@ -59,6 +60,7 @@ interface EditingFlags {
   multiPatient: boolean;
   unlimitedMembers: boolean;
   aiMedicationAnalysis: boolean;
+  chatImport: boolean;
 }
 
 export default function AdminFeatureFlagsPage() {
@@ -117,6 +119,7 @@ export default function AdminFeatureFlagsPage() {
       multiPatient: flags?.multiPatient ?? false,
       unlimitedMembers: flags?.unlimitedMembers ?? false,
       aiMedicationAnalysis: flags?.aiMedicationAnalysis ?? false,
+      chatImport: flags?.chatImport ?? false,
     });
   };
 
@@ -141,6 +144,7 @@ export default function AdminFeatureFlagsPage() {
           multiPatient: editingFlags.multiPatient,
           unlimitedMembers: editingFlags.unlimitedMembers,
           aiMedicationAnalysis: editingFlags.aiMedicationAnalysis,
+          chatImport: editingFlags.chatImport,
         }),
       });
 
@@ -274,6 +278,11 @@ export default function AdminFeatureFlagsPage() {
                             IA Medicamentos
                           </Badge>
                         )}
+                        {user.featureFlags?.chatImport && (
+                          <Badge variant="outline" className="text-xs">
+                            Importar Chats
+                          </Badge>
+                        )}
                         {!user.featureFlags && (
                           <span className="text-xs text-muted-foreground">Sin configurar</span>
                         )}
@@ -330,6 +339,7 @@ export default function AdminFeatureFlagsPage() {
                             aiRecap: true,
                             aiMedicationAnalysis: true,
                             multiPatient: true,
+                            chatImport: true,
                             maxPatients: 10,
                           }
                         : {}),
@@ -429,6 +439,16 @@ export default function AdminFeatureFlagsPage() {
                     checked={editingFlags.aiMedicationAnalysis}
                     onCheckedChange={(checked) =>
                       setEditingFlags({ ...editingFlags, aiMedicationAnalysis: checked })
+                    }
+                  />
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Importar Chats</span>
+                  <Switch
+                    checked={editingFlags.chatImport}
+                    onCheckedChange={(checked) =>
+                      setEditingFlags({ ...editingFlags, chatImport: checked })
                     }
                   />
                 </div>

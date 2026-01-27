@@ -81,6 +81,7 @@ describe("feature-flags", () => {
         aiMedicationAnalysis: true,
         multiPatient: true,
         unlimitedMembers: false,
+        chatImport: true,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
@@ -108,6 +109,7 @@ describe("feature-flags", () => {
         aiMedicationAnalysis: true,
         multiPatient: true,
         unlimitedMembers: true,
+        chatImport: true,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
@@ -132,6 +134,7 @@ describe("feature-flags", () => {
         aiMedicationAnalysis: false,
         multiPatient: false,
         unlimitedMembers: false,
+        chatImport: false,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
@@ -154,6 +157,7 @@ describe("feature-flags", () => {
         aiMedicationAnalysis: true,
         multiPatient: true,
         unlimitedMembers: false,
+        chatImport: true,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
@@ -178,6 +182,7 @@ describe("feature-flags", () => {
         aiMedicationAnalysis: false,
         multiPatient: false,
         unlimitedMembers: false,
+        chatImport: false,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
@@ -200,6 +205,7 @@ describe("feature-flags", () => {
         aiMedicationAnalysis: false,
         multiPatient: false,
         unlimitedMembers: false,
+        chatImport: false,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
@@ -222,6 +228,7 @@ describe("feature-flags", () => {
         aiMedicationAnalysis: false,
         multiPatient: false,
         unlimitedMembers: false,
+        chatImport: false,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
@@ -253,6 +260,7 @@ describe("feature-flags", () => {
         aiMedicationAnalysis: false,
         multiPatient: false,
         unlimitedMembers: false,
+        chatImport: false,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
@@ -275,6 +283,7 @@ describe("feature-flags", () => {
         aiMedicationAnalysis: false,
         multiPatient: false,
         unlimitedMembers: false,
+        chatImport: false,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
@@ -427,8 +436,10 @@ describe("feature-flags", () => {
       expect(descriptions).toHaveProperty("multiPatient");
       expect(descriptions).toHaveProperty("unlimitedMembers");
       expect(descriptions).toHaveProperty("aiMedicationAnalysis");
+      expect(descriptions).toHaveProperty("chatImport");
 
       expect(descriptions.aiChat.title).toBe("Asistente IA");
+      expect(descriptions.chatImport.title).toBe("Importar Chats");
     });
   });
 });
