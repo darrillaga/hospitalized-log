@@ -2,12 +2,12 @@ import { PrismaAdapter } from "@auth/prisma-adapter";
 import { type NextAuthOptions } from "next-auth";
 import { type Adapter } from "next-auth/adapters";
 import GoogleProvider from "next-auth/providers/google";
-import { prisma } from "@/lib/db";
+import { prisma, prismaBase } from "@/lib/db";
 import { isPremiumEmail } from "@/lib/admin";
 import { runWithAuditContext } from "@/lib/modules/audit/services/audit-context.service";
 
 export const authOptions: NextAuthOptions = {
-  adapter: PrismaAdapter(prisma) as Adapter,
+  adapter: PrismaAdapter(prismaBase) as Adapter,
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID ?? "",
