@@ -26,3 +26,5 @@ export type {
   PatientContextEntry,
   PatientDayEvent,
 } from "./services/patient-context.service";
+
+export { tryCommonQuestion } from "./services/common-questions.service";
