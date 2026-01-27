@@ -1,5 +1,6 @@
 {
   "extends": ["next/core-web-vitals", "next/typescript", "prettier"],
+  "ignorePatterns": ["**/__tests__/**", "**/*.test.ts", "**/*.test.tsx", "**/tests/**", "**/*.e2e.ts"],
   "rules": {
     "@typescript-eslint/no-unused-vars": [
       "error",

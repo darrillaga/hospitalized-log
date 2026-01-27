@@ -1298,15 +1298,16 @@ The MCP server provides a standardized interface for AI assistants on the site t
 
 ```typescript
 // /lib/mcp/tools/notes.ts
-import { z } from 'zod';
-import { McpTool } from '../types';
+import { z } from "zod";
+import { McpTool } from "../types";
 
 export const createNoteTool: McpTool = {
-  name: 'create_note',
-  description: 'Create a new note for the patient. Use this to record observations, events, or any information about the patient\'s care.',
+  name: "create_note",
+  description:
+    "Create a new note for the patient. Use this to record observations, events, or any information about the patient's care.",
   inputSchema: z.object({
-    content: z.string().min(1).max(10000).describe('The note content'),
-    type: z.enum(['TEXT', 'VOICE']).default('TEXT').describe('Note type'),
+    content: z.string().min(1).max(10000).describe("The note content"),
+    type: z.enum(["TEXT", "VOICE"]).default("TEXT").describe("Note type"),
   }),
   handler: async (input, context) => {
     // Verify authorization

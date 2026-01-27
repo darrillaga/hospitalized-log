@@ -337,20 +337,27 @@ This project is licensed under the **Elastic License 2.0** - see the [LICENSE](L
 
 See [docs/plan.md](docs/plan.md) for the full implementation roadmap.
 
-### Current Status: Phase 0 ✅
+### Current Status: Phases 1-15 Complete
 
-- [x] Project documentation
-- [x] LICENSE (ELv2)
-- [x] README
-- [ ] Initial implementation (coming next)
+- [x] Phase 1: Project initialization
+- [x] Phase 2: Database & authentication
+- [x] Phase 3: UI foundation
+- [x] Phase 4: Timeline & Notes
+- [x] Phase 5: Medical Rounds
+- [x] Phase 6: Health Tracking (medications, vitals, visitors)
+- [x] Phase 7: Questions for Doctors
+- [x] Phase 8: Patient Info & Dashboard
+- [x] Phase 9: WhatsApp Incoming
+- [x] Phase 10: AI Features (chat, recap, auto-extract)
+- [x] Phase 11: WhatsApp Notifications
+- [x] Phase 12: Feature Flags & Tier Management
+- [x] Phase 13: Testing & Coverage
+- [x] Phase 14: CI/CD & Deployment
+- [x] Phase 15: Documentation & Polish
 
-### Next Steps
+### Remaining
 
-- Phase 1: Project initialization
-- Phase 2: Database & authentication
-- Phase 3: UI foundation
-- Phase 4: Core features (notes, timeline)
-- Phase 5-15: See [plan.md](docs/plan.md)
+- [ ] Phase 16: MCP Server for AI Patient Actions
 
 ## Acknowledgments
 

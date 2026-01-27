@@ -6,7 +6,9 @@ This project includes a complete development container configuration for a consi
 
 - **Node.js 20** - Latest LTS version
 - **PostgreSQL 16** - Database server
-- **Claude Code CLI** - AI-powered development assistant
+- **Claude Code with Auto-Resume** - AI-powered development assistant with automatic rate limit handling
+- **claude-auto v1.0.0** - Pulled from [GitHub](https://github.com/darrillaga/claude-auto) and built automatically
+- **Go 1.21** - For building tools
 - **GitHub CLI** - For repository management
 - **Git** - With Oh My Zsh
 - **VS Code Extensions** - Pre-configured extensions for optimal development
@@ -59,9 +61,9 @@ The `postCreate.sh` script automatically runs and:
 4. ✅ Runs Prisma migrations (if `prisma/` exists)
 5. ✅ Configures git
 
-## Using Claude Code
+## Using Claude Code with Auto-Resume
 
-Claude Code is pre-installed in the dev container. To use it:
+Claude Code is pre-installed with `claude-auto`, a wrapper that automatically handles rate limits by detecting them and sending "continue" after waiting.
 
 ### First Time Setup
 
@@ -76,11 +78,25 @@ Claude Code is pre-installed in the dev container. To use it:
 2. **Verify installation**:
    ```bash
    claude --version
+   claude-auto 2>&1 | head -5
    ```
 
 ### Resume Development
 
-To continue working on the project with Claude:
+**Recommended: Use claude-auto for automatic rate limit handling**
+
+```bash
+# Interactive mode with auto-resume (recommended)
+claude-auto
+
+# One-shot mode
+claude-auto -p "implement user authentication"
+
+# With verbose logging
+claude-auto --verbose
+```
+
+**Alternative: Direct Claude CLI (manual rate limit handling)**
 
 ```bash
 # Start Claude Code in chat mode
@@ -89,6 +105,38 @@ claude chat
 # Or use the project mode
 claude --project
 ```
+
+### Auto-Resume Features
+
+The `claude-auto` wrapper provides:
+
+- ✅ **Automatic rate limit detection** - 7 patterns recognized
+- ✅ **Smart waiting** - Parses wait times from messages
+- ✅ **Auto-continue** - Sends "continue" after wait + jitter
+- ✅ **Exponential backoff** - Increases wait if needed
+- ✅ **Pre-configured** - Permissions already set for dev container
+
+**Configuration**: Edit `~/.claude-auto.conf` to customize:
+```bash
+# View current config
+cat ~/.claude-auto.conf
+
+# Edit config
+vim ~/.claude-auto.conf
+```
+
+**Source & Updates**:
+- Open source: https://github.com/darrillaga/claude-auto
+- License: MIT
+- Built automatically from GitHub during container build
+- To update: Rebuild container with newer version tag in Dockerfile
+
+**Install in Running Container**:
+If you don't want to rebuild, install manually:
+```bash
+bash .devcontainer/install-claude-auto.sh
+```
+See [INSTALL_CLAUDE_AUTO.md](.devcontainer/INSTALL_CLAUDE_AUTO.md) for details.
 
 ### Working with Claude
 
@@ -111,11 +159,15 @@ You can ask Claude to:
 **Example**: To resume where we left off:
 
 ```bash
-claude chat
+# Recommended with auto-resume
+claude-auto
 
 # Then tell Claude:
 # "Continue with Phase 1: Project Initialization.
 #  Initialize Next.js 14 with TypeScript, set up ESLint and Prettier."
+
+# Or use one-shot mode
+claude-auto -p "Continue with Phase 1: Initialize Next.js 14 with TypeScript"
 ```
 
 ### Claude Skills

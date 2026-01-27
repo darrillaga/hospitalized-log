@@ -9,6 +9,20 @@ const intlMiddleware = createIntlMiddleware(routing);
 // Public paths that don't require authentication (without locale prefix)
 const publicPatterns = ["/login", "/unauthorized", "/api/auth", "/api/webhooks"];
 
+// Old routes that should redirect to patient-scoped routes
+const patientScopedRoutes = [
+  "/dashboard",
+  "/notes",
+  "/rounds",
+  "/medications",
+  "/vitals",
+  "/visitors",
+  "/questions",
+  "/timeline",
+  "/chat",
+  "/recap",
+];
+
 // Check if path is public
 function isPublicPath(pathname: string): boolean {
   // Remove locale prefix for checking
@@ -23,15 +37,29 @@ function isPublicPath(pathname: string): boolean {
   );
 }
 
+// Check if path is an old route that should redirect to patient-scoped
+function isOldPatientRoute(pathname: string): string | null {
+  const pathWithoutLocale = pathname.replace(/^\/(es|en)/, "") || "/";
+
+  for (const route of patientScopedRoutes) {
+    if (pathWithoutLocale === route || pathWithoutLocale.startsWith(`${route}/`)) {
+      return pathWithoutLocale;
+    }
+  }
+
+  // Also check for /patient route which should redirect to /patients
+  if (pathWithoutLocale === "/patient" || pathWithoutLocale.startsWith("/patient/")) {
+    return pathWithoutLocale;
+  }
+
+  return null;
+}
+
 export default async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Skip middleware for static files and API routes (except auth check)
-  if (
-    pathname.startsWith("/_next") ||
-    pathname.startsWith("/api/") ||
-    pathname.includes(".")
-  ) {
+  if (pathname.startsWith("/_next") || pathname.startsWith("/api/") || pathname.includes(".")) {
     return NextResponse.next();
   }
 
@@ -63,6 +91,25 @@ export default async function middleware(request: NextRequest) {
     loginUrl.searchParams.set("callbackUrl", pathname);
 
     return NextResponse.redirect(loginUrl);
+  }
+
+  // Check if this is an old patient route that needs redirect
+  const oldRoute = isOldPatientRoute(finalPathname);
+  if (oldRoute) {
+    const locale = pathname.split("/")[1] || routing.defaultLocale;
+    const validLocale = routing.locales.includes(locale as "es") ? locale : routing.defaultLocale;
+
+    // For old /patient route, redirect to /patients list
+    if (oldRoute === "/patient" || oldRoute.startsWith("/patient/")) {
+      const redirectUrl = new URL(`/${validLocale}/patients`, request.url);
+      return NextResponse.redirect(redirectUrl);
+    }
+
+    // For other old routes, we need to get the user's primary patient
+    // Since we can't easily do DB lookup in middleware, redirect to /patients
+    // which will then redirect to the primary patient's dashboard
+    const redirectUrl = new URL(`/${validLocale}/patients`, request.url);
+    return NextResponse.redirect(redirectUrl);
   }
 
   return intlResponse;

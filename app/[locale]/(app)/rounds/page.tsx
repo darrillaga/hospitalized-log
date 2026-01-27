@@ -152,9 +152,7 @@ export default function RoundsPage() {
 
     if (response.ok) {
       const round = await response.json();
-      setRounds((prev) =>
-        prev.map((r) => (r.id === round.id ? round : r))
-      );
+      setRounds((prev) => prev.map((r) => (r.id === round.id ? round : r)));
       setEditingRound(null);
       toast.success("Ronda actualizada");
     } else {
@@ -239,7 +237,8 @@ export default function RoundsPage() {
           <div>
             <h1 className="text-2xl font-bold">{t("title")}</h1>
             <p className="text-muted-foreground">
-              {rounds.length} ronda{rounds.length !== 1 ? "s" : ""} registrada{rounds.length !== 1 ? "s" : ""}
+              {rounds.length} ronda{rounds.length !== 1 ? "s" : ""} registrada
+              {rounds.length !== 1 ? "s" : ""}
             </p>
           </div>
         </div>
@@ -276,11 +275,7 @@ export default function RoundsPage() {
                     <p className="mt-4 text-center text-muted-foreground">
                       No hay rondas programadas
                     </p>
-                    <Button
-                      variant="outline"
-                      className="mt-4"
-                      onClick={() => setShowForm(true)}
-                    >
+                    <Button variant="outline" className="mt-4" onClick={() => setShowForm(true)}>
                       <Plus className="mr-2 h-4 w-4" />
                       Programar ronda
                     </Button>
@@ -303,14 +298,8 @@ export default function RoundsPage() {
                 <Card>
                   <CardContent className="flex flex-col items-center justify-center py-12">
                     <Stethoscope className="h-12 w-12 text-muted-foreground/50" />
-                    <p className="mt-4 text-center text-muted-foreground">
-                      {t("noRounds")}
-                    </p>
-                    <Button
-                      variant="outline"
-                      className="mt-4"
-                      onClick={() => setShowForm(true)}
-                    >
+                    <p className="mt-4 text-center text-muted-foreground">{t("noRounds")}</p>
+                    <Button variant="outline" className="mt-4" onClick={() => setShowForm(true)}>
                       <Plus className="mr-2 h-4 w-4" />
                       Registrar ronda
                     </Button>
@@ -341,9 +330,7 @@ export default function RoundsPage() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>
-              {tCommon("cancel")}
-            </AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting}>{tCommon("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               disabled={isDeleting}
@@ -386,9 +373,7 @@ function RoundCard({
                 </Badge>
               )}
             </CardTitle>
-            {round.specialty && (
-              <CardDescription>{round.specialty}</CardDescription>
-            )}
+            {round.specialty && <CardDescription>{round.specialty}</CardDescription>}
           </div>
           <div className="flex gap-1">
             <Button variant="ghost" size="icon" onClick={onEdit}>

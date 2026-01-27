@@ -19,7 +19,17 @@ export interface PatientDayEvent {
 export async function gatherPatientContext(
   patientId: string
 ): Promise<PatientContextEntry[]> {
-  const [notes, vitals, medications, rounds] = await Promise.all([
+  const [patient, notes, vitals, medications, rounds] = await Promise.all([
+    prisma.patient.findUnique({
+      where: { id: patientId },
+      select: {
+        name: true,
+        hospital: true,
+        admissionDate: true,
+        roomNumber: true,
+        floor: true,
+      },
+    }),
     prisma.note.findMany({
       where: { patientId },
       orderBy: { createdAt: "desc" },
@@ -45,6 +55,17 @@ export async function gatherPatientContext(
   ]);
 
   const context: PatientContextEntry[] = [];
+
+  if (patient) {
+    const daysHospitalized = Math.floor(
+      (Date.now() - patient.admissionDate.getTime()) / (1000 * 60 * 60 * 24)
+    );
+    context.push({
+      type: "Información del paciente",
+      content: `Nombre: ${patient.name}, Hospital: ${patient.hospital}, Fecha de ingreso: ${patient.admissionDate.toLocaleDateString("es")}, Días hospitalizados: ${daysHospitalized}${patient.roomNumber ? `, Habitación: ${patient.roomNumber}` : ""}${patient.floor ? `, Piso: ${patient.floor}` : ""}`,
+      timestamp: patient.admissionDate,
+    });
+  }
 
   notes.forEach((note) => {
     context.push({

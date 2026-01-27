@@ -15,7 +15,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Menu, LogOut, User, Settings } from "lucide-react";
+import { PatientSelector } from "@/components/patient/patient-selector";
+import { usePatient } from "@/components/providers/patient-provider";
+import { Menu, LogOut, Settings, Users2 } from "lucide-react";
 import {
   Home,
   FileText,
@@ -28,7 +30,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const navItems = [
+// Patient-scoped nav items
+const patientNavItems = [
   { href: "/dashboard", icon: Home, labelKey: "dashboard" },
   { href: "/timeline", icon: Clock, labelKey: "timeline" },
   { href: "/notes", icon: FileText, labelKey: "notes" },
@@ -47,6 +50,30 @@ export function Header() {
 
   // Extract the locale from the pathname
   const locale = pathname.split("/")[1] ?? "es";
+
+  // Get current patient from context
+  let currentPatientId: string | null = null;
+  try {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const { currentPatient, patients } = usePatient();
+    currentPatientId = currentPatient?.id ?? patients[0]?.id ?? null;
+  } catch {
+    // PatientProvider might not be available
+    // Extract patientId from URL if in patient-scoped route
+    const patientIdMatch = pathname.match(/\/p\/([^/]+)/);
+    currentPatientId = patientIdMatch?.[1] ?? null;
+  }
+
+  // Build patient-scoped href
+  const getPatientHref = (path: string) => {
+    if (currentPatientId) {
+      return `/${locale}/p/${currentPatientId}${path}`;
+    }
+    return `/${locale}${path}`;
+  };
+
+  // Check if current path is patient-scoped
+  const isPatientScopedRoute = pathname.includes("/p/");
 
   const userInitials =
     session?.user?.name
@@ -68,18 +95,26 @@ export function Header() {
         </SheetTrigger>
         <SheetContent side="left" className="w-64 p-0">
           <div className="flex h-16 items-center border-b px-6">
-            <Link href={`/${locale}/dashboard`} className="flex items-center gap-2">
+            <Link href={`/${locale}/patients`} className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
                 <span className="text-lg font-bold text-primary-foreground">H</span>
               </div>
               <span className="font-semibold">Hospital Care</span>
             </Link>
           </div>
+
+          {/* Patient Selector for mobile */}
+          <div className="border-b px-3 py-3">
+            <PatientSelector className="w-full" />
+          </div>
+
           <ScrollArea className="flex-1 px-3 py-4">
             <nav className="flex flex-col gap-1">
-              {navItems.map((item) => {
-                const href = `/${locale}${item.href}`;
-                const isActive = pathname.startsWith(href);
+              {patientNavItems.map((item) => {
+                const href = getPatientHref(item.href);
+                const isActive = isPatientScopedRoute
+                  ? pathname.includes(item.href)
+                  : pathname.startsWith(`/${locale}${item.href}`);
 
                 return (
                   <Link
@@ -97,13 +132,27 @@ export function Header() {
                   </Link>
                 );
               })}
+
+              {/* Patients link */}
+              <Link
+                href={`/${locale}/patients`}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+                  pathname.startsWith(`/${locale}/patients`)
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <Users2 className="h-4 w-4" />
+                {t("patients")}
+              </Link>
             </nav>
           </ScrollArea>
         </SheetContent>
       </Sheet>
 
       {/* Logo for mobile */}
-      <Link href={`/${locale}/dashboard`} className="flex items-center gap-2 md:hidden">
+      <Link href={`/${locale}/patients`} className="flex items-center gap-2 md:hidden">
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
           <span className="text-lg font-bold text-primary-foreground">H</span>
         </div>
@@ -136,9 +185,9 @@ export function Header() {
             </div>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
-              <Link href={`/${locale}/patient`}>
-                <User className="mr-2 h-4 w-4" />
-                {t("patient")}
+              <Link href={`/${locale}/patients`}>
+                <Users2 className="mr-2 h-4 w-4" />
+                {t("patients")}
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>

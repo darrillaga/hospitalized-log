@@ -148,9 +148,7 @@ export default function VisitorsPage() {
 
       if (response.ok) {
         const visitor = await response.json();
-        setVisitors((prev) =>
-          prev.map((v) => (v.id === visitorId ? visitor : v))
-        );
+        setVisitors((prev) => prev.map((v) => (v.id === visitorId ? visitor : v)));
         toast.success("Salida registrada");
       } else {
         const error = await response.json();
@@ -231,12 +229,11 @@ export default function VisitorsPage() {
                 <div>
                   <p className="font-medium">{visitor.name}</p>
                   {visitor.relationship && (
-                    <p className="text-sm text-muted-foreground">
-                      {visitor.relationship}
-                    </p>
+                    <p className="text-sm text-muted-foreground">{visitor.relationship}</p>
                   )}
                   <p className="text-xs text-muted-foreground">
-                    Llegó {formatDistanceToNow(new Date(visitor.visitedAt), {
+                    Llegó{" "}
+                    {formatDistanceToNow(new Date(visitor.visitedAt), {
                       addSuffix: true,
                       locale: es,
                     })}
@@ -256,11 +253,7 @@ export default function VisitorsPage() {
                     )}
                     Salió
                   </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setDeleteId(visitor.id)}
-                  >
+                  <Button variant="ghost" size="icon" onClick={() => setDeleteId(visitor.id)}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>
@@ -279,14 +272,8 @@ export default function VisitorsPage() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <Users className="h-12 w-12 text-muted-foreground/50" />
-            <p className="mt-4 text-center text-muted-foreground">
-              {t("noVisitors")}
-            </p>
-            <Button
-              variant="outline"
-              className="mt-4"
-              onClick={() => setShowAddForm(true)}
-            >
+            <p className="mt-4 text-center text-muted-foreground">{t("noVisitors")}</p>
+            <Button variant="outline" className="mt-4" onClick={() => setShowAddForm(true)}>
               <Plus className="mr-2 h-4 w-4" />
               {t("logVisitor")}
             </Button>
@@ -307,9 +294,7 @@ export default function VisitorsPage() {
                   <div>
                     <p className="font-medium">{visitor.name}</p>
                     {visitor.relationship && (
-                      <p className="text-sm text-muted-foreground">
-                        {visitor.relationship}
-                      </p>
+                      <p className="text-sm text-muted-foreground">{visitor.relationship}</p>
                     )}
                     <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
                       <Clock className="h-3 w-3" />
@@ -328,16 +313,10 @@ export default function VisitorsPage() {
                       </span>
                     </div>
                     {visitor.notes && (
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {visitor.notes}
-                      </p>
+                      <p className="mt-1 text-sm text-muted-foreground">{visitor.notes}</p>
                     )}
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setDeleteId(visitor.id)}
-                  >
+                  <Button variant="ghost" size="icon" onClick={() => setDeleteId(visitor.id)}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>
@@ -353,9 +332,7 @@ export default function VisitorsPage() {
           <form onSubmit={handleAdd}>
             <DialogHeader>
               <DialogTitle>{t("logVisitor")}</DialogTitle>
-              <DialogDescription>
-                Registra un nuevo visitante
-              </DialogDescription>
+              <DialogDescription>Registra un nuevo visitante</DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
@@ -416,9 +393,7 @@ export default function VisitorsPage() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>
-              {tCommon("cancel")}
-            </AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting}>{tCommon("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               disabled={isDeleting}

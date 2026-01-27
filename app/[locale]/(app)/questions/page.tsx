@@ -177,9 +177,7 @@ export default function QuestionsPage() {
 
       if (response.ok) {
         const question = await response.json();
-        setQuestions((prev) =>
-          prev.map((q) => (q.id === questionId ? question : q))
-        );
+        setQuestions((prev) => prev.map((q) => (q.id === questionId ? question : q)));
         toast.success("Marcada como preguntada");
       } else {
         const error = await response.json();
@@ -207,9 +205,7 @@ export default function QuestionsPage() {
 
       if (response.ok) {
         const question = await response.json();
-        setQuestions((prev) =>
-          prev.map((q) => (q.id === question.id ? question : q))
-        );
+        setQuestions((prev) => prev.map((q) => (q.id === question.id ? question : q)));
         setAnsweringQuestion(null);
         setAnswer("");
         toast.success("Respuesta guardada");
@@ -363,9 +359,7 @@ export default function QuestionsPage() {
           <form onSubmit={handleAdd}>
             <DialogHeader>
               <DialogTitle>{t("addQuestion")}</DialogTitle>
-              <DialogDescription>
-                Escribe una pregunta para hacerle al médico
-              </DialogDescription>
+              <DialogDescription>Escribe una pregunta para hacerle al médico</DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
@@ -381,10 +375,7 @@ export default function QuestionsPage() {
               </div>
               <div className="space-y-2">
                 <Label>{t("priority")}</Label>
-                <Select
-                  value={priority}
-                  onValueChange={(v) => setPriority(v as Priority)}
-                >
+                <Select value={priority} onValueChange={(v) => setPriority(v as Priority)}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -415,17 +406,12 @@ export default function QuestionsPage() {
       </Dialog>
 
       {/* Add Answer Dialog */}
-      <Dialog
-        open={!!answeringQuestion}
-        onOpenChange={() => setAnsweringQuestion(null)}
-      >
+      <Dialog open={!!answeringQuestion} onOpenChange={() => setAnsweringQuestion(null)}>
         <DialogContent>
           <form onSubmit={handleAddAnswer}>
             <DialogHeader>
               <DialogTitle>{t("addAnswer")}</DialogTitle>
-              <DialogDescription>
-                {answeringQuestion?.content}
-              </DialogDescription>
+              <DialogDescription>{answeringQuestion?.content}</DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
@@ -468,9 +454,7 @@ export default function QuestionsPage() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>
-              {tCommon("cancel")}
-            </AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting}>{tCommon("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               disabled={isDeleting}

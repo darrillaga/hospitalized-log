@@ -28,14 +28,38 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 
 const VITAL_TYPES = [
-  { value: "BLOOD_PRESSURE", label: "Presión arterial", unit: "mmHg", icon: Heart, placeholder: "120/80" },
-  { value: "TEMPERATURE", label: "Temperatura", unit: "°C", icon: Thermometer, placeholder: "36.5" },
+  {
+    value: "BLOOD_PRESSURE",
+    label: "Presión arterial",
+    unit: "mmHg",
+    icon: Heart,
+    placeholder: "120/80",
+  },
+  {
+    value: "TEMPERATURE",
+    label: "Temperatura",
+    unit: "°C",
+    icon: Thermometer,
+    placeholder: "36.5",
+  },
   { value: "OXYGEN", label: "Saturación O₂", unit: "%", icon: Droplets, placeholder: "98" },
-  { value: "HEART_RATE", label: "Frecuencia cardíaca", unit: "bpm", icon: Heart, placeholder: "75" },
-  { value: "PAIN_LEVEL", label: "Nivel de dolor", unit: "/10", icon: AlertCircle, placeholder: "3" },
+  {
+    value: "HEART_RATE",
+    label: "Frecuencia cardíaca",
+    unit: "bpm",
+    icon: Heart,
+    placeholder: "75",
+  },
+  {
+    value: "PAIN_LEVEL",
+    label: "Nivel de dolor",
+    unit: "/10",
+    icon: AlertCircle,
+    placeholder: "3",
+  },
 ] as const;
 
-type VitalType = typeof VITAL_TYPES[number]["value"];
+type VitalType = (typeof VITAL_TYPES)[number]["value"];
 
 interface VitalSign {
   id: string;
@@ -160,9 +184,7 @@ export default function VitalsPage() {
     return filtered.length > 0 ? filtered[0] : null;
   };
 
-  const selectedVitalInfo = selectedType
-    ? VITAL_TYPES.find((v) => v.value === selectedType)
-    : null;
+  const selectedVitalInfo = selectedType ? VITAL_TYPES.find((v) => v.value === selectedType) : null;
 
   return (
     <div className="space-y-6">
@@ -219,9 +241,7 @@ export default function VitalsPage() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <Activity className="h-12 w-12 text-muted-foreground/50" />
-            <p className="mt-4 text-center text-muted-foreground">
-              {t("noVitals")}
-            </p>
+            <p className="mt-4 text-center text-muted-foreground">{t("noVitals")}</p>
             <p className="text-sm text-muted-foreground">
               Toca un tipo de signo vital arriba para registrar
             </p>
@@ -239,10 +259,7 @@ export default function VitalsPage() {
                 const Icon = vitalInfo?.icon ?? Activity;
 
                 return (
-                  <div
-                    key={vital.id}
-                    className="flex items-center gap-4 rounded-lg border p-3"
-                  >
+                  <div key={vital.id} className="flex items-center gap-4 rounded-lg border p-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
                       <Icon className="h-5 w-5 text-muted-foreground" />
                     </div>
@@ -262,9 +279,7 @@ export default function VitalsPage() {
                         })}
                       </p>
                       {vital.notes && (
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          {vital.notes}
-                        </p>
+                        <p className="mt-1 text-sm text-muted-foreground">{vital.notes}</p>
                       )}
                     </div>
                   </div>

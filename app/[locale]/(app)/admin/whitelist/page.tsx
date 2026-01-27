@@ -6,13 +6,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -163,9 +157,7 @@ export default function AdminWhitelistPage() {
         </div>
         <div>
           <h1 className="text-2xl font-bold">Administración de Usuarios</h1>
-          <p className="text-muted-foreground">
-            Gestiona quién puede acceder a la aplicación
-          </p>
+          <p className="text-muted-foreground">Gestiona quién puede acceder a la aplicación</p>
         </div>
       </div>
 
@@ -173,9 +165,7 @@ export default function AdminWhitelistPage() {
       <Card>
         <CardHeader>
           <CardTitle>Agregar Usuario</CardTitle>
-          <CardDescription>
-            Ingresa el email de la persona que deseas autorizar
-          </CardDescription>
+          <CardDescription>Ingresa el email de la persona que deseas autorizar</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleAdd} className="flex gap-4">
@@ -216,9 +206,7 @@ export default function AdminWhitelistPage() {
           {entries.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <UserCheck className="h-12 w-12 text-muted-foreground/50" />
-              <p className="mt-4 text-sm text-muted-foreground">
-                No hay usuarios en la lista
-              </p>
+              <p className="mt-4 text-sm text-muted-foreground">No hay usuarios en la lista</p>
             </div>
           ) : (
             <Table>
@@ -273,8 +261,8 @@ export default function AdminWhitelistPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Eliminar usuario</AlertDialogTitle>
             <AlertDialogDescription>
-              ¿Estás seguro de que deseas eliminar este usuario de la lista? Ya
-              no podrá acceder a la aplicación.
+              ¿Estás seguro de que deseas eliminar este usuario de la lista? Ya no podrá acceder a
+              la aplicación.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -1,0 +1,7 @@
+tests/
+**/__tests__/
+**/*.test.ts
+**/*.test.tsx
+**/*.e2e.ts
+vitest.setup.ts
+vitest.config.ts

@@ -70,18 +70,14 @@ export default function DashboardPage() {
 
       if (patient) {
         // Fetch pending questions count
-        const questionsRes = await fetch(
-          `/api/questions?patientId=${patient.id}&status=PENDING`
-        );
+        const questionsRes = await fetch(`/api/questions?patientId=${patient.id}&status=PENDING`);
         if (questionsRes.ok) {
           const questionsData = await questionsRes.json();
           pendingQuestions = questionsData.questions?.length ?? 0;
         }
 
         // Fetch scheduled rounds count
-        const roundsRes = await fetch(
-          `/api/rounds?patientId=${patient.id}&type=scheduled`
-        );
+        const roundsRes = await fetch(`/api/rounds?patientId=${patient.id}&type=scheduled`);
         if (roundsRes.ok) {
           const roundsData = await roundsRes.json();
           scheduledRounds = roundsData.rounds?.length ?? 0;
@@ -137,9 +133,7 @@ export default function DashboardPage() {
             <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
-              {data.patient ? daysHospitalized : "--"}
-            </div>
+            <div className="text-2xl font-bold">{data.patient ? daysHospitalized : "--"}</div>
             <p className="text-xs text-muted-foreground">
               {data.patient
                 ? `Desde ${format(new Date(data.patient.admissionDate), "d MMM", { locale: es })}`
@@ -251,7 +245,7 @@ export default function DashboardPage() {
                   </div>
                   <div className="flex-1 space-y-1">
                     <p className="text-sm font-medium">{event.title}</p>
-                    <p className="text-xs text-muted-foreground line-clamp-1">
+                    <p className="line-clamp-1 text-xs text-muted-foreground">
                       {event.description}
                     </p>
                     <p className="text-xs text-muted-foreground">

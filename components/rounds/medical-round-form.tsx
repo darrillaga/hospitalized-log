@@ -103,9 +103,7 @@ export function MedicalRoundForm({
                 {isPastRound ? "Ronda completada" : "Ronda programada"}
               </Label>
               <p className="text-sm text-muted-foreground">
-                {isPastRound
-                  ? "Registrar una ronda que ya ocurrió"
-                  : "Programar una ronda futura"}
+                {isPastRound ? "Registrar una ronda que ya ocurrió" : "Programar una ronda futura"}
               </p>
             </div>
             <Switch
@@ -140,9 +138,7 @@ export function MedicalRoundForm({
 
           {/* Date/Time */}
           <div className="space-y-2">
-            <Label htmlFor="dateTime">
-              {isPastRound ? t("completedAt") : t("scheduledFor")} *
-            </Label>
+            <Label htmlFor="dateTime">{isPastRound ? t("completedAt") : t("scheduledFor")} *</Label>
             <Input
               id="dateTime"
               type="datetime-local"
@@ -167,19 +163,11 @@ export function MedicalRoundForm({
         </CardContent>
 
         <CardFooter className="flex justify-end gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onCancel}
-            disabled={isSubmitting}
-          >
+          <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
             <X className="mr-2 h-4 w-4" />
             {tCommon("cancel")}
           </Button>
-          <Button
-            type="submit"
-            disabled={!doctorName.trim() || !notes.trim() || isSubmitting}
-          >
+          <Button type="submit" disabled={!doctorName.trim() || !notes.trim() || isSubmitting}>
             {isSubmitting ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
