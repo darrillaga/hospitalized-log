@@ -8,6 +8,7 @@ export { getMedicationCommand } from "./commands/get-medication.command";
 export { listMedicationsCommand } from "./commands/list-medications.command";
 export { createMedicationLogCommand } from "./commands/create-medication-log.command";
 export { listMedicationLogsCommand } from "./commands/list-medication-logs.command";
+export { analyzeMedicationImageCommand } from "./commands/analyze-medication-image.command";
 
 // DTOs
 export type {
@@ -18,6 +19,7 @@ export type {
   ListMedicationsInput,
   CreateMedicationLogInput,
   ListMedicationLogsInput,
+  AnalyzeMedicationImageInput,
 } from "./dto/medication.dto";
 export {
   createMedicationSchema,
@@ -27,6 +29,7 @@ export {
   listMedicationsSchema,
   createMedicationLogSchema,
   listMedicationLogsSchema,
+  analyzeMedicationImageSchema,
 } from "./dto/medication.dto";
 
 // Repository

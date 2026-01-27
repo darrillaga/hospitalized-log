@@ -7,6 +7,7 @@ export const createMedicationSchema = z.object({
   frequency: z.string().min(1),
   startDate: z.string().datetime(),
   endDate: z.string().datetime().optional(),
+  imageUrl: z.string().url().optional(),
 });
 
 export const updateMedicationSchema = z.object({
@@ -17,6 +18,12 @@ export const updateMedicationSchema = z.object({
   startDate: z.string().datetime().optional(),
   endDate: z.string().datetime().nullable().optional(),
   active: z.boolean().optional(),
+  imageUrl: z.string().url().nullable().optional(),
+});
+
+export const analyzeMedicationImageSchema = z.object({
+  patientId: z.string().min(1, "patientId is required"),
+  imageUrl: z.string().url("Valid image URL is required"),
 });
 
 export const getMedicationSchema = z.object({
@@ -50,3 +57,4 @@ export type DeleteMedicationInput = z.infer<typeof deleteMedicationSchema>;
 export type ListMedicationsInput = z.infer<typeof listMedicationsSchema>;
 export type CreateMedicationLogInput = z.infer<typeof createMedicationLogSchema>;
 export type ListMedicationLogsInput = z.infer<typeof listMedicationLogsSchema>;
+export type AnalyzeMedicationImageInput = z.infer<typeof analyzeMedicationImageSchema>;

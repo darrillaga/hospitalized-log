@@ -25,10 +25,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Plus, Pill, Loader2, Check, Trash2, Clock } from "lucide-react";
+import { Plus, Pill, Loader2, Check, Trash2, Clock, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { format, formatDistanceToNow } from "date-fns";
 import { es } from "date-fns/locale";
+import { MedicationImageUpload } from "@/components/medication/medication-image-upload";
+import { MedicationAnalysisResults } from "@/components/medication/medication-analysis-results";
+import type { MedicationAnalysisResult } from "@/lib/ai/openai";
+import Image from "next/image";
 
 interface MedicationLog {
   id: string;
@@ -48,6 +52,7 @@ interface Medication {
   startDate: string;
   endDate: string | null;
   active: boolean;
+  imageUrl: string | null;
   logs: MedicationLog[];
 }
 
@@ -67,7 +72,13 @@ export default function MedicationsPage() {
   const [name, setName] = useState("");
   const [dosage, setDosage] = useState("");
   const [frequency, setFrequency] = useState("");
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // AI Analysis state
+  const [analysis, setAnalysis] = useState<MedicationAnalysisResult | null>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [hasAiFeature, setHasAiFeature] = useState(false);
 
   useEffect(() => {
     async function getPatient() {
@@ -84,6 +95,21 @@ export default function MedicationsPage() {
       }
     }
     getPatient();
+  }, []);
+
+  useEffect(() => {
+    async function fetchFeatures() {
+      try {
+        const response = await fetch("/api/user/features");
+        if (response.ok) {
+          const data = await response.json();
+          setHasAiFeature(data.flags?.aiMedicationAnalysis === true);
+        }
+      } catch (error) {
+        console.error("Failed to fetch features:", error);
+      }
+    }
+    fetchFeatures();
   }, []);
 
   const fetchMedications = useCallback(async () => {
@@ -108,6 +134,14 @@ export default function MedicationsPage() {
     }
   }, [patientId, fetchMedications]);
 
+  const resetFormState = () => {
+    setName("");
+    setDosage("");
+    setFrequency("");
+    setImageUrl(null);
+    setAnalysis(null);
+  };
+
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!patientId || !name.trim() || !dosage.trim() || !frequency.trim()) return;
@@ -123,6 +157,7 @@ export default function MedicationsPage() {
           dosage: dosage.trim(),
           frequency: frequency.trim(),
           startDate: new Date().toISOString(),
+          ...(imageUrl && { imageUrl }),
         }),
       });
 
@@ -130,9 +165,7 @@ export default function MedicationsPage() {
         const medication = await response.json();
         setMedications((prev) => [{ ...medication, logs: [] }, ...prev]);
         setShowAddForm(false);
-        setName("");
-        setDosage("");
-        setFrequency("");
+        resetFormState();
         toast.success("Medicamento agregado");
       } else {
         const error = await response.json();
@@ -143,6 +176,37 @@ export default function MedicationsPage() {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleAnalyze = async () => {
+    if (!patientId || !imageUrl) return;
+
+    setIsAnalyzing(true);
+    try {
+      const response = await fetch("/api/medications/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ patientId, imageUrl }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setAnalysis(data);
+      } else {
+        const error = await response.json();
+        toast.error(error.error ?? t("analyzeError"));
+      }
+    } catch {
+      toast.error(t("analyzeError"));
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  const handleApplySuggestions = (suggestions: { name: string; dosage: string; frequency: string }) => {
+    setName(suggestions.name);
+    setDosage(suggestions.dosage);
+    setFrequency(suggestions.frequency);
   };
 
   const handleLogAdministration = async (medicationId: string) => {
@@ -157,9 +221,7 @@ export default function MedicationsPage() {
       if (response.ok) {
         const log = await response.json();
         setMedications((prev) =>
-          prev.map((m) =>
-            m.id === medicationId ? { ...m, logs: [log, ...m.logs] } : m
-          )
+          prev.map((m) => (m.id === medicationId ? { ...m, logs: [log, ...m.logs] } : m))
         );
         toast.success("Administración registrada");
       } else {
@@ -229,14 +291,8 @@ export default function MedicationsPage() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <Pill className="h-12 w-12 text-muted-foreground/50" />
-            <p className="mt-4 text-center text-muted-foreground">
-              {t("noMedications")}
-            </p>
-            <Button
-              variant="outline"
-              className="mt-4"
-              onClick={() => setShowAddForm(true)}
-            >
+            <p className="mt-4 text-center text-muted-foreground">{t("noMedications")}</p>
+            <Button variant="outline" className="mt-4" onClick={() => setShowAddForm(true)}>
               <Plus className="mr-2 h-4 w-4" />
               {t("addMedication")}
             </Button>
@@ -248,22 +304,30 @@ export default function MedicationsPage() {
             <Card key={medication.id}>
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between">
-                  <div>
-                    <CardTitle className="flex items-center gap-2">
-                      {medication.name}
-                      <Badge variant={medication.active ? "default" : "secondary"}>
-                        {medication.active ? "Activo" : "Inactivo"}
-                      </Badge>
-                    </CardTitle>
-                    <CardDescription>
-                      {medication.dosage} - {medication.frequency}
-                    </CardDescription>
+                  <div className="flex gap-3">
+                    {medication.imageUrl && (
+                      <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-md border">
+                        <Image
+                          src={medication.imageUrl}
+                          alt={medication.name}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <CardTitle className="flex items-center gap-2">
+                        {medication.name}
+                        <Badge variant={medication.active ? "default" : "secondary"}>
+                          {medication.active ? "Activo" : "Inactivo"}
+                        </Badge>
+                      </CardTitle>
+                      <CardDescription>
+                        {medication.dosage} - {medication.frequency}
+                      </CardDescription>
+                    </div>
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setDeleteId(medication.id)}
-                  >
+                  <Button variant="ghost" size="icon" onClick={() => setDeleteId(medication.id)}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>
@@ -302,10 +366,12 @@ export default function MedicationsPage() {
                           })}
                         </span>
                         <span>
-                          ({formatDistanceToNow(new Date(log.administeredAt), {
+                          (
+                          {formatDistanceToNow(new Date(log.administeredAt), {
                             addSuffix: true,
                             locale: es,
-                          })})
+                          })}
+                          )
                         </span>
                       </div>
                     ))}
@@ -318,16 +384,67 @@ export default function MedicationsPage() {
       )}
 
       {/* Add Medication Dialog */}
-      <Dialog open={showAddForm} onOpenChange={setShowAddForm}>
+      <Dialog
+        open={showAddForm}
+        onOpenChange={(open) => {
+          setShowAddForm(open);
+          if (!open) resetFormState();
+        }}
+      >
         <DialogContent>
           <form onSubmit={handleAdd}>
             <DialogHeader>
               <DialogTitle>{t("addMedication")}</DialogTitle>
-              <DialogDescription>
-                Ingresa los datos del medicamento
-              </DialogDescription>
+              <DialogDescription>Ingresa los datos del medicamento</DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
+              {/* Image Upload */}
+              <div className="space-y-2">
+                <Label>{t("uploadImage")}</Label>
+                <MedicationImageUpload
+                  onImageUploaded={(url) => setImageUrl(url)}
+                  onImageRemoved={() => {
+                    setImageUrl(null);
+                    setAnalysis(null);
+                  }}
+                  imageUrl={imageUrl}
+                  disabled={isSubmitting}
+                />
+              </div>
+
+              {/* Analyze Button */}
+              {imageUrl && hasAiFeature && !analysis && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={handleAnalyze}
+                  disabled={isAnalyzing}
+                  className="w-full"
+                >
+                  {isAnalyzing ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="mr-2 h-4 w-4" />
+                  )}
+                  {isAnalyzing ? t("analyzing") : t("analyzeImage")}
+                </Button>
+              )}
+
+              {imageUrl && !hasAiFeature && (
+                <p className="text-xs text-muted-foreground">
+                  {t("premiumFeature")}
+                </p>
+              )}
+
+              {/* Analysis Results */}
+              {analysis && (
+                <MedicationAnalysisResults
+                  analysis={analysis}
+                  onApplySuggestions={handleApplySuggestions}
+                />
+              )}
+
               <div className="space-y-2">
                 <Label htmlFor="name">{t("name")} *</Label>
                 <Input
@@ -363,7 +480,10 @@ export default function MedicationsPage() {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => setShowAddForm(false)}
+                onClick={() => {
+                  setShowAddForm(false);
+                  resetFormState();
+                }}
                 disabled={isSubmitting}
               >
                 {tCommon("cancel")}
@@ -386,13 +506,12 @@ export default function MedicationsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Eliminar medicamento</AlertDialogTitle>
             <AlertDialogDescription>
-              ¿Estás seguro de que deseas eliminar este medicamento? Se perderá el historial de administraciones.
+              ¿Estás seguro de que deseas eliminar este medicamento? Se perderá el historial de
+              administraciones.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>
-              {tCommon("cancel")}
-            </AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting}>{tCommon("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               disabled={isDeleting}

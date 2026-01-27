@@ -199,6 +199,7 @@ model Medication {
   startDate DateTime
   endDate   DateTime?
   active    Boolean   @default(true)
+  imageUrl  String?
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 
@@ -377,11 +378,36 @@ model FeatureFlag {
   whatsappNotifications  Boolean   @default(false)
   multiPatient           Boolean   @default(false)
   unlimitedMembers       Boolean   @default(false)
+  aiMedicationAnalysis   Boolean   @default(false)
   createdAt              DateTime  @default(now())
   updatedAt              DateTime  @updatedAt
 
   // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ==================== AUDIT LOG ====================
+
+model AuditLog {
+  id          String      @id @default(cuid())
+  timestamp   DateTime    @default(now())
+  userId      String?
+  userEmail   String?
+  source      AuditSource @default(COMMAND)
+  action      AuditAction
+  entityType  String
+  entityId    String
+  patientId   String?
+  dataBefore  Json?
+  dataAfter   Json?
+  ipAddress   String?
+  userAgent   String?
+  requestPath String?
+
+  @@index([userId])
+  @@index([entityType, entityId])
+  @@index([patientId])
+  @@index([timestamp])
 }
 
 // ==================== ENUMS ====================
@@ -432,4 +458,18 @@ enum NotificationStatus {
   PENDING
   SENT
   FAILED
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+}
+
+enum AuditSource {
+  COMMAND
+  MCP
+  WEBHOOK
+  AUTH
+  SYSTEM
 }
