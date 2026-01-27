@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { Bot, Send, Loader2, User, AlertCircle } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Bot, Send, Loader2, User, AlertCircle, AlertTriangle, Info } from "lucide-react";
 import { toast } from "sonner";
 import { useCurrentPatient } from "@/components/providers/patient-provider";
 
@@ -159,6 +160,22 @@ export default function PatientChatPage() {
               >
                 <CardContent className="p-3">
                   <p className="whitespace-pre-wrap text-sm">{message.content}</p>
+                  {message.confidence === "insufficient" && (
+                    <Alert variant="warning" className="mt-2 py-2 px-3">
+                      <AlertTriangle className="h-3 w-3" />
+                      <AlertDescription className="text-xs">
+                        Informacion limitada — Esta respuesta puede no estar completamente respaldada por los registros del paciente.
+                      </AlertDescription>
+                    </Alert>
+                  )}
+                  {message.confidence === "partial" && (
+                    <Alert className="mt-2 py-2 px-3">
+                      <Info className="h-3 w-3" />
+                      <AlertDescription className="text-xs">
+                        Informacion parcial — Parte de esta respuesta puede no estar completamente respaldada.
+                      </AlertDescription>
+                    </Alert>
+                  )}
                   {message.citations && message.citations.length > 0 && (
                     <div className="mt-2 border-t pt-2">
                       <p className="mb-1 text-xs opacity-70">Fuentes:</p>
