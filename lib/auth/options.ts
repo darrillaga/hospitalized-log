@@ -35,6 +35,40 @@ export const authOptions: NextAuthOptions = {
         return "/unauthorized";
       }
 
+      // Auto-assign invited users to the patient
+      if (whitelistEntry.invitedForPatientId && whitelistEntry.invitedRole && user.id) {
+        try {
+          await prisma.userPatient.upsert({
+            where: {
+              userId_patientId: {
+                userId: user.id,
+                patientId: whitelistEntry.invitedForPatientId,
+              },
+            },
+            update: {},
+            create: {
+              userId: user.id,
+              patientId: whitelistEntry.invitedForPatientId,
+              role: whitelistEntry.invitedRole,
+              isPrimary: false,
+            },
+          });
+
+          // Clear invitation fields
+          await prisma.whitelistEntry.update({
+            where: { id: whitelistEntry.id },
+            data: {
+              invitedForPatientId: null,
+              invitedRole: null,
+              invitedByUserId: null,
+            },
+          });
+        } catch {
+          // Don't block sign-in if auto-assignment fails
+          console.error("Failed to auto-assign invited user to patient");
+        }
+      }
+
       // Auto-provision premium status for designated emails
       if (user.id && isPremiumEmail(user.email)) {
         await prisma.featureFlag.upsert({

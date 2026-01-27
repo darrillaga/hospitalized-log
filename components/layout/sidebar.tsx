@@ -7,6 +7,8 @@ import { useSession } from "next-auth/react";
 import { cn } from "@/lib/utils";
 import { isAdmin } from "@/lib/admin";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { PatientSelector } from "@/components/patient/patient-selector";
+import { usePatient } from "@/components/providers/patient-provider";
 import {
   Home,
   FileText,
@@ -15,15 +17,16 @@ import {
   Activity,
   Users,
   HelpCircle,
-  User,
   Settings,
   Clock,
   Shield,
   Bot,
   Sparkles,
+  Users2,
 } from "lucide-react";
 
-const navItems = [
+// Patient-scoped nav items (will be prefixed with /p/[patientId])
+const patientNavItems = [
   { href: "/dashboard", icon: Home, labelKey: "dashboard" },
   { href: "/timeline", icon: Clock, labelKey: "timeline" },
   { href: "/notes", icon: FileText, labelKey: "notes" },
@@ -34,11 +37,11 @@ const navItems = [
   { href: "/questions", icon: HelpCircle, labelKey: "questions" },
   { href: "/chat", icon: Bot, labelKey: "chat" },
   { href: "/recap", icon: Sparkles, labelKey: "recap" },
+  { href: "/settings", icon: Settings, labelKey: "settings" },
 ];
 
 const bottomNavItems = [
-  { href: "/patient", icon: User, labelKey: "patient" },
-  { href: "/settings", icon: Settings, labelKey: "settings" },
+  { href: "/patients", icon: Users2, labelKey: "patients" },
 ];
 
 export function Sidebar() {
@@ -50,11 +53,36 @@ export function Sidebar() {
   const locale = pathname.split("/")[1] ?? "es";
   const userIsAdmin = isAdmin(session?.user?.email);
 
+  // Get current patient from context
+  let currentPatientId: string | null = null;
+  try {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const { currentPatient, patients } = usePatient();
+    currentPatientId = currentPatient?.id ?? patients[0]?.id ?? null;
+  } catch {
+    // PatientProvider might not be available
+    // Extract patientId from URL if in patient-scoped route
+    const patientIdMatch = pathname.match(/\/p\/([^/]+)/);
+    currentPatientId = patientIdMatch?.[1] ?? null;
+  }
+
+  // Build patient-scoped href
+  const getPatientHref = (path: string) => {
+    if (currentPatientId) {
+      return `/${locale}/p/${currentPatientId}${path}`;
+    }
+    // Fallback to old routes if no patient selected
+    return `/${locale}${path}`;
+  };
+
+  // Check if current path is patient-scoped
+  const isPatientScopedRoute = pathname.includes("/p/");
+
   return (
     <aside className="hidden w-64 shrink-0 border-r bg-background md:block">
       <div className="flex h-full flex-col">
         <div className="flex h-16 items-center border-b px-6">
-          <Link href={`/${locale}/dashboard`} className="flex items-center gap-2">
+          <Link href={`/${locale}/patients`} className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
               <span className="text-lg font-bold text-primary-foreground">H</span>
             </div>
@@ -62,11 +90,19 @@ export function Sidebar() {
           </Link>
         </div>
 
+        {/* Patient Selector */}
+        <div className="border-b px-3 py-3">
+          <PatientSelector className="w-full" />
+        </div>
+
         <ScrollArea className="flex-1 px-3 py-4">
           <nav className="flex flex-col gap-1">
-            {navItems.map((item) => {
-              const href = `/${locale}${item.href}`;
-              const isActive = pathname.startsWith(href);
+            {patientNavItems.map((item) => {
+              const href = getPatientHref(item.href);
+              // Check active state for patient-scoped routes
+              const isActive = isPatientScopedRoute
+                ? pathname.includes(item.href)
+                : pathname.startsWith(`/${locale}${item.href}`);
 
               return (
                 <Link

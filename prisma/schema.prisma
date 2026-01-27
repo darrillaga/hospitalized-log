@@ -23,15 +23,17 @@ model User {
   updatedAt     DateTime  @updatedAt
 
   // Relations
-  accounts         Account[]
-  sessions         Session[]
-  notes            Note[]
-  medicalRounds    MedicalRound[]
-  medicationLogs   MedicationLog[]
-  vitalSigns       VitalSign[]
-  visitors         Visitor[]
-  questions        Question[]
-  questionsAnswered Question[] @relation("AnsweredBy")
+  accounts          Account[]
+  sessions          Session[]
+  patients          UserPatient[]
+  notes             Note[]
+  medicalRounds     MedicalRound[]
+  medicationLogs    MedicationLog[]
+  vitalSigns        VitalSign[]
+  visitors          Visitor[]
+  questions         Question[]
+  questionsAnswered Question[]    @relation("AnsweredBy")
+  featureFlags      FeatureFlag[]
 }
 
 model Account {
@@ -80,6 +82,11 @@ model WhitelistEntry {
   approvedBy String?
   approvedAt DateTime?
   createdAt  DateTime  @default(now())
+
+  // Invitation fields (set when a member is invited to a patient)
+  invitedForPatientId String?
+  invitedRole         PatientRole?
+  invitedByUserId     String?
 }
 
 // ==================== PATIENT ====================
@@ -95,14 +102,33 @@ model Patient {
   updatedAt      DateTime @updatedAt
 
   // Relations
-  emergencyContacts EmergencyContact[]
-  notes             Note[]
-  medicalRounds     MedicalRound[]
-  medications       Medication[]
-  vitalSigns        VitalSign[]
-  visitors          Visitor[]
-  questions         Question[]
-  featureFlag       FeatureFlag?
+  users                UserPatient[]
+  emergencyContacts    EmergencyContact[]
+  notes                Note[]
+  medicalRounds        MedicalRound[]
+  medications          Medication[]
+  vitalSigns           VitalSign[]
+  visitors             Visitor[]
+  questions            Question[]
+  notifications        Notification[]
+  notificationSettings NotificationSettings?
+}
+
+model UserPatient {
+  id        String      @id @default(cuid())
+  userId    String
+  patientId String
+  role      PatientRole @default(CAREGIVER)
+  isPrimary Boolean     @default(false)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, patientId])
+  @@index([userId])
+  @@index([patientId])
 }
 
 model EmergencyContact {
@@ -286,13 +312,65 @@ model WhatsAppMessage {
   @@index([receivedAt])
 }
 
+// ==================== NOTIFICATIONS ====================
+
+model Notification {
+  id           String             @id @default(cuid())
+  patientId    String
+  type         NotificationType
+  title        String
+  body         String             @db.Text
+  status       NotificationStatus @default(PENDING)
+  scheduledFor DateTime?
+  sentAt       DateTime?
+  failedAt     DateTime?
+  errorMessage String?
+  referenceId  String?            // ID of the related entity (e.g., MedicalRound)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  // Relations
+  patient   Patient              @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  recipients NotificationRecipient[]
+
+  @@index([patientId])
+  @@index([status])
+  @@index([scheduledFor])
+}
+
+model NotificationRecipient {
+  id             String   @id @default(cuid())
+  notificationId String
+  phoneNumber    String
+  status         NotificationStatus @default(PENDING)
+  sentAt         DateTime?
+  messageId      String?  // WhatsApp message ID from Meta API
+  errorMessage   String?
+
+  // Relations
+  notification Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@index([notificationId])
+}
+
+model NotificationSettings {
+  id                    String  @id @default(cuid())
+  patientId             String  @unique
+  enabled               Boolean @default(true)
+  roundReminderMinutes  Int     @default(60)  // Send reminder X minutes before scheduled round
+
+  // Relations
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+}
+
 // ==================== FEATURE FLAGS ====================
 
 model FeatureFlag {
   id                     String    @id @default(cuid())
-  patientId              String    @unique
+  userId                 String    @unique
   isPremium              Boolean   @default(false)
   premiumUntil           DateTime?
+  maxPatients            Int       @default(1)
   aiAutoExtract          Boolean   @default(false)
   aiChat                 Boolean   @default(false)
   aiRecap                Boolean   @default(false)
@@ -303,7 +381,7 @@ model FeatureFlag {
   updatedAt              DateTime  @updatedAt
 
   // Relations
-  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 // ==================== ENUMS ====================
@@ -311,6 +389,12 @@ model FeatureFlag {
 enum UserRole {
   MEMBER
   ADMIN
+}
+
+enum PatientRole {
+  OWNER
+  CAREGIVER
+  VIEWER
 }
 
 enum NoteType {
@@ -336,4 +420,16 @@ enum QuestionStatus {
   PENDING
   ASKED
   ANSWERED
+}
+
+enum NotificationType {
+  ROUND_REMINDER
+  MEDICATION_REMINDER
+  GENERAL
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
 }
