@@ -199,7 +199,7 @@ jobs:
 
       - name: Merge coverage reports
         run: |
-          mkdir -p .nyc_output
+          mkdir -p .nyc_output coverage/merged
           # Copy coverage-final.json files into .nyc_output for nyc to pick up
           if [ -f coverage/unit/coverage-final.json ]; then
             cp coverage/unit/coverage-final.json .nyc_output/unit.json
