@@ -210,6 +210,13 @@ jobs:
           # Generate merged reports: text, json-summary, and lcov
           nyc report --reporter=text --reporter=json-summary --reporter=lcov --report-dir=coverage/merged 2>&1 | tee coverage/merged/coverage-text.txt
 
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage/merged/lcov.info
+          fail_ci_if_error: false
+
       - name: Upload merged coverage artifact
         uses: actions/upload-artifact@v4
         with:
