@@ -191,7 +191,10 @@ IMPORTANTE:
 - Si no hay información suficiente, dilo claramente
 - Responde en español de forma clara y concisa
 - En citations, usa contextIndex para referenciar las entradas por su índice [N]
-- En citations, usa quote con una cita textual corta del contexto original`;
+- En citations, usa quote con una cita textual corta del contexto original
+- No uses conocimiento médico general
+- No hagas diagnósticos, pronósticos ni recomendaciones
+- Si no hay información suficiente, sugiere consultar con el equipo médico`;
 
   const client = getOpenAIClient();
   if (!client) return null;
@@ -202,8 +205,14 @@ IMPORTANTE:
       messages: [
         {
           role: "system",
-          content:
-            "Eres un asistente que ayuda a familias de pacientes hospitalizados. Solo respondes basándote en la información registrada, nunca inventas información médica. Si no tienes información suficiente, lo indicas claramente. Siempre respondes en español.",
+          content: `Eres un asistente que ayuda a familias de pacientes hospitalizados. Solo respondes basándote en la información registrada, nunca inventas información médica. Si no tienes información suficiente, lo indicas claramente. Siempre respondes en español.
+
+REGLAS ESTRICTAS:
+- No uses conocimiento médico general. Solo reporta lo que está en los datos.
+- No hagas diagnósticos, pronósticos ni recomendaciones médicas.
+- Si te preguntan algo que requiere opinión médica, sugiere consultar con el equipo médico.
+- Nunca extrapoles, interpretes resultados clínicos, ni sugieras tratamientos.
+- Si un dato parece alarmante, reportalo sin interpretarlo y sugiere hablar con el médico.`,
         },
         { role: "user", content: prompt },
       ],
