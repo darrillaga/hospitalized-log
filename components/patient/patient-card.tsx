@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { formatDistanceToNow } from "date-fns";
 import { es } from "date-fns/locale";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,10 +17,10 @@ interface PatientCardProps {
   showActions?: boolean;
 }
 
-const roleLabels: Record<string, string> = {
-  OWNER: "Propietario",
-  CAREGIVER: "Cuidador",
-  VIEWER: "Observador",
+const roleTranslationKeys: Record<string, "roleOwner" | "roleCaregiver" | "roleViewer"> = {
+  OWNER: "roleOwner",
+  CAREGIVER: "roleCaregiver",
+  VIEWER: "roleViewer",
 };
 
 const roleBadgeVariants: Record<string, "default" | "secondary" | "outline"> = {
@@ -29,6 +30,7 @@ const roleBadgeVariants: Record<string, "default" | "secondary" | "outline"> = {
 };
 
 export function PatientCard({ patient, showActions = true }: PatientCardProps) {
+  const t = useTranslations("Members");
   const pathname = usePathname();
   const locale = pathname.split("/")[1] ?? "es";
 
@@ -54,7 +56,9 @@ export function PatientCard({ patient, showActions = true }: PatientCardProps) {
           <div>
             <CardTitle className="text-lg">{patient.name}</CardTitle>
             <Badge variant={roleBadgeVariants[patient.role]} className="mt-1">
-              {roleLabels[patient.role]}
+              {patient.role in roleTranslationKeys
+                ? t(roleTranslationKeys[patient.role]!)
+                : patient.role}
             </Badge>
           </div>
         </div>

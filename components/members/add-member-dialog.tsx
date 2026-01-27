@@ -140,8 +140,8 @@ export function AddMemberDialog({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="CAREGIVER">{t("roleCuidador")}</SelectItem>
-                  <SelectItem value="VIEWER">{t("roleObservador")}</SelectItem>
+                  <SelectItem value="CAREGIVER">{t("roleCaregiver")}</SelectItem>
+                  <SelectItem value="VIEWER">{t("roleViewer")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>

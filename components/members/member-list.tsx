@@ -65,10 +65,10 @@ const roleBadgeVariant: Record<string, "default" | "secondary" | "outline"> = {
   VIEWER: "outline",
 };
 
-const roleLabels: Record<string, string> = {
-  OWNER: "Propietario",
-  CAREGIVER: "Cuidador",
-  VIEWER: "Observador",
+const roleTranslationKeys: Record<string, "roleOwner" | "roleCaregiver" | "roleViewer"> = {
+  OWNER: "roleOwner",
+  CAREGIVER: "roleCaregiver",
+  VIEWER: "roleViewer",
 };
 
 function getInitials(name: string | null, email: string): string {
@@ -173,7 +173,9 @@ export function MemberList({
                     </TableCell>
                     <TableCell>
                       <Badge variant={roleBadgeVariant[member.role] ?? "outline"}>
-                        {roleLabels[member.role] ?? member.role}
+                        {member.role in roleTranslationKeys
+                          ? t(roleTranslationKeys[member.role]!)
+                          : member.role}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-muted-foreground">

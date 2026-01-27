@@ -1,8 +1,11 @@
 import { PatientRole } from "@prisma/client";
 import { CommandContext } from "@/lib/modules/core/types/context";
 import { NotFoundError, ForbiddenError } from "@/lib/modules/core/errors";
+import { getServerTranslations } from "@/lib/i18n";
 import { memberRepository } from "../repositories/member.repository";
 import { UpdateMemberRoleInput, MemberOutput } from "../dto/member.dto";
+
+const t = getServerTranslations("Members");
 
 export async function updateMemberRoleCommand(
   input: UpdateMemberRoleInput,
@@ -10,14 +13,14 @@ export async function updateMemberRoleCommand(
 ): Promise<MemberOutput> {
   const member = await memberRepository.findById(input.memberId, input.patientId);
   if (!member) {
-    throw new NotFoundError("Miembro no encontrado.");
+    throw new NotFoundError(t("errorMemberNotFound"));
   }
 
   // Prevent demoting the last OWNER
   if (member.role === "OWNER") {
     const ownerCount = await memberRepository.countOwners(input.patientId);
     if (ownerCount <= 1) {
-      throw new ForbiddenError("No se puede cambiar el rol del último propietario.");
+      throw new ForbiddenError(t("errorLastAdminRoleChange"));
     }
   }
 

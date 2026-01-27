@@ -6,6 +6,19 @@ import { updateMemberRoleCommand } from "../commands/update-member-role.command"
 import { searchUsersCommand } from "../commands/search-users.command";
 import { CommandContext } from "@/lib/modules/core/types/context";
 
+vi.mock("@/lib/i18n", () => ({
+  getServerTranslations: () => (key: string, params?: Record<string, string | number>) => {
+    const messages: Record<string, string> = {
+      errorMemberNotFound: "Miembro no encontrado.",
+      errorLastAdminRemove: "No se puede eliminar al último administrador.",
+      errorLastAdminRoleChange: "No se puede cambiar el rol del último administrador.",
+      errorMemberLimitReached: `Límite de miembros alcanzado. Máximo ${params?.max ?? ""} miembros permitidos.`,
+      errorAlreadyMember: "Este usuario ya es miembro del paciente.",
+    };
+    return messages[key] ?? key;
+  },
+}));
+
 vi.mock("../repositories/member.repository", () => ({
   memberRepository: {
     findByPatientId: vi.fn(),
@@ -178,7 +191,7 @@ describe("removeMemberCommand", () => {
 
     await expect(
       removeMemberCommand({ patientId: "pat-1", memberId: "up-1" }, makeContext())
-    ).rejects.toThrow("último propietario");
+    ).rejects.toThrow("último administrador");
   });
 
   it("deletes member successfully", async () => {
@@ -239,7 +252,7 @@ describe("updateMemberRoleCommand", () => {
         { patientId: "pat-1", memberId: "up-1", role: "VIEWER" },
         makeContext()
       )
-    ).rejects.toThrow("último propietario");
+    ).rejects.toThrow("último administrador");
   });
 
   it("updates role successfully", async () => {

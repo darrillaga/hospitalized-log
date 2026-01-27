@@ -3,8 +3,11 @@ import { PatientRole } from "@prisma/client";
 import { CommandContext } from "@/lib/modules/core/types/context";
 import { ConflictError, ForbiddenError } from "@/lib/modules/core/errors";
 import { canAddMember } from "@/lib/feature-flags";
+import { getServerTranslations } from "@/lib/i18n";
 import { memberRepository } from "../repositories/member.repository";
 import { AddMemberInput, AddMemberOutput } from "../dto/member.dto";
+
+const t = getServerTranslations("Members");
 
 export async function addMemberCommand(
   input: AddMemberInput,
@@ -15,15 +18,13 @@ export async function addMemberCommand(
   // Check member limits
   const limits = await canAddMember(userId, input.patientId);
   if (!limits.canAdd) {
-    throw new ForbiddenError(
-      `Límite de miembros alcanzado. Máximo ${limits.maxAllowed} miembros permitidos.`
-    );
+    throw new ForbiddenError(t("errorMemberLimitReached", { max: limits.maxAllowed }));
   }
 
   // Check if already a member
   const alreadyMember = await memberRepository.existsByEmail(input.email, input.patientId);
   if (alreadyMember) {
-    throw new ConflictError("Este usuario ya es miembro del paciente.");
+    throw new ConflictError(t("errorAlreadyMember"));
   }
 
   // Check if user exists
