@@ -19,7 +19,15 @@ describe("useMembers", () => {
       json: () =>
         Promise.resolve({
           members: [
-            { id: "m1", userId: "u1", name: "Alice", email: "a@a.com", image: null, role: "OWNER", createdAt: "2024-01-01" },
+            {
+              id: "m1",
+              userId: "u1",
+              name: "Alice",
+              email: "a@a.com",
+              image: null,
+              role: "OWNER",
+              createdAt: "2024-01-01",
+            },
           ],
         }),
     });
@@ -100,7 +108,18 @@ describe("useMembers", () => {
       ok: true,
       json: () =>
         Promise.resolve({
-          members: [{ id: "m1", userId: "u1", name: null, email: "new@test.com", image: null, role: "VIEWER", createdAt: "2024-01-01", status: "invited" }],
+          members: [
+            {
+              id: "m1",
+              userId: "u1",
+              name: null,
+              email: "new@test.com",
+              image: null,
+              role: "VIEWER",
+              createdAt: "2024-01-01",
+              status: "invited",
+            },
+          ],
         }),
     });
 
@@ -216,7 +235,17 @@ describe("useMembers", () => {
       ok: true,
       json: () =>
         Promise.resolve({
-          members: [{ id: "m1", userId: "u1", name: "Alice", email: "a@a.com", image: null, role: "VIEWER", createdAt: "2024-01-01" }],
+          members: [
+            {
+              id: "m1",
+              userId: "u1",
+              name: "Alice",
+              email: "a@a.com",
+              image: null,
+              role: "VIEWER",
+              createdAt: "2024-01-01",
+            },
+          ],
         }),
     });
 
@@ -319,7 +348,17 @@ describe("useMembers", () => {
       ok: true,
       json: () =>
         Promise.resolve({
-          members: [{ id: "m1", userId: "u1", name: "Alice", email: "a@a.com", image: null, role: "VIEWER", createdAt: "2024-01-01" }],
+          members: [
+            {
+              id: "m1",
+              userId: "u1",
+              name: "Alice",
+              email: "a@a.com",
+              image: null,
+              role: "VIEWER",
+              createdAt: "2024-01-01",
+            },
+          ],
         }),
     });
 
@@ -466,7 +505,15 @@ describe("useMembers", () => {
       json: () =>
         Promise.resolve({
           members: [
-            { id: "m1", userId: "u1", name: "Alice", email: "a@a.com", image: null, role: "VIEWER", createdAt: "2024-01-01" },
+            {
+              id: "m1",
+              userId: "u1",
+              name: "Alice",
+              email: "a@a.com",
+              image: null,
+              role: "VIEWER",
+              createdAt: "2024-01-01",
+            },
           ],
         }),
     });

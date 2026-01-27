@@ -180,10 +180,7 @@ describe("updateRoundCommand", () => {
     vi.mocked(roundRepository.findById).mockResolvedValue({ id: "r-1" } as never);
     vi.mocked(roundRepository.update).mockResolvedValue({ id: "r-1" } as never);
 
-    await updateRoundCommand(
-      { id: "r-1", completedAt: "2024-07-01T11:00:00.000Z" },
-      makeContext()
-    );
+    await updateRoundCommand({ id: "r-1", completedAt: "2024-07-01T11:00:00.000Z" }, makeContext());
 
     expect(roundRepository.update).toHaveBeenCalledWith(
       "r-1",

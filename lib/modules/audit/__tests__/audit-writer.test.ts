@@ -128,9 +128,8 @@ describe("audit-writer.service", () => {
       });
 
       // Re-import to pick up the doMock
-      const { writeAuditLog: writeAuditLogFresh } = await import(
-        "../services/audit-writer.service"
-      );
+      const { writeAuditLog: writeAuditLogFresh } =
+        await import("../services/audit-writer.service");
 
       mockGetAuditContext.mockReturnValue(undefined);
 
@@ -169,10 +168,7 @@ describe("audit-writer.service", () => {
       writeAuditLog(entry);
 
       await vi.waitFor(() => {
-        expect(consoleSpy).toHaveBeenCalledWith(
-          "Failed to write audit log:",
-          expect.any(Error)
-        );
+        expect(consoleSpy).toHaveBeenCalledWith("Failed to write audit log:", expect.any(Error));
       });
 
       consoleSpy.mockRestore();

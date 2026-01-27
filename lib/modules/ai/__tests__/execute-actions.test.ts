@@ -69,10 +69,7 @@ describe("executeActionsCommand", () => {
     expect(result.results[0].success).toBe(true);
     expect(result.results[0].data).toEqual({ id: "note-1" });
     expect(result.results[0].tool).toBe("create_note");
-    expect(handler).toHaveBeenCalledWith(
-      { content: "Hello" },
-      { userId: "u1", patientId: "p1" }
-    );
+    expect(handler).toHaveBeenCalledWith({ content: "Hello" }, { userId: "u1", patientId: "p1" });
   });
 
   it("catches error thrown by tool handler", async () => {

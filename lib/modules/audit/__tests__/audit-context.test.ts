@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { runWithAuditContext, getAuditContext, AuditContext } from "../services/audit-context.service";
+import {
+  runWithAuditContext,
+  getAuditContext,
+  AuditContext,
+} from "../services/audit-context.service";
 
 describe("audit-context.service", () => {
   it("returns undefined when no context is set", () => {

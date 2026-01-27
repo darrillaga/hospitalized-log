@@ -286,9 +286,7 @@ describe("auth options", () => {
       } as never);
 
       expect(result).toBe(true);
-      expect(consoleSpy).toHaveBeenCalledWith(
-        "Failed to auto-assign invited user to patient"
-      );
+      expect(consoleSpy).toHaveBeenCalledWith("Failed to auto-assign invited user to patient");
       // whitelistEntry.update should not be called since upsert failed
       expect(prisma.whitelistEntry.update).not.toHaveBeenCalled();
 
@@ -306,9 +304,7 @@ describe("auth options", () => {
         invitedByUserId: "inviter-1",
       } as never);
       vi.mocked(prisma.userPatient.upsert).mockResolvedValue({} as never);
-      vi.mocked(prisma.whitelistEntry.update).mockRejectedValue(
-        new Error("Update failed")
-      );
+      vi.mocked(prisma.whitelistEntry.update).mockRejectedValue(new Error("Update failed"));
       vi.mocked(isPremiumEmail).mockReturnValue(false);
 
       const result = await signIn!({
@@ -320,9 +316,7 @@ describe("auth options", () => {
       } as never);
 
       expect(result).toBe(true);
-      expect(consoleSpy).toHaveBeenCalledWith(
-        "Failed to auto-assign invited user to patient"
-      );
+      expect(consoleSpy).toHaveBeenCalledWith("Failed to auto-assign invited user to patient");
 
       consoleSpy.mockRestore();
     });

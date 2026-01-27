@@ -156,10 +156,7 @@ describe("updateQuestionCommand", () => {
     vi.mocked(questionRepository.findById).mockResolvedValue({ id: "q-1" } as never);
     vi.mocked(questionRepository.update).mockResolvedValue({ id: "q-1" } as never);
 
-    await updateQuestionCommand(
-      { id: "q-1", category: "Diet", priority: "HIGH" },
-      makeContext()
-    );
+    await updateQuestionCommand({ id: "q-1", category: "Diet", priority: "HIGH" }, makeContext());
 
     expect(questionRepository.update).toHaveBeenCalledWith(
       "q-1",

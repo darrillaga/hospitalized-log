@@ -58,9 +58,7 @@ describe("openai", () => {
   describe("generateChatCompletion", () => {
     it("returns null when no client (no API key)", async () => {
       const { generateChatCompletion } = await freshImport();
-      const result = await generateChatCompletion([
-        { role: "user", content: "hello" },
-      ]);
+      const result = await generateChatCompletion([{ role: "user", content: "hello" }]);
       expect(result).toBeNull();
     });
 
@@ -71,9 +69,7 @@ describe("openai", () => {
       });
 
       const { generateChatCompletion } = await freshImport();
-      const result = await generateChatCompletion([
-        { role: "user", content: "hello" },
-      ]);
+      const result = await generateChatCompletion([{ role: "user", content: "hello" }]);
       expect(result).toBe("Hello back!");
       expect(mockCreate).toHaveBeenCalledWith({
         model: "gpt-4o-mini",
@@ -89,9 +85,7 @@ describe("openai", () => {
       mockCreate.mockRejectedValueOnce(new Error("API error"));
 
       const { generateChatCompletion } = await freshImport();
-      const result = await generateChatCompletion([
-        { role: "user", content: "hello" },
-      ]);
+      const result = await generateChatCompletion([{ role: "user", content: "hello" }]);
       expect(result).toBeNull();
       expect(consoleSpy).toHaveBeenCalledWith("OpenAI API error:", expect.any(Error));
       consoleSpy.mockRestore();
@@ -104,9 +98,7 @@ describe("openai", () => {
       });
 
       const { generateChatCompletion } = await freshImport();
-      const result = await generateChatCompletion([
-        { role: "user", content: "hello" },
-      ]);
+      const result = await generateChatCompletion([{ role: "user", content: "hello" }]);
       expect(result).toBeNull();
     });
 
@@ -115,9 +107,7 @@ describe("openai", () => {
       mockCreate.mockResolvedValueOnce({ choices: [] });
 
       const { generateChatCompletion } = await freshImport();
-      const result = await generateChatCompletion([
-        { role: "user", content: "hello" },
-      ]);
+      const result = await generateChatCompletion([{ role: "user", content: "hello" }]);
       expect(result).toBeNull();
     });
 
@@ -128,10 +118,11 @@ describe("openai", () => {
       });
 
       const { generateChatCompletion } = await freshImport();
-      const result = await generateChatCompletion(
-        [{ role: "user", content: "hello" }],
-        { model: "gpt-4", temperature: 0.5, maxTokens: 500 }
-      );
+      const result = await generateChatCompletion([{ role: "user", content: "hello" }], {
+        model: "gpt-4",
+        temperature: 0.5,
+        maxTokens: 500,
+      });
       expect(result).toBe("Custom response");
       expect(mockCreate).toHaveBeenCalledWith({
         model: "gpt-4",
@@ -342,9 +333,7 @@ describe("openai", () => {
     it("returns recap text from generateChatCompletion", async () => {
       process.env.OPENAI_API_KEY = "test-key";
       mockCreate.mockResolvedValueOnce({
-        choices: [
-          { message: { content: "Resumen: El paciente tuvo un dia estable." } },
-        ],
+        choices: [{ message: { content: "Resumen: El paciente tuvo un dia estable." } }],
       });
 
       const { generateDailyRecap } = await freshImport();
@@ -479,7 +468,11 @@ describe("openai", () => {
 
       const { answerPatientQuestion } = await freshImport();
       const result = await answerPatientQuestion("Question?", [
-        { type: "note", content: "Patient is stable and recovering", timestamp: new Date("2025-01-15") },
+        {
+          type: "note",
+          content: "Patient is stable and recovering",
+          timestamp: new Date("2025-01-15"),
+        },
       ]);
 
       expect(result!.citations).toHaveLength(1);
@@ -583,7 +576,11 @@ describe("openai", () => {
       ]);
 
       const { evaluateMcpActions } = await freshImport();
-      const result = await evaluateMcpActions("Anota que el paciente almorzó", "Patient context", sampleTools);
+      const result = await evaluateMcpActions(
+        "Anota que el paciente almorzó",
+        "Patient context",
+        sampleTools
+      );
 
       expect(result).toHaveLength(1);
       expect(result[0].tool).toBe("create_note");
@@ -663,7 +660,8 @@ describe("openai", () => {
             function: {
               name: "create_note",
               arguments: JSON.stringify({
-                content: "A very long note that exceeds fifty characters for testing truncation behavior",
+                content:
+                  "A very long note that exceeds fifty characters for testing truncation behavior",
               }),
             },
           },
@@ -695,7 +693,10 @@ describe("openai", () => {
         mockToolCallResponse([
           {
             type: "function",
-            function: { name: "log_round", arguments: JSON.stringify({ doctorName: "Dr. Garcia" }) },
+            function: {
+              name: "log_round",
+              arguments: JSON.stringify({ doctorName: "Dr. Garcia" }),
+            },
           },
         ]);
 
@@ -723,7 +724,10 @@ describe("openai", () => {
         mockToolCallResponse([
           {
             type: "function",
-            function: { name: "schedule_round", arguments: JSON.stringify({ doctorName: "Dr. Lopez" }) },
+            function: {
+              name: "schedule_round",
+              arguments: JSON.stringify({ doctorName: "Dr. Lopez" }),
+            },
           },
         ]);
 
@@ -1019,7 +1023,10 @@ describe("openai", () => {
         mockToolCallResponse([
           {
             type: "function",
-            function: { name: "create_note", arguments: JSON.stringify({ content: "Note content" }) },
+            function: {
+              name: "create_note",
+              arguments: JSON.stringify({ content: "Note content" }),
+            },
           },
           {
             type: "function",

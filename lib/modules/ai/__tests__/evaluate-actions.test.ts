@@ -17,7 +17,10 @@ import { evaluateMcpActions } from "@/lib/ai/openai";
 import { getOpenAIToolDefinitions } from "../services/mcp-tools.service";
 
 function makeContext(): CommandContext {
-  return { user: { id: "u1", email: "t@t.com", name: "T", image: null, role: "USER" as const }, patientAccess: null };
+  return {
+    user: { id: "u1", email: "t@t.com", name: "T", image: null, role: "USER" as const },
+    patientAccess: null,
+  };
 }
 
 describe("evaluateActionsCommand", () => {
@@ -26,18 +29,24 @@ describe("evaluateActionsCommand", () => {
   });
 
   it("returns actions with patientId injected", async () => {
-    const contextEntries = [
-      { type: "Nota", content: "Patient stable", timestamp: new Date() },
-    ];
+    const contextEntries = [{ type: "Nota", content: "Patient stable", timestamp: new Date() }];
     vi.mocked(gatherPatientContext).mockResolvedValue(contextEntries);
 
     const toolDefs = [
-      { type: "function" as const, function: { name: "create_note", description: "Create", parameters: {} } },
+      {
+        type: "function" as const,
+        function: { name: "create_note", description: "Create", parameters: {} },
+      },
     ];
     vi.mocked(getOpenAIToolDefinitions).mockReturnValue(toolDefs);
 
     const proposedActions = [
-      { tool: "create_note", input: { content: "New note" }, description: "Create note", reasoning: "User asked" },
+      {
+        tool: "create_note",
+        input: { content: "New note" },
+        description: "Create note",
+        reasoning: "User asked",
+      },
     ];
     vi.mocked(evaluateMcpActions).mockResolvedValue(proposedActions);
 
@@ -82,10 +91,7 @@ describe("evaluateActionsCommand", () => {
     vi.mocked(evaluateMcpActions).mockResolvedValue(null as never);
 
     await expect(
-      evaluateActionsCommand(
-        { patientId: "p1", message: "Do something" },
-        makeContext()
-      )
+      evaluateActionsCommand({ patientId: "p1", message: "Do something" }, makeContext())
     ).rejects.toThrow("No se pudieron evaluar las acciones");
   });
 
@@ -94,7 +100,12 @@ describe("evaluateActionsCommand", () => {
     vi.mocked(getOpenAIToolDefinitions).mockReturnValue([]);
 
     const actions = [
-      { tool: "create_note", input: { content: "Note" }, description: "Create", reasoning: "Asked" },
+      {
+        tool: "create_note",
+        input: { content: "Note" },
+        description: "Create",
+        reasoning: "Asked",
+      },
       { tool: "log_round", input: { doctorName: "Dr. X" }, description: "Log", reasoning: "Asked" },
     ];
     vi.mocked(evaluateMcpActions).mockResolvedValue(actions);
@@ -118,7 +129,12 @@ describe("evaluateActionsCommand", () => {
     vi.mocked(getOpenAIToolDefinitions).mockReturnValue([]);
 
     const actions = [
-      { tool: "create_note", input: { content: "Note" }, description: "Create", reasoning: "Asked" },
+      {
+        tool: "create_note",
+        input: { content: "Note" },
+        description: "Create",
+        reasoning: "Asked",
+      },
     ];
     vi.mocked(evaluateMcpActions).mockResolvedValue(actions);
 
