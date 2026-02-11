@@ -145,22 +145,27 @@ model EmergencyContact {
 // ==================== NOTES ====================
 
 model Note {
-  id        String   @id @default(cuid())
-  patientId String
-  authorId  String
-  content   String   @db.Text
-  type      NoteType @default(TEXT)
-  audioUrl  String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id             String   @id @default(cuid())
+  patientId      String
+  authorId       String
+  content        String   @db.Text
+  type           NoteType @default(TEXT)
+  audioUrl       String?
+  source         String?
+  sourceHash     String?
+  sourceMetadata Json?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   // Relations
   patient         Patient          @relation(fields: [patientId], references: [id], onDelete: Cascade)
   author          User             @relation(fields: [authorId], references: [id])
 
+  @@unique([patientId, sourceHash])
   @@index([patientId])
   @@index([authorId])
   @@index([createdAt])
+  @@index([source])
 }
 
 // ==================== MEDICAL ROUNDS ====================
@@ -307,6 +312,7 @@ model FeatureFlag {
   multiPatient           Boolean   @default(false)
   unlimitedMembers       Boolean   @default(false)
   aiMedicationAnalysis   Boolean   @default(false)
+  chatImport             Boolean   @default(false)
   createdAt              DateTime  @default(now())
   updatedAt              DateTime  @updatedAt
 
@@ -354,6 +360,7 @@ enum PatientRole {
 enum NoteType {
   TEXT
   VOICE
+  WHATSAPP_IMPORT
 }
 
 enum VitalSignType {

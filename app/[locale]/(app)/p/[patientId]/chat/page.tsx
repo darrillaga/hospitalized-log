@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useCurrentPatient } from "@/components/providers/patient-provider";
+import { WhatsAppImportDialog } from "@/components/chat/whatsapp-import-dialog";
 
 // --- Types ---
 
@@ -512,12 +513,13 @@ export default function PatientChatPage() {
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
           <Bot className="h-5 w-5 text-primary-foreground" />
         </div>
-        <div>
+        <div className="flex-1">
           <h1 className="text-2xl font-bold">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">
             {patient ? `Pregunta sobre ${patient.name}` : "Asistente de cuidado"}
           </p>
         </div>
+        {patientId && <WhatsAppImportDialog patientId={patientId} />}
       </div>
 
       {/* Messages */}

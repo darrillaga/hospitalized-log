@@ -32,7 +32,7 @@ export async function gatherPatientContext(patientId: string): Promise<PatientCo
       where: { patientId },
       orderBy: { createdAt: "desc" },
       take: 20,
-      select: { content: true, type: true, createdAt: true },
+      select: { content: true, type: true, source: true, createdAt: true },
     }),
     prisma.vitalSign.findMany({
       where: { patientId },
@@ -66,8 +66,12 @@ export async function gatherPatientContext(patientId: string): Promise<PatientCo
   }
 
   notes.forEach((note) => {
+    const type =
+      note.source === "whatsapp"
+        ? "Mensaje de WhatsApp importado"
+        : `Nota (${note.type})`;
     context.push({
-      type: `Nota (${note.type})`,
+      type,
       content: note.content,
       timestamp: note.createdAt,
     });
@@ -118,7 +122,7 @@ export async function gatherDayEvents(
     prisma.note.findMany({
       where: { patientId, createdAt: { gte: startOfDay, lte: endOfDay } },
       orderBy: { createdAt: "asc" },
-      select: { content: true, type: true, createdAt: true },
+      select: { content: true, type: true, source: true, createdAt: true },
     }),
     prisma.vitalSign.findMany({
       where: { patientId, recordedAt: { gte: startOfDay, lte: endOfDay } },
@@ -161,8 +165,8 @@ export async function gatherDayEvents(
 
   notes.forEach((note) => {
     events.push({
-      type: "Nota",
-      title: note.type,
+      type: note.source === "whatsapp" ? "WhatsApp" : "Nota",
+      title: note.source === "whatsapp" ? "Mensaje importado" : note.type,
       description: note.content,
       timestamp: note.createdAt,
     });

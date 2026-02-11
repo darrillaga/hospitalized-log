@@ -68,6 +68,7 @@ class AdminRepository {
       aiRecap?: boolean;
       multiPatient?: boolean;
       unlimitedMembers?: boolean;
+      chatImport?: boolean;
     }
   ) {
     return prisma.featureFlag.upsert({
@@ -83,6 +84,7 @@ class AdminRepository {
         aiRecap: data.aiRecap ?? false,
         multiPatient: data.multiPatient ?? false,
         unlimitedMembers: data.unlimitedMembers ?? false,
+        chatImport: data.chatImport ?? false,
       },
     });
   }

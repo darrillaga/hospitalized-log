@@ -66,6 +66,13 @@ class NoteRepository {
       where: { patientId: filters.patientId },
     });
   }
+
+  async createManySkipDuplicates(data: Prisma.NoteCreateManyInput[]) {
+    return prisma.note.createMany({
+      data,
+      skipDuplicates: true,
+    });
+  }
 }
 
 export const noteRepository = new NoteRepository();

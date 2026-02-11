@@ -7,7 +7,8 @@ export type FeatureName =
   | "aiRecap"
   | "aiMedicationAnalysis"
   | "multiPatient"
-  | "unlimitedMembers";
+  | "unlimitedMembers"
+  | "chatImport";
 
 export interface FeatureLimits {
   maxPatients: number;
@@ -72,6 +73,7 @@ export async function getUserFeatures(userId: string): Promise<UserFeatures> {
       aiMedicationAnalysis: flags.aiMedicationAnalysis,
       multiPatient: flags.multiPatient,
       unlimitedMembers: flags.unlimitedMembers,
+      chatImport: flags.chatImport,
     },
     limits: isPremiumValid
       ? {
@@ -188,6 +190,7 @@ export async function setPremiumStatus(
             aiRecap: true,
             aiMedicationAnalysis: true,
             multiPatient: true,
+            chatImport: true,
             maxPatients: PREMIUM_LIMITS.maxPatients,
           }
         : {}),
@@ -201,6 +204,7 @@ export async function setPremiumStatus(
       aiRecap: isPremium,
       aiMedicationAnalysis: isPremium,
       multiPatient: isPremium,
+      chatImport: isPremium,
       maxPatients: isPremium ? PREMIUM_LIMITS.maxPatients : FREE_TIER_LIMITS.maxPatients,
     },
   });
@@ -239,6 +243,10 @@ export function getPremiumFeatureDescriptions(): Record<
     aiMedicationAnalysis: {
       title: "Análisis de Medicamentos con IA",
       description: "Analiza fotos de medicamentos para identificarlos y verificar interacciones",
+    },
+    chatImport: {
+      title: "Importar Chats",
+      description: "Importa conversaciones de WhatsApp como notas del paciente",
     },
   };
 }
